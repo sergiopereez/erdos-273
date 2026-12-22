@@ -1,0 +1,250 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Twenty-one cases for Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Twenty-one cases}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 17 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Twenty-one cases for Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A new restriction on intersections and one case left without 18\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can finitely many classes $A_m=a_m+m\Z$ cover all integers if their moduli are distinct and each $m+1$ is a prime at least 5?
+
+By Note 16 a cover must use $4,6,10,12,16$. All the moduli are even, so every class has a well-defined parity.
+
+\textbf{Theorem.} Every such cover would have these properties.
+\begin{enumerate}
+\item If $A_{10}$ and $A_{12}$ both have parity opposite to $A_4$, then
+\[
+                        A_{12}\cap A_{16}=\varnothing.
+\]
+\item If $A_{12}$ has the parity of $A_4$, then $18$ must occur and $A_{18}$ is disjoint from both $A_6$ and $A_{12}$.
+\item If $18$ is absent, or its class is contained in $A_6$, then $A_6,A_{10},A_{12}$ have the same parity, opposite to $A_4$ and $A_{16}$.
+\end{enumerate}
+
+\tit{Distance to the original question}
+This computer-assisted partial result eliminates one of the 22 remaining choices for the existence problem, leaving 21. Separately, the list of normalized choices allowed on the original residues falls from 172 to 158. Without 18 the remaining choices reduce to one representative. The general existence question and the necessity of 18 are still open in this note.
+
+The archive contains the previous proofs, the tables and the checking programs. A reference such as N15.4 means Section 4 of Note 15. The last two pages give the sizes of the checks and the remaining cases.
+\newpage
+\secx{1}{Fourteen exclusions from three targets}
+Translate the residues for $4,6,12,16,18$ into the form
+\[
+ r=(0,b,c,d,e),\qquad 0\le b<2,\quad 0\le c<12,\quad 0\le d<4,\quad 0\le e<6.
+\]
+At each step translate by multiples of the preceding least common multiple. Record $s=a_{10}\bmod 2$ in these coordinates. If 18 is absent insert it inside $A_6$. The covered set stays unchanged.
+
+In the 172 choices of N16 exclude $s=1$, $c$ odd and $d\equiv c\bmod4$ together. Also exclude $c$ even with $e\equiv c\bmod6$. Finally exclude $e=b$ except when $s=b=1$, $c$ odd and $d=2$. These are exactly the conditions for the theorem since two progressions meet precisely when their residues agree modulo the greatest common divisor of their moduli.
+
+All fourteen exclusions have $b=1$. The table lists them with the representative of each. Here $C_e=\{2,6,10\}$, $C_o=\{3,5,9,11\}$ and $e_*=5$ for $c=3,9$, while $e_*=3$ for $c=5,11$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$c$ & $d$ & $e$ & $s$ & Target & Target $r$ & Count\\
+\midrule
+$C_e$ &2 &1 &1 &50 & $(0,1,2,2,1)$&3\\
+$C_e$ &2 &$c\bmod6$ &1 &50 & $(0,1,2,2,1)$&3\\
+$C_o$ &2 &1 &0 &61 & $(0,1,3,2,1)$&4\\
+$C_o$ &$c\bmod4$ &$e_*$ &1 &67 & $(0,1,3,3,5)$&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tit{Transferring the free set}
+Let $U(r)$ consist of the free residues modulo 144 after deleting the five classes. Each map in \texttt{placements17.txt} takes the free set for the target into that for the source. It acts separately on each parity, by binary and ternary permutations respecting every level of congruence. Its inverse, extended to higher digits and all other prime coordinates as in N15.3, transports all remaining classes of a cover to classes covering the target free set. Each modulus is even, so the two parities may be handled independently. The code checks the maps and the parity of the class at 10.
+
+\newpage
+\secx{2}{Testing the three targets}
+Use six regions $z=3s'+j$ for parity $s'$ and residue $j$ modulo 3. Here $s'$ labels an integer, and $s$ in the preceding table labels the class modulo 10. The measures on 2 and 3, independent ranks and 96 cells $C$ are those of N7.2--6. A listed modulus divisible by 3 can be assigned to only one region. Other listed moduli are assigned to a parity.
+
+\tit{Target 50}
+With 10 odd record the parities at 40, 22 and 28 in that order. A missing modulus in a split can be inserted arbitrarily, since this preserves any cover. Stop at the first even choice, which gives one of the strings $0,10,110$. If the string is $111$, fix the actual residue modulo 36. It suffices to retain $6$ and $9$. The 36 maps in \texttt{extension50/map50-36.txt} prove this by the same containment check as in Section 1. They preserve parity, so all four preceding parity choices survive the transport.
+
+In these last two cases remove the class modulo 36 from the free set and delete its label from the list to be priced. For all five cases use the joint treatment of two of $5,7,11$ in N16.2--6. The code checks that the specified prefix of each tree agrees with the fixed choices.
+
+\tit{Targets 61 and 67}
+Use the even choice at 10 for 61, the odd choice for 67, and the separate prime estimates of N15.4. The trees use only ordinary assignments to regions or parities. The algorithm that found the trees was free to combine branches from different searches. Verification starts afresh on the final trees, checks every split and evaluates each final inequality against all assignments still allowed there.
+
+\tit{Checking the branches}
+Two unused regions of one parity can be interchanged if their rank profiles and all the prices of the remaining $2,3$-smooth labels agree. This is a symmetry of the necessary inequalities. Each split tests one entry for every orbit with the previously named regions held fixed, as in N11.
+\newpage
+\secx{3}{Extra trials at large primes}
+We give a new bound for the prices at primes $q\ge103$. All subsequent changes start at the profile used for N15 and N16. The reference ranks and the thresholds $\delta_q$ are unchanged. Here $\gamma_q=(1-\delta_q)^{-1}$ and $S=10^{16}$. Let $X$ be the rank product at $2,3,5,7,11$ and $T$ the product at $13\le p<q$. The function $\Omega$ counts prime factors with multiplicity.
+
+Only use the first power of $q$. For $d\mid T$ write $n=qd$ and $k=\Omega(d)$. In N7.12 and N14.5 the separate threshold for this product can be taken to be
+\[
+ t=\beta\frac{\delta_q(q-1)}{2^{\Omega(T)}},
+ \qquad
+ \beta=\begin{cases}1&T\text{ squarefree},\\4/3&\text{otherwise}.\end{cases}
+\]
+Indeed $\tau(T)\le2^{\Omega(T)}/\beta$, where $\tau$ counts divisors. We only use this refinement where the separate charges are available.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Prime $q$ & Strict lower bound on $n$ & Prior trial bound\\
+\midrule
+103--1009 & $10^{12}$&47\\
+1013--2003 & $1.2\cdot10^{11}$&47\\
+2011--5003 & $2.4\cdot10^{10}$&47\\
+5009--20000 & $2.4\cdot10^9$&97\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each product count even $u\mid X$ for which $nu+1$ survives trial division by odd primes up to the prior bound, then through 499. Write $y,z$ for those counts. The additional deduction at this product, before the weight $\gamma_q/q$, is
+\[
+  (y-t)_+-(z-t)_+=\min\{y-z,(y-t)_+\}.
+\]
+It is nonnegative, and increases under divisibility of $X$. Every candidate exceeds 499. The four lower cutoffs avoid the earlier joint calculations and the longer screens in N15.5. Complete any earlier partial credit through the prior bound at zero additional credit before taking this difference. This is valid because the earlier estimates were upper bounds on the same resulting charges.
+
+\newpage
+\secx{4}{A lower bound conditional on a divisor}
+Write $d=\prod p^{a_p}$. Its probability of dividing $T$ is the product of $\gamma_p/p^{a_p}$ over $a_p>0$. Condition on divisibility, and put $j=\Omega(T)-k$. Let $t_0=\delta_q(q-1)2^{-k-j}$ and
+\[
+ H_b(i,j)=(i-bt_0)_+-(i-1-bt_0)_+ .
+\]
+For each $z<i\le y$ the slope we need is
+\[
+ H_{4/3}(i,j)+\ind_{\{T\ \text{squarefree}\}}
+                    \bigl(H_1(i,j)-H_{4/3}(i,j)\bigr).
+\]
+Both terms are nonnegative.
+
+\tit{The first term}
+At $p\mid d$ the remaining exponent after subtracting $a_p$ has geometric tails $p^{-e}$ for $e\ge1$. At an unforced prime the rank is an independent sum of such an exponent and a Bernoulli variable of parameter $(\gamma_p-1)/(p-1)$. This follows by checking its tails.
+
+Keep all the geometric variables, and omit the $k$ largest Bernoulli parameters from the complete list. Ordering the parameters couples this sum below the true residual count, since at most $k$ primes are forced. The function $H_{4/3}(i,j)$ is increasing in $j$, so this gives a lower bound for its expectation.
+
+\tit{The squarefree term}
+If $d$ is not squarefree use zero. Otherwise the conditional probability of residual degree $j$ and squarefree $T$ is
+\[
+ \prod_{p\mid d}(1-1/p)\prod_{p\nmid d}(1-\gamma_p/p)
+ \ e_j\left(\frac{\gamma_p(p-1)}{p(p-\gamma_p)}
+                       \ \bigg|\ p\nmid d\right),
+\]
+where $e_j$ is the elementary symmetric polynomial and all primes range over $13\le p<q$. To see this, take the required zero residual mass at each forced prime and choose exactly $j$ unforced primes of rank one. Replace the prefactor by $\prod_p(1-\gamma_p/p)$ and delete the $k$ largest arguments from the complete list for $e_j$. These changes give a lower bound coefficient by coefficient.
+
+\newpage
+\secx{5}{Projecting the calculations onto the 96 cells}
+\tit{Truncation and rounding}
+Accumulate the two lower bounds from Section 4 through $j=26-k$ using nonnegative recurrences rounded down at scale $S$. To use the result even when $\Omega(T)$ is restricted to 26, subtract an upper bound on the conditional probability of $j>26-k$ and clip at zero. Indeed the truncated first calculation bounds the full first expectation from below, and the loss on restricting it is at most that probability. The unconditioned sum of the exponents dominates the residual sum, so one minus a lower bound for its mass through $26-k$ suffices.
+
+Round each resulting slope down to thousandths. Sum over $z<i\le y$. Multiply by the activation weight $\gamma_qP_d/q$, rounded down at scale $2^{48}$. Here $P_d$ denotes the probability that $d$ divides $T$. The implementation uses integer arithmetic. The checked limits on exponents, coefficients and products are given in \texttt{select/README.md}.
+
+\tit{Projection}
+The ten disjoint prime intervals in \texttt{select/main.sh} select products by $2\le k\le8$ and bounds on $n$ depending on $k$. The omitted terms receive zero credit. A fixed list of 256 even products $x$ on the five low primes supplies the values. In each interval and for each $X$ use the greatest computed lower bound over $x\mid X$, justified by the monotonicity in Section 3.
+
+For these divisibility tests one may cap the exponents at $(8,4,2,2,1)$. These caps preserve all the reference cells. For prime $p$ with cap $m$ the probabilities at $a<m$ and at $m$ are $(p-1)/p^{a+1}$ and $1/p^m$, respectively. Excluding exponent zero at 2 gives 720 states with total mass $1/2$. Integrate the sum of the ten maxima and round each cell down separately.
+
+Two implementations of the maxima, direct divisor search and propagation from predecessors, agree. The independent small-window test in \texttt{select/audit.py} scans the integers $d$ and calculates an upper enclosure of the true conditional discount to check the direction of the numerical bounds.
+\newpage
+\secx{6}{Combining charges}
+The ten intervals retain $960{,}958{,}797$ products. In units of $1/S$ the result is
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Calculation & Units\\
+\midrule
+N15.5 at $q\ge103$, including the shared error&296333203887184\\
+Additional deduction here&4673937899876\\
+New upper bound at $q\ge103$&291659265987308\\
+Unchanged upper bound at $13\le q\le101$&829792603267774\\
+\midrule
+All later primes, including shared error&1121451869255082\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common error remains $281437906704/S$. The displayed sums are for reporting. The verification uses individual cell costs $K_C$ with the common error $\epsilon$ added once. This improvement holds for every configuration under examination.
+
+\tit{The final comparison}
+With $D_0$ the lower demand from the weighted tests of the small primes, let $w_C\ge0$ be the resulting upper coefficients of the later terms. For the assignment bounds $L(W_h)$ of N7.8--9 take multipliers $u_h\ge0$. Every cover satisfying the branch conditions would require
+\[
+ D_0-\sum_C w_C K_C-\max_C(w_C)\epsilon
+     +\sum_h u_h L(W_h)\ \le\ 0 .
+\]
+See N15.6 for the ordinary case and N16 for the paired case. The new estimates replace the upper bound on the pool of assignments. The deductions for consistency of assignments use only primes below 103 and therefore remain valid without change.
+
+For a contradiction the checked lower bound on the left must be strictly positive. Each tree specifies the tests and the multipliers. The verifier regenerates prices and takes the maximum over every allowed assignment for each remaining label. Integer comparisons are at scale $10^{32}$ after outward rounding.
+\newpage
+\secx{7}{The finite certificate}
+The first 32 arrays are those used in N16. To price each new array, \texttt{high/coupons.cpp} uses the last prime, the upper limit on the preceding rank product and the number of iterations in this table. The deductions are rounded down to multiples of $10^{-8}$.
+\begin{center}\small
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Target& File stem & Arrays & Prime & Limit & Iterations\\
+\midrule
+50&\texttt{pick50}&10&61&12\,500\,000&74\\
+50&\texttt{x50}&6&61&12\,500\,000&74\\
+50&\texttt{x50b}&6&73&16\,000\,000&85\\
+50&\texttt{x50c}&6&73&16\,000\,000&85\\
+61&\texttt{pick61}&16&47&3\,700\,000&64\\
+61&\texttt{fill61}&11&53&4\,100\,000&73\\
+67&\texttt{67-1}&6&47&3\,600\,000&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each target the verification counts all the final branches and all the component tests with positive weight. The last column rounds the smallest certified positive gap down.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Target& $s$ & Branches & Tests & Gap at least\\
+\midrule
+50 &1&160&9\,768&$1.59\cdot10^{-4}$\\
+61 &0&284&19\,934&$8.24\cdot10^{-5}$\\
+67 &1&61&4\,461&$1.76\cdot10^{-5}$\\
+\midrule
+Total&&505&34\,163&$1.76\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since every gap is strictly positive, none of the three targets can occur. The maps of Section 1 give the fourteen exclusions. In particular the 158 remaining choices involve 100 different tuples $r$ and 14 distinct lists of regional data. This proves the theorem.
+\newpage
+\secx{8}{The remaining cases}
+\tit{The shorter existence test}
+In the reduction of N12, one may replace classes whenever this carries a cover to another cover. Applying the new exclusions to the list in N16 leaves the following cases. The numbers are the configuration indices of N11, with the parity of $a_{10}$ displayed separately.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Configuration & Allowed parity at 10\\
+\midrule
+29, 30, 46, 49 & odd only\\
+67 & even only\\
+48, 51, 56, 58, 59, 60, 62, 63 & both\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $4+1+2\cdot8=21$. A proof excluding all 21 cases would resolve the original problem negatively. No example covering all the integers is established by surviving these tests.
+
+\tit{The separate question of 18}
+If $A_{18}\subset A_6$, only $s=1$ and
+\[
+              r=(0,1,c,2,1),\qquad c\in\{3,5,9,11\}
+\]
+survive. The four maps for 61 in Section 1 all preserve parity, so they also work for the odd choice at 10. Here the remaining representative is 61 with $s=1$. This case falls outside the shorter list because the N12 reduction is allowed to move a class contained in another. Ruling out 61 with $s=1$ would prove the necessity of 18 and $A_{18}\cap A_6=\varnothing$.
+
+\tit{How to check the result}
+The archive gives the complete commands in \texttt{README.md}. Use \texttt{integrity.py} to check the files, \texttt{verify.py} to check the maps and the inequalities, and \texttt{select/verify.sh} in full mode to regenerate the ten projection tables. The ordinary Python verifier uses the standard library only. Two optional C++ routines speed up integer calculations. The nested archive \texttt{note16.zip} includes the earlier proof chain.
+\end{document}

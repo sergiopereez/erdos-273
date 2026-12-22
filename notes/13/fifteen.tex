@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Fifteen patterns for Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Fifteen patterns}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 13 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Fifteen patterns for\\Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}What the classes modulo 10, 16 and 18 must do\par}
+\vspace{5pt}
+\br
+\textbf{Question.} Can finitely many classes $A_m=a_m+m\Z$ cover all integers if their moduli are distinct and each $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} In any such cover the classes $A_4,A_6,A_{12}$ are present and $A_{12}$ avoids both others, by Note 11. Translate so that $a_4=0$. Suppose $A_6$ is odd. Write $E$ for the event that there is an \emph{odd} class $A_{18}$ disjoint from $A_6$.
+\begin{itemize}
+\item If $A_{12}$ is even, at least one of the following must hold. The class $A_{10}$ exists and is odd, $A_{16}$ exists and is odd, or $E$ holds.
+\item If $A_{12}$ is odd, then either $E$ holds or $A_{16}$ exists and is disjoint from both $A_4$ and $A_{12}$.
+\end{itemize}
+In particular the second alternative in the odd case requires a residue modulo 16 in one of just \emph{two} classes modulo 4.
+
+\tit{Where that leaves the problem}
+We exclude three of the 29 choices sufficient for the existence question in Note 12. This leaves 15 patterns of the five classes with moduli $4,6,12,16,18$, giving \textbf{26 choices} when the parity of $A_{10}$ is included. Section 1 lists them.
+
+In the original translation count, 68 further choices fail. In total 846 out of 1,152 choices are excluded. Section 2 gives the exact rules for the surviving list. Both counts allow arbitrarily large additional moduli. Neither count measures a probability of success. The existence question remains open.
+\newpage
+\secx{1}{The shorter list for the existence question}
+Insert any missing moduli among $4,6,10,12,16,18$, one class per modulus. In the following table take $a_4=0$, $a_6=b$, $a_{12}=c$, $a_{16}=d$, $a_{18}=e$, $a_{10}=s$. Note 12 supplies the reduction to the first three rows of its table. Here we split them into five rows to show the surviving choices. Each entry in braces is a set of alternatives.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$b$&$c$&$(d,e)$&$s$& Patterns&Choices\\
+\midrule
+0&2&$\{(1,1),(1,4),(2,1)\}$&1&3&3\\
+1&2&$(2,0)$&1&1&1\\
+1&2&$\{(1,0),(1,3),(2,3)\}$&$\{0,1\}$&3&6\\
+1&3&$\{1,2\}\times\{0,3,5\}$&$\{0,1\}$&6&12\\
+1&3&$\{3\}\times\{3,5\}$&$\{0,1\}$&2&4\\
+\midrule
+&&&&15&26\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is an existence reduction. It permits replacing a cover by another. To get this table we use the three exclusions below in the notation of Note 11. Sections 3--5 prove them.
+\begin{align*}
+49\quad &(a_4,b,c,d,e)=(0,1,2,2,0),&s&=0,\\
+64\quad &(a_4,b,c,d,e)=(0,1,3,3,0),&s&=0,1.
+\end{align*}
+For example, the second line puts $A_{16}$ in the same class modulo 4 as $A_{12}$. It also puts $A_{18}$ on the even side. Excluding either orientation of $A_{10}$ separately would leave the other possible. Both are excluded here.
+
+\tit{A distinction used below}
+To deduce a rule for every cover, we must also control the choices moved to other lines by the reduction. Section 2 does this directly. In Section 3 we similarly check all initial positions of $A_{36}$, including those moved to pattern 67 by the optional reduction in Note 12.
+\newpage
+\secx{2}{Rules for the original cover}
+Start with the classes of a cover, translating to $a_4=0$. Call a class even or odd according to its residue. Assume $A_6$ odd and $E$ false. If $A_{18}$ is odd it lies in $A_6$ and can be moved anywhere. Thus $A_{18}$ can be put on the even side, also if absent. We use the congruence-preserving relabellings of Note 12, Section 1. In particular ternary residues can be permuted independently on the two parities.
+
+\tit{Even $A_{12}$}
+Suppose neither $A_{10}$ nor $A_{16}$ is odd, allowing for absence. Make both even. A class $A_{16}$ inside $A_4$ is redundant and can be moved to $2\bmod4$. Put $a_6=1$ and $a_{12}=2$. If $A_{18}$ lies in $2\bmod6$ then $A_4$ and $A_{12}$ already cover it, so move it outside that residue. Permutations on the even side and a choice of the next ternary digit now give $a_{18}=0$. A deeper binary permutation sets $a_{16}=2$. A translation of the 5-coordinate gives $a_{10}=0$. This is the excluded choice at 49.
+
+\tit{Odd $A_{12}$}
+If $A_{16}$ is absent or meets $A_4$, put it in the same class modulo 4 as $A_{12}$. If it meets $A_{12}$, it is already there. Set $a_6=1$ and $a_{12}=3$ by the relabellings on the odd side, using the disjointness of these two classes. Arrange $a_{16}=3$ and $a_{18}=0$ using deeper binary digits and the ternary digits on the even side. Whichever parity is used by $A_{10}$, or chosen if absent, we obtain an excluded choice at 64. This proves the theorem.
+\newpage
+\secx{2 continued}{Counting without changing covers}
+Normalize by translation in order $4,6,12,16,18,10$. For each successive modulus we may reduce its residue modulo its gcd with the preceding period by translations preserving all earlier residues. The resulting numbers of choices are
+\[
+ 1,\ 2,\ 12,\ 4,\ 6,\ 2.
+\]
+Let $b,c,d,e,s$ again denote their normalized residues. The following rules describe exactly the list left by these exclusions and Note 11.
+\begin{itemize}
+\item Always require $c\not\equiv0\bmod4$ and $c\not\equiv b\bmod6$.
+\item For $b=1$ impose the two rules of the theorem with $E$ given by $e=3$ or $5$.
+\item For $b=0$ require $s=1$, $d\ne0$, $e\ne0$, $e\not\equiv c\bmod6$, and at least one of $d,e$ odd. If $c$ is odd also require $d\not\equiv c\bmod4$.
+\end{itemize}
+The last line follows by enumeration of the surviving cases of Note 11. The script \texttt{rules.py} states the complete predicate. The verifier checks it against the actual exclusions for every normalized choice.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$b$ & parity of $c$ & $s=0$ & $s=1$ & Total\\
+\midrule
+0 & even &0&22&22\\
+0 & odd  &0&36&36\\
+1 & even &48&72&120\\
+1 & odd  &64&64&128\\
+\midrule
+&&112&194&306\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the numbering of Note 11, the new complete exclusions are 52, 64 and 65, with 12, 12 and 4 tuples respectively. The two new exclusions only at $s=0$ are 49 and 50 with six tuples each. Thus $2(12+12+4)+6+6=68$ choices disappear. The 306 remaining choices use 194 distinct five-tuples in 27 configurations.
+\newpage
+\secx{3}{Where can the class modulo 36 go?}
+For 49 with $s=0$ we test the entire case at once. For 64 insert $A_{36}$ if missing. We have
+\[
+ (a_4,a_6,a_{12},a_{16},a_{18})=(0,1,3,3,0).
+\]
+If $A_{36}$ already lies in the union of those five classes it can be moved. We show that for either parity of $A_{10}$ it suffices to check
+\[
+                 a_{36}\in\{2,6,9,5,11\}.
+\]
+An even placement outside $A_4$ is $2\bmod4$. On the even side $A_{18}$ fixes one residue modulo 9. There are two types left. Its siblings in the same residue modulo 3 give the representative 6. The other six residues modulo 9 give 2. They are interchangeable by permutations preserving the earlier classes.
+
+On the odd side remove $1\bmod6$ and $3\bmod12$. The three remaining residues modulo 12 are $9,5,11$. The next ternary digit is free inside each, since $A_{18}$ is on the other side. This gives the other three representatives. All permutations preserve the parity of $A_{10}$.
+
+\tit{Independent check of the transfers}
+The file \texttt{target.txt} supplies an explicit test for each of the 68 source choices and all 36 possible placements. For the target 49 we ignore the additional residue, leaving modulus 36 among the remaining moduli on both sides. For a target at 64 it is fixed on both sides.
+
+For each parity specify a permutation of the eight binary positions inside that parity and of the nine ternary positions. Verify preservation of all coarser congruences, and check that every target position outside the fixed classes maps into a source position outside its fixed classes. These maps lift by retaining higher digits. Apply the inverse map to all remaining classes. It preserves their moduli because they are all even. The two parities of $A_{10}$ correspond as specified. This establishes all $68\cdot36$ implications independently of the case descriptions.
+\newpage
+\secx{4}{The tests at 49 and 64}
+We use Notes 7, 8 and 11, supplied in the archive. N7.3 means Section 3 of Note 7. We give the changes here so that the additional comparisons can be checked using those arguments.
+
+Let $H=(4,6,12,16,18)$ in case 49. Append 36 to $H$ in every case at 64. Its modulus divides 144, so the grid in N11.1 is unchanged. Let $U$ be the residues modulo 144 left free by $H$ with the indicated placements. Divide $U$ according to parity and residue modulo 3 into six sets $U_z$.
+
+There are 552 listed moduli outside the original $H$ at most $10^6$ with largest prime factor at most 11. In the extended case delete 36 from that list. Its entire contribution is already included when forming $U$. The remaining reciprocal sums of N8.2 are unchanged since 36 was already omitted from them. Use the parity $s$ for 10. All other listed moduli have every compatible assignment, subject to the case splits in the trees.
+
+\tit{One comparison at each leaf}
+Use the inequalities of N11.2 for $|U_z|/144$, with the sorted widths computed from the new $U_z$. A modulus $m$ with largest prime factor at most 3 contributes at most
+\[
+ \frac{\max_a|\{x\in U_z:x\equiv a\bmod \gcd(m,144)\}|}
+      {\lcm(m,144)}.
+\]
+At largest prime factors $5,7,11$ use the convex increments from N11.2. In each weighted combination, first add a modulus's prices in all tests under one assignment, then maximize over its permitted assignments. It can have only one residue. Apply N11.3 to the unlisted moduli up to largest factor 11. Let $D$ denote the remaining normalized demand, rounded down as in that section.
+
+A split at a listed modulus includes every permitted assignment up to exchange of unused regions with equal records inside one parity. Records include both the ranks and the first display on this page. The verifier checks this at each split.
+\newpage
+\secx{4 continued}{Ten more bounds on shared assignments}
+For $q\ge13$ keep the same 96 cells, thresholds and upper bounds $K_C$ as in N11.4--5, including the total error allowance $\epsilon$. Along with the 13 weight arrays of that note take ten more in \texttt{trained.txt}. Each gives a valid inequality by N7.8--9. Their selection by optimization is irrelevant for validity.
+
+Here is why the extra bounds can use stages through 83. For $13\le q\le83$ consider states $v=\prod_{p<q}p^{T_p}\le2\cdot10^7$ divisible by 6. The enlarged pool of N7.10 applies to every such $q$, and the cutoffs lie within its tested range. A modulus $q^\ell d$ activates when $d\mid v$. For each $3\mid d$, reserve the surviving tested powers. The fraction of their total weight assigned to each region is fixed across all $v$ where they activate. Unreserved terms remain available as in N7.8.
+
+Given an array $W$, put $A_C=\max_z W_{z,C}$. At a state $v$ write $B$ for the active weight prime to 3 in the cofactor, $R$ for the active reserved weight and $\phi(x)=h_q(B+x)-h_q(B)$ with $h_q(x)=(x-\delta_q)_+/(1-\delta_q)$. Let $p_{zdv}$ be the successive increments of $\phi$ on the reserved weights in any order for $z$, or an average of such orders. For lower state masses $l_v$ and $C=C(v)$, N7.9 gives the deduction
+\[
+ \max\left(0,\ \sum_v l_v A_C\phi(R)
+      -\sum_d\max_z\sum_v l_v W_{z,C}p_{zdv}\right).
+\]
+The same proof works for each prime independently. All later stages receive zero additional deduction. The common coefficients for the cells, the first and mixed differences and the contribution from ranks with $T_3=0$ are those of N7.16--17. Nonnegative multiples of any number of these valid inequalities can be added.
+\newpage
+\secx{5}{The integer comparisons}
+Set $S=10^{16}$. The 13 earlier deductions are unchanged. For each of the ten new arrays take up to 105 orders at each of the 18 primes from 13 to 83. The search uses real numbers only to propose orders. The program \texttt{high/coupons.cpp} evaluates their weighted prefixes by integer arithmetic as in N7.9. Sum the downward rounded values in units of $10^{-15}$ over the 18 primes. Round this sum down to a multiple of $10^{-8}$ for each array. These give ten more lower bounds $G_h$.
+
+With the nonnegative coefficients $w_C$ rounded up, $u_h$ rounded down and $D$ as in Section 4, every surviving leaf would require
+\[
+ g=D-\sum_C w_C K_C-\max_C(w_C)\epsilon
+     +\sum_{h=1}^{23} u_h G_h\ \le\ 0.
+\]
+The coefficients and input bounds are fixed at scale $S$. The table gives positive lower bounds computed at scale $S^2$. No upper cutoff on the permitted moduli enters the conclusion.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Index & $s$ & $a_{36}$ & Leaves & Tests & $\lfloor10^9\min g\rfloor$\\
+\midrule
+49&0&free&33&1547&42495\\
+64&0&2&9&511&19460\\
+64&0&6&15&937&9797\\
+64&0&9&37&2137&10161\\
+64&0&5&32&1914&24493\\
+64&0&11&13&834&74838\\
+64&1&2&52&2956&6464\\
+64&1&6&250&15908&6644\\
+64&1&9&56&3403&12061\\
+64&1&5&22&1502&38263\\
+64&1&11&11&632&135097\\
+\midrule
+All&&&530&32281&6464\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 11 trees cover all positions from Section 3. Positivity on every leaf contradicts coverage in each of the three choices listed in Section 1. This completes the proof.\hfill$\square$
+\newpage
+\secx{6}{Reproduction and scope}
+Extract the certificate into a new directory. Use Python 3.10 or later in normal mode. Only the standard library is needed for the following commands.
+\begin{verbatim}
+python3 -B integrity.py
+python3 -B rules.py
+python3 -B verify.py > local-output.txt
+cmp expected.txt local-output.txt
+\end{verbatim}
+The last line of the saved output must read \texttt{PASS fifteen patterns}. The comparison checks the stored inputs, regenerates the case classifications, verifies the coverage of the branches and recomputes all the inequalities at the leaves. It also checks the 2,448 implications of Section 3.
+
+For the additional numerical inputs run \texttt{sh rebuild.sh}. This needs a C++17 compiler with unsigned 128-bit arithmetic. It first compares against a small Python implementation, then recomputes the full 18-prime calculation. See the accompanying \texttt{README.md} for the earlier tables, proofs and exact data layout.
+
+\tit{What remains open}
+A negative answer would follow by ruling out every choice in Section 1. A single genuine covering in any choice there would give a positive answer. The current inequalities do not show which conclusion holds. In particular a surviving branch of a test tree would only indicate that the test was inconclusive.
+
+\tit{Sources}
+The question is recorded at \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day}. The \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures statement} specifies distinct moduli. Notes 7--12 are supplied in the nested archives, starting with \texttt{note12.zip}. The original rank estimates are discussed in N7.2--3. This research note was developed in a ChatGPT session. No claim of priority, independent peer review or formal verification is made.
+\end{document}

@@ -1,0 +1,287 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Five of the first six moduli in Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}The first six moduli}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 14 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Five of the first six moduli\\in Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A necessary condition for a covering by shifted primes\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Is there a finite covering of $\Z$ by residue classes $A_m=a_m+m\Z$ with distinct moduli $m$ such that $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} Every such covering must contain \textbf{at least five} of
+\[
+                        4,\quad 6,\quad 10,\quad 12,\quad 16,\quad 18.
+\]
+In particular, $4,6,12$ are compulsory, by Note 11, and at most one of $10,16,18$ can be missing. There is no bound here on the size or number of additional moduli.
+
+Translate so that $a_4=0$. These further restrictions hold.
+\begin{itemize}
+\item If $A_4$ and $A_6$ meet, then $A_{12}$ is even. All six moduli are required in this case.
+\item If 16 is missing, then $A_{10}$ and $A_{12}$ have opposite parity.
+\item If $A_{12}$ is odd, then either $A_{16}$ exists and avoids $A_4$ and $A_{12}$, or $A_{18}$ exists and avoids all three of $A_4,A_6,A_{12}$.
+\end{itemize}
+\tit{What is still needed}
+For existence, the list in Note 13 shrinks from 26 choices to 23, representing 14 patterns before specifying the parity of $A_{10}$. Eliminating every choice would prove a negative answer. A genuine cover in any one would prove a positive answer.
+
+This is a computer-assisted partial result. The existence question remains open in this work. The proof uses the earlier notes included with the certificate.
+\newpage
+\secx{1}{The normalized choices}
+Insert one class for each missing modulus among the first six. For now this includes 10. A restriction on an original cover may be deduced whenever every choice of such insertions remains subject to it. Normalize by translation in order $4,6,12,16,18,10$. At each step reduce the residue modulo the gcd of the next modulus with the period of the previous ones. We obtain
+\[
+  (a_4,a_6,a_{12},a_{16},a_{18},a_{10})=(0,b,c,d,e,s)
+\]
+with $b,s\in\{0,1\}$, $0\le c<12$, $0\le d<4$, $0\le e<6$. The initial list has 1,152 choices. The comparisons and maps in Sections 3--7, together with Note 13, leave the following list.
+
+\tit{Necessary conditions}
+Always require $c\not\equiv0\bmod4$ and $c\not\equiv b\bmod6$. These conditions mean that $A_{12}$ is disjoint from $A_4$ and $A_6$.
+\begin{itemize}
+\item If $b=0$, require $c$ even, $s=1$, $d\ne0$, $e\ne0$, $e\not\equiv c\bmod6$ and at least one of $d,e$ odd.
+\item If $b=1$ and $c$ is even, then $s=0$ requires $d\ne0$ and $e\in\{3,5\}$. In either parity of $s$, if $d=0$ then $e\ne1$ and $e\not\equiv c\bmod6$.
+\item If $b=1$ and $c$ is odd, require one of the following two conditions
+\[
+ \big(d\ne0,\ d\not\equiv c\bmod4\big)\qquad\text{or}\qquad
+ \big(e\in\{3,5\},\ e\not\equiv c\bmod6\big).
+\]
+In addition $d=0$ requires $s=0$.
+\end{itemize}
+The complete list has 214 choices. The verifier checks the equivalence of these rules with the exclusions on all 1,152 inputs. A choice left on the list is only a possibility.
+\newpage
+\secx{2}{Why five moduli are required}
+The classes $A_4,A_6,A_{12}$ are present and $A_{12}$ avoids the other two by Note 11. When $b=0$, all six are compulsory by that note and Section 1 forces $c$ even. Suppose henceforth that $b=1$.
+
+If 16 is absent, insert a class inside $A_4$, giving $d=0$. For even $c$ the rules force $s=1$, and for odd $c$ they force $s=0$. Thus 10 must be present, since otherwise we could insert it in the forbidden parity. The rules also exclude $e=1$ when $d=0$, in both cases. If 18 were absent, a class could be inserted inside $A_6$, giving $e=1$. So 18 is present.
+
+It remains to exclude \textbf{simultaneous absence of 10 and 18}. Insert an $A_{18}$ contained in $A_6$. If $c$ is even, choosing $s=0$ for the absent modulus 10 contradicts Section 1. If $c$ is odd, the same rules imply that $A_{16}$ is disjoint from $A_4$ and $A_{12}$.
+
+\tit{Two final tests with 10 absent}
+Now leave 10 out. By permutations of the ternary digits on the odd side and of the binary digits within each parity, normalize $a_6=1$ and $a_{12}=3$. This is possible since $A_{12}$ is odd and avoids $A_6$. Retain $A_{18}$ inside $A_6$ with $a_{18}=1$. The disjointness just proved allows the two residues $a_{16}=1,2$ by deeper binary permutations. These relabellings preserve every modulus by Note 12, Section 1.
+
+Thus we need only the five-tuples $(0,1,3,1,1)$ and $(0,1,3,2,1)$. In both tests we \emph{delete} 10 from the available list. Section 7 excludes them. This proves the five-modulus assertion.
+\newpage
+\secx{2 continued}{Consequences for a possible cover}
+For odd $c$ we necessarily have $b=1$. The two alternatives in Section 1 translate exactly to the last assertion of the theorem by the gcd criterion for intersection. If 16 or 18 is absent, insert the missing class inside $A_4$ or $A_6$, respectively, so that it cannot supply the required alternative.
+
+\tit{A short list for existence}
+The following are sufficient representatives using the reduction in Note 12 and eliminating 46 with $s=0$ and 66 with either $s$. Take $a_4=0$ and use the residues themselves, with $s=a_{10}$. Insertions and replacements are allowed in reaching this list.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$b$&$c$&$(d,e)$&$s$& Patterns&Choices\\
+\midrule
+0&2&$\{(1,1),(1,4),(2,1)\}$&1&3&3\\
+1&2&$\{(1,0),(2,0)\}$&1&2&2\\
+1&2&$\{(1,3),(2,3)\}$&$\{0,1\}$&2&4\\
+1&3&$\{1,2\}\times\{0,3,5\}$&$\{0,1\}$&6&12\\
+1&3&$(3,5)$&$\{0,1\}$&1&2\\
+\midrule
+&&&&14&23\\
+\bottomrule
+\end{tabular}
+\end{center}
+For comparison, the translation count in Section 1, where existing residues are only translated, is
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$b$ & parity of $c$ & $s=0$ & $s=1$ & Total\\
+\midrule
+0 & even &0&22&22\\
+0 & odd  &0&0&0\\
+1 & even &18&66&84\\
+1 & odd  &56&52&108\\
+\midrule
+&&74&140&214\\
+\bottomrule
+\end{tabular}
+\end{center}
+Those choices use 144 distinct five-tuples in 21 configurations of Note 11. None of the counts measures the fraction of a proof completed.
+\newpage
+\secx{3}{From the trees to original placements}
+The first twelve trees in Section 7 deal with the following five-tuples. Indices refer to the signatures in Note 11. A free entry at 36 means that modulus 36 remains in the list priced at the leaf.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Index& $(0,b,c,d,e)$& $s$ & $a_{36}$\\
+\midrule
+20&$(0,0,1,2,3)$&1&free\\
+23&$(0,0,1,3,2)$&1&free\\
+24&$(0,0,1,3,3)$&1&free\\
+44&$(0,1,2,0,1)$&1&free\\
+45&$(0,1,2,0,3)$&0&free\\
+46&$(0,1,2,1,0)$&0&free\\
+55&$(0,1,3,0,5)$&1&free\\
+64&$(0,1,3,3,0)$&0&9\\
+66&$(0,1,3,3,3)$&0&$5,9,11$\\
+66&$(0,1,3,3,3)$&1&free\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 306 placements left by Note 13 lose 92 further choices. In its notation, the indices removed entirely are $20,23,24,44,54,66$. Also remove $45,46,47$ at $s=0$ and 55 at $s=1$. The tree for 64 was already proved in Note 13 and is recomputed here for the transfer.
+
+For every removed choice and every residue modulo 36, the certificate supplies a congruence-preserving permutation of the 144 positions. It maps target free positions into source free positions. If 36 is fixed in the target, fix it on both sides, inserting it first in the source if absent. Otherwise compare just the first five and keep 36 among the remaining moduli.
+
+As in Note 13, Section 3, check a binary permutation of size 8 and a ternary permutation of size 9 for each parity. Require preservation of all coarser congruences and correspondence of the prescribed parities of $A_{10}$. The maps lift by retaining higher digits. Apply the inverse to the remaining classes. All moduli are even, so each remains one residue class of the same modulus. The file \texttt{inclusions.txt} gives all $92\cdot36=3312$ maps.
+\newpage
+\secx{4}{Testing a placement in several prime orders}
+We use Notes 7, 8, 11 and 13, included in the archive. N7.3 denotes Section 3 of Note 7. Let $U$ be the residues modulo 144 left by the five-tuple and by $A_{36}$ if fixed. Divide $U$ into the six regions $U_z$ determined by parity and residue modulo 3. Use the same sorted widths and independent ranks as in N11.1--2. The 552 listed moduli of N11.2 exclude the five fixed moduli. Also remove 36 if fixed, or 10 if testing its absence.
+
+The key change lets \emph{each inequality} use any order of $5,7,11$. An order on these primes, followed by the primes from 13 upward in increasing order, specifies the step at which each remaining modulus with a prime factor at least 5 is used. It enters at its last prime $q$ in that order. Write $m=q^a v$ and put
+\[
+ u_m=q^{-a}\ind_{\{v\mid\prod_{p\text{ before }q}p^{T_p}\}},
+ \qquad h_q(x)=\frac{(x-\delta_q)_+}{1-\delta_q}.
+\]
+Here 2 and 3 precede every listed step. The independent ranks have tails $\PP(T_p\ge k)=1/[(1-\delta_p)p^k]$ for $k\ge1$, with $\delta_2=\delta_3=0$ and $0\le\delta_p\le1-1/p$.
+
+\tit{Justification}
+At the step for $q$, all conditions except the one at $q$ are already determined by the prefix. The fraction hit on that fibre is bounded by the sum of the compatible weights $q^{-a}$. The distortion argument of N7.2 bounds the loss by the positive part $h_q$ of that sum and keeps the density at most $1/(1-\delta_q)$ relative to uniform. The rank comparison of N7.3 uses nesting in each coordinate and convexity. Both arguments require only that the other prime factors were processed earlier. The relative sizes of the three primes play no role.
+\newpage
+\secx{4 continued}{A shared assignment in every test}
+For a listed modulus entering at $q\in\{5,7,11\}$, assign its price by ordering the moduli of that step. With $B$ the sum of the preceding activations and $F_z$ the occupied fraction of the sorted ranks of 2 and 3, the price is
+\[
+ \EE\big[F_z\big(h_q(B+u_m)-h_q(B)\big)\big].
+\]
+The cost of any sublist is bounded by the sum of those prices. Indeed removing the other terms can only decrease each increment. Use N11.1 for moduli involving only 2 and 3. In a weighted sum of tests, add each modulus's costs for a single proposed assignment across \emph{all} tests and then maximize over that assignment. Changing the order of the primes does not change the residue of any class.
+
+The unlisted remainder in N8.2 is grouped by divisibility by 3 and $\gcd(m,385)$. The upper coefficient is a product of $(1-\delta_p)^{-1}$ over $p\mid\gcd(m,385)$. It is independent of the order. The provisional remainder in \texttt{rows.py} is subtracted in forming the lower demand, then restored in \texttt{low.py} before the support-based bound is subtracted. Both lower contributions are rounded down. Deleted listed terms 10 and 36 were already outside the unlisted remainder.
+
+\tit{The same cells after all three primes}
+From 13 onward every order has precisely the same earlier prime set. All cells
+\[
+ C=\big(\min(T_2,4),\min(T_3,2),\ind_{T_5>0},
+              \ind_{T_7>0},\ind_{T_{11}>0}\big)
+\]
+with $T_2\ge1$ therefore use the same reference comparison. Retain the 23 additional inequalities in N13.4--5, its shape inequalities and its rule for combining the assignments in different regions. The upper table for the 96 cells at $q\ge103$ is improved as follows.
+\newpage
+\secx{5}{Sharper bounds for the later primes}
+Write $S=10^{16}$. We start from N11.5. We give the accounting here. The detailed proofs and arithmetic are part of the certificate, in \texttt{high/PROOF.md}, \texttt{direct/PROOF.md}, \texttt{moment/README.md} and the files they identify.
+
+For each prime $q\ge103$ let $X$ be the rank product on $2,3,5,7,11$ and $T$ the rank product on $13\le p<q$. For $n=q^a d$ with $d\mid T$ count even $u\mid X$ for which $nu+1$ can be prime. The original upper estimate splits the positive part over these counts. For $D=\delta_q(q-1)$, $j=\Omega(T)$, one may use threshold $D/2^j$ for each count since $\tau(T)\le2^j$. Here $\Omega$ counts factors with multiplicity and $\tau$ counts divisors. Only the first power $a=1$ enters the improvements below.
+
+\tit{A direct calculation through $q=1009$}
+For $103\le q\le1009$, $n\le2.4\cdot10^9$ and $X\le10^6$, replace the old \texttt{mg1} bound by the larger of that bound and the new savings in each cell. The new calculation merges complete groups of known divisors. For a group with fully included prime powers forming $V\mid T$ its threshold can be
+\[
+ \max\{\tau(V)t,\ D\,2^{\Omega(V)-j}\},
+\]
+where $t=D/2^j$, increased to $4t/3$ when $T$ is nonsquarefree. Both entries are at most $\tau(V)D/\tau(T)$. The threshold for the union is at least the sum of the child thresholds by $2^v\ge v+1$. Thus a merge can only reduce the sum of positive parts. The exact construction and the guarantee that every merged group is complete are in \texttt{direct/blocks/PLAN.md}. Beyond $X=10^6$ extend only the marginal trial saving by the product-law argument of \texttt{high/HARRIS.md}.
+\newpage
+\secx{5 continued}{Trial division and a second moment}
+For $103\le q\le5003$, $n>2.4\cdot10^9$, improve the trial bound through 47. For $5009\le q\le80000$, $n>1.2\cdot10^8$, use trial primes through 97. In each cell compare with the earlier deduction on that range, retaining the stronger bound and allowing for the original extension to larger $X$.
+
+To summarize \texttt{moment/METHOD.md}, take a count $y$ after the initial divisibility tests, threshold $\ell$, $L=(y-\ell)_+$ and $R$ distinct candidates removed by further tests. The saving is $\min(R,L)$. Count single hits with multiplicity in $J$ and pairs in a possibly larger set in $B'$. For $0<c\le1$ let $a$ be the maximum of $2(cj-1)/(j(j-1))$ over integers $j\ge2$. Then
+\[
+ R\ge cJ-aB'.
+\]
+This follows candidate by candidate. For each with $j$ hits, $cj-a\binom j2\le1$. With $J'\ge J$ the relaxed single count,
+\[
+ \min(R,L)\ge cJ\ind_{\{L>0\}}-aB'-(cJ'-L)_+ .
+\]
+On each of the prescribed sets of events use
+$2\EE W_+\le\EE W+\sqrt{\EE 1\cdot\EE W^2}$ with $W=cJ'-L$ for the same positive measure. Exact interpolation between adjacent integer thresholds gives the fractional case. The implementations use one-sided bounds, including an explicit error allowance for Fourier evaluation. The interval $80000<q\le2^{26}$ has separate, consecutive improvements to the initial divisibility tests and the sieve through 97.
+
+Finally the \texttt{direct} trial filters from 47 to 997 begin \emph{after} the through-47 sieve. They use $103\le q\le1009$ with $2.4\cdot10^{10}<n\le2.4\cdot10^{11}$, and $1013\le q\le5003$ with $2.4\cdot10^9<n\le2.4\cdot10^{10}$. No deduction past 47 on either interval is reused.
+\newpage
+\secx{6}{Combining the numerical estimates}
+The entries below are totals over the 96 cells at scale $S$. The middle rows are positive deductions relative to the prior calculation. For each cell, \texttt{update.py} subtracts only its own deductions before applying any prices.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Units\\
+\midrule
+N11.5, $q\ge103$, error included&371307881952531\\
+\midrule
+Direct tests above the previous endpoints, $q\le1009$ &7523801728927\\
+Direct tests above the previous endpoints, $1013\le q\le5003$ &5021318058763\\
+Replacement for \texttt{mg1} inside the cutoff &18977064867689\\
+Marginal extension outside the cutoff &1074949999237\\
+Moment improvement, $103\le q\le5003$ &14748790506170\\
+Moment improvement, $5009\le q\le80000$ &8019546476283\\
+Two consecutive changes for $80000<q\le2^{26}$ &4764533047857\\
+\midrule
+Final bound, $q\ge103$, error included &311177877267605\\
+\bottomrule
+\end{tabular}
+\end{center}
+Keep the earlier common error $\epsilon=281437906704/S$, including the bound for all primes above $2^{26}$. The earlier stages $13\le q\le101$ still contribute at most $829792603267774/S$ in total.
+
+\tit{Test for contradiction}
+Use the weighted lower demand $D_0$ and nonnegative upper coefficients $w_C$ of N13.4--5. Use $K_C$ for the updated per-cell bounds excluding the common error. Let $u_h$ be the nonnegative coefficients of the 23 savings bounds $G_h$. The necessary inequality for a cover at each leaf is
+\[
+ g=D_0-\sum_C w_C K_C-\max_C(w_C)\epsilon
+     +\sum_{h=1}^{23} u_h G_h\le0 .
+\]
+All leaf comparisons use rational or integer arithmetic. The next table gives the minimum of the certified lower values on each tree.
+\newpage
+\secx{7}{The positive gaps}
+For each tree the verifier checks every split against the permitted assignments, allowing exchanges of as yet unused regions with equal records inside one parity as in N11.6. For each leaf it reconstructs the prices, checks the prime order in every test and takes a single maximum per listed modulus. The gap is in integer units of $10^{-32}$ before the rounding shown below.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Index & $s$ & $a_{36}$ & Leaves & Tests & $\lfloor10^9\min g\rfloor$\\
+\midrule
+20&1&free&54&3962&24302\\
+23&1&free&63&3737&15928\\
+24&1&free&44&3072&25401\\
+44&1&free&2&76&135276\\
+45&0&free&12&698&29428\\
+46&0&free&40&2439&9371\\
+55&1&free&60&4316&12145\\
+64&0&9&37&2137&1495755\\
+66&0&11&63&3921&1556503\\
+66&0&5&46&2856&14857\\
+66&0&9&126&7453&5791\\
+66&1&free&95&5595&8889\\
+\midrule
+57&absent&free&1&35&220366\\
+61&absent&free&2&149&137113\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last two trees delete modulus 10 entirely. Its original cost has already been excluded from the unlisted remainder. There is no parity assumption and no split on that modulus. These are precisely the two cases at the end of Section 2.
+
+There are 642 positive comparisons in the first part, using 40,262 tests. The last three comparisons use a further 184 tests. Positivity on every leaf contradicts the inequality in Section 6. This completes the proof.\hfill$\square$
+\newpage
+\secx{8}{How to check the result}
+In a fresh extraction use Python 3.10 or later in normal mode. Only the standard library is needed for these commands.
+\begin{verbatim}
+python3 -B integrity.py
+python3 -B rules14.py
+python3 -B check_stage.py
+python3 -B verify.py > local-output.txt
+cmp expected.txt local-output.txt
+python3 -B missing.py > local-missing.txt
+cmp missing-expected.txt local-missing.txt
+\end{verbatim}
+The first comparison checks the combined numerical inputs, the twelve case trees and all 3,312 maps. The second covers the two trees with modulus 10 removed. The separate stage check compares the price routines on the original order and tests each permutation by direct evaluation of selected terms.
+
+\tit{Scope of the numerical verification}
+The above commands start with stored numerical outputs. Rebuilding the large tables and checking the numerical error bounds require further steps. See the accompanying \texttt{README.md} for commands and locations. A complete rebuild requires C++17 and can take hours. The Fourier estimates use binary64 with controlled rounding error as specified in \texttt{moment/FOURIER.md}. The launch scripts disable contraction and fast math for those estimates.
+
+\tit{Sources and remaining question}
+The question is recorded at \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day}. The \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures statement} specifies distinct moduli. Notes 7--13 are included through \texttt{note13.zip}. Note 11 proves necessity of 4, 6 and 12. Notes 12 and 13 establish the earlier reductions.
+
+The results here do not exhibit a covering or exclude the 23 remaining choices. They are computer-assisted research from a ChatGPT session. No claim of priority, independent peer review or formal verification is made.
+\end{document}

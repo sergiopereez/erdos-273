@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={El módulo 4 es necesario en el problema 273 de Erdős},pdfauthor={Nota de investigación asistida por ordenador}}
+\renewcommand{\baselinestretch}{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Sistemas de congruencias}
+\fancyfoot[L]{\small\sffamily\color{azul}Nota de investigación \enspace · \enspace Diciembre de 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{mcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\color{tinta}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}El módulo 4 es necesario en el\\problema 273 de Erdős\par}
+\vspace{4pt}
+{\large\color{verde}Una cota uniforme mediante una criba sobre los divisores\par}
+\vspace{6pt}
+\br
+\textbf{Teorema.} Toda familia finita de clases de congruencia que cubra $\Z$ y cuyos módulos distintos sean de la forma $p-1$ con $p\ge5$ primo debe contener una clase módulo $4$. En particular, el menor de los primos empleados sería $5$.
+
+\textbf{Alcance.} La cota es independiente del mayor primo y del período de la familia. La existencia de una cobertura que incluya el módulo $4$ sigue sin decidirse aquí.
+\br
+La prueba es por contradicción y está asistida por ordenador. Se construye una probabilidad sobre el producto de las coordenadas del período. Si se omite el módulo $4$, la suma de las cotas para las probabilidades de los grupos de clases es estrictamente menor que uno. Las contribuciones para las que se usa el ordenador tienen un límite explícito. Para todos los factores primos mayores que ese límite se usa una serie geométrica.
+
+\secx{1}{Descomposición de la cota}
+Sea $q$ el mayor factor primo de un módulo $m=p-1$. Conviene distinguirlo del primo $p$ que determina el módulo. Todos los decimales de esta tabla son cotas por exceso dadas por enteros en unidades de $10^{-15}$.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Grupo & Método & Cota superior\\
+\midrule
+$q\le3$, sin $m=4$ & Suma de recíprocos & $0{,}456080109887879$\\
+$q=5$ & Distribución de exponentes & $0{,}153989792146821$\\
+$q=7$ & Distribución de exponentes & $0{,}098678975852341$\\
+$11\le q\le 10^5$ & Criba y corrección & $0{,}277953530623231$\\
+$10^5<q\le 4^{13}$ & Número de divisores & $0{,}003036040733372$\\
+$q>4^{13}$ & Tercer momento & $0{,}000305779536936$\\
+\midrule
+\textbf{Total} && $\mathbf{0{,}990044228780580}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La clave está en el cuarto renglón. Separamos los divisores formados por 2, 3, 5 y 7 de los demás. Sobre los primeros contamos qué candidatos pasan una criba de divisibilidad. Para el segundo grupo basta conservar el número de factores con multiplicidad y los residuos de los divisores. Los candidatos descartados por una prueba de composición adicional permiten restar una cantidad explícita.
+
+\newpage
+\secx{2}{De una cobertura a una suma de esperanzas}
+Suponemos que una familia como la del teorema cubre $\Z$ y omite el módulo 4. Sea $L$ el mínimo común múltiplo de sus módulos. Vemos $\Z/L\Z$ como producto de coordenadas módulo $r^{v_r(L)}$. Podemos añadir factores a $L$, en particular 2 y 3 si faltan, sin alterar la cobertura. Denotamos por $D_q$ el conjunto de módulos de mayor factor primo $q$ y por $B_q$ la unión de sus clases.
+
+Usamos la distorsión de medida de Balister, Bollobás, Morris, Sahasrabudhe y Tiba, junto con la comparación por rangos descrita en las referencias. Elegimos
+\[
+ 0\le \delta_q\le 1-1/q,\qquad
+ \gamma_q=(1-\delta_q)^{-1},\qquad h_q(x)=\gamma_q(x-\delta_q)_+,\qquad
+  x_+=\max(x,0).
+\]
+Los parámetros se dan en la sección 8. Para 2 y 3 son cero. Exponemos las coordenadas en orden creciente de primo. Fijado el prefijo, sea $\alpha$ la fracción uniforme de la coordenada $q$ cubierta por $B_q$. Damos a esa parte masa condicional $h_q(\alpha)$, uniforme dentro de ella, y al complemento la masa restante, también uniforme. Si $\alpha=0$ o 1 usamos la ley uniforme. Cada átomo tiene masa condicional a lo sumo $\gamma_q/q^{v_q(L)}$. Esto sigue de $h_q(\alpha)\le\gamma_q\alpha$ y $1-h_q(\alpha)\le\gamma_q(1-\alpha)$.
+
+Sea $I_{m,r}$ el indicador de la condición de la clase de $m$ en la coordenada $r$, igual a uno cuando $r\nmid m$. Entonces $\alpha\le\sum_{m\in D_q} q^{-v_q(m)}\prod_{r<q} I_{m,r}$. Para acotar la esperanza de $h_q$ aplicada a esta suma usamos variables independientes $T_r$ de valores enteros no negativos con
+\begin{equation}
+ \PP(T_r\ge j)=\gamma_r/r^j\qquad(j\ge1).
+ \label{eq:law}
+\end{equation}
+En efecto, para una suma $X=\sum_i z_i\ind_{S_i}$ de pesos no negativos, la suma de sus $k$ valores mayores es a lo sumo $\sum_i z_i\min\{k,|S_i|\}$. Se alcanza la cota con intervalos iniciales anidados. Lo mismo vale para $h_q(X)$, ya que basta maximizar sobre $0\le j\le k$ la suma de los $j$ mayores valores de $X$ menos $j\delta_q$ y multiplicar por $\gamma_q$. Bajo una cota por átomo la esperanza es máxima concentrando la masa, hasta dicha cota, en los valores mayores.
+
+En la coordenada $r$ una condición de exponente $j$ ocupa la fracción $r^{-j}$. Su intervalo inicial bajo esta última medida tiene probabilidad $\gamma_r/r^j$ para $j\ge1$. Sustituimos los indicadores simultáneamente por $\ind_{\{T_r\ge j\}}$, de la última coordenada anterior a $q$ a la primera. En cada paso la comparación es puntual para el prefijo y para los rangos posteriores ya introducidos. La ley de comparación no depende del prefijo, lo que justifica la independencia. Sólo importan los exponentes hasta $v_r(L)$ en la familia original.
+
+\newpage
+\secx{3}{Separar los divisores pequeños}
+Sea $R_q=\prod_{r<q}r^{T_r}$, con productos sobre primos. Podemos añadir a la comparación los módulos admisibles que falten, así como primos y exponentes mayores que los de $L$. Cada término añadido es no negativo y los rangos previos mantienen su ley. Si $q\ge5$ obtenemos
+\begin{equation}
+ \PP(B_q)\le C_q:=\gamma_q\,\EE\left(\sum_{e\ge1} q^{-e}
+   \#\{v\mid R_q:2\mid v,\ q^e v+1\text{ primo}\}-\delta_q\right)_+ .
+ \label{eq:stage}
+\end{equation}
+Para $q\le3$ usamos la suma de $1/m$ sobre $m=2^i3^j>4$ con $i\ge1$, $j\ge0$ y $m+1$ primo. Es válida por la uniformidad de las dos primeras coordenadas. Basta probar que esta suma y las cotas $C_q$ para $q\ge5$ suman menos de uno.
+
+Desde ahora, para $q\ge11$, escribimos
+\[
+ U=2^{T_2}3^{T_3}5^{T_5}7^{T_7},\qquad T=\prod_{11\le r<q} r^{T_r},
+ \qquad j=\Omega(T)=\sum_{11\le r<q}T_r .
+\]
+Sea $\tau(T)$ el número de divisores de $T$ y
+\[
+ Z_n(U)=\#\{u\mid U:2\mid u,\ nu+1\text{ primo}\},\qquad
+ F_n(t)=\EE_U (Z_n(U)-t)_+ .
+\]
+El contaje en \eqref{eq:stage} se descompone como $\sum_{d\mid T}Z_{q^ed}(U)$. Al repartir $\delta_q$ entre los pares $(e,d)$ en proporción a $q^{-e}(q-1)/\tau(T)$, los pesos suman uno. Aplicamos $(\sum_i x_i)_+\le \sum_i(x_i)_+$ y luego $\tau(T)\le2^j$. Resulta
+\begin{equation}
+ C_q\le\gamma_q\sum_{e\ge1} q^{-e}\,
+ \EE_T\sum_{d\mid T} F_{q^e d}
+       \left(\frac{\delta_q(q-1)}{2^{\Omega(T)}}\right).
+ \label{eq:split}
+\end{equation}
+La sustitución por $2^j$ reduce el umbral y aumenta la cota. Para cada $q$ el número de divisores tiene esperanza finita, y todas las sumas finales son de términos no negativos.
+
+\tit{Dos momentos que controlan las truncaciones}
+Escribimos $D(U)=T_2(1+T_3)(1+T_5)(1+T_7)$ para el número de divisores pares de $U$. De \eqref{eq:law} y la independencia se deduce
+\begin{equation}
+ M:=\EE D(U)=\frac32\Big(1+\frac{\gamma_5}4\Big)
+                        \Big(1+\frac{\gamma_7}6\Big),\qquad
+ A_q:=\EE\tau(T)=\prod_{11\le r<q}\Big(1+\frac{\gamma_r}{r-1}\Big).
+ \label{eq:moments}
+\end{equation}
+En particular, $F_n(t)\le M$ para $t\ge0$.
+
+\newpage
+\secx{4}{La criba y su distribución}
+Sea $W=3\cdot5\cdot7\cdot11\cdot13=15015$. Si $n=q^e d$ aparece en \eqref{eq:split}, entonces $n\ge11$, $\gcd(n,105)=1$ y $nu+1\ge23$ para $u$ par. Todo primo de esa forma pasa la prueba $\gcd(nu+1,W)=1$. Denotamos por $Z_i^W(U)$ el conteo que usa esta prueba, con $i=n\bmod W$, y por $F_i^W(t)$ la esperanza correspondiente. Reemplazar $F_n$ por $F_i^W$ da una cota superior. Más adelante restaremos un ahorro certificado.
+
+\tit{Tabla de los cuatro primeros exponentes}
+Truncamos los cuatro $T_r$ de $U$ mediante el mínimo con $(24,15,10,8)$, respectivamente, y llamamos $U'$ al producto truncado. Para cada $i$ se construye la tabla de indicadores de $\gcd(iu+1,W)=1$ y se suman los prefijos en las cuatro dimensiones para obtener cada $Z_i^W(U')$. Se omite $T_2=0$, que tiene contribución nula. Para cada átomo truncado $v$ usamos un peso $w_v$ redondeado por defecto. Si
+\[
+ \varepsilon=M-\sum_v w_v D(v),
+\]
+el error en la esperanza de la parte positiva está acotado por $\varepsilon$ uniformemente en $i$ y $t\ge0$. En efecto, cada divisor omitido puede aumentar la cuenta a lo sumo en uno, la parte positiva es 1-Lipschitz y las masas redondeadas hacia abajo pierden a lo sumo el momento que falta. Las tablas guardan $\sum_v w_v(Z_i^W(v)-k)_+$ para $0\le k\le1536$. La interpolación lineal es exacta entre enteros. Por encima del límite usamos el valor en 1536.
+
+\tit{Distribución modular de los divisores restantes}
+Antes de procesar $q$ mantenemos los coeficientes
+\[
+ D_{j,i}=\EE_T\!\left[\ind_{\{\Omega(T)=j\}}
+               \#\{d\mid T:d\equiv i\bmod W\}\right].
+\]
+Inicialmente $D_{0,1}=1$. Sea $S_r$ la transformación que envía la masa del residuo $i$ a $ri\bmod W$, sumándola si coinciden varios orígenes. Sobre el vector de series $\sum_j D_{j,\cdot} X^j$, incorporar un primo $r$ corresponde al operador
+\begin{equation}
+ (1-\gamma_r/r)I+\gamma_r(1-1/r)
+ \left[(I-XI/r)^{-1}(I-XS_r/r)^{-1}-I\right].
+ \label{eq:operator}
+\end{equation}
+En efecto, el coeficiente de $X^k$, para $k>0$, es $\gamma_r(1-1/r)r^{-k}\sum_{a=0}^k S_r^a$. Éstas son exactamente la probabilidad de $T_r=k$ y las $k+1$ elecciones de la potencia de $r$ en $d$. La expresión entre corchetes sólo usa coeficientes positivos en grados mayores que cero y tiene constante cero. Se implementa mediante dos recurrencias geométricas sin restar cantidades redondeadas.
+\newpage
+\secx{5}{La corrección por candidatos compuestos}
+Para $11\le q\le10^5$ se trunca $D_{j,i}$ a $j\le20$ y se redondea por defecto, obteniendo $\widehat D_{j,i}$. En \eqref{eq:split} se suman los productos de estos coeficientes con las tablas de la sección 4 en el residuo $q^e i$. Se incluye $e=1$ y se sigue hasta el primer $E$ con $q^E\ge20\,000\,000$. Para incorporar todos los errores basta añadir en cada etapa
+\begin{equation}
+ \frac{\gamma_q}{q-1}\left[
+ A_q\varepsilon+M\left(A_q-\sum_{j,i}\widehat D_{j,i}\right)
+                 +\frac{MA_q}{q^E}\right].
+ \label{eq:error}
+\end{equation}
+Los tres términos cubren, en orden, la tabla de cuatro exponentes, la distribución modular y las potencias de $q$ restantes. Los momentos se redondean hacia arriba en estas expresiones. El resultado sumado hasta $10^5$ es como máximo $0{,}590997701161177$.
+
+\tit{Qué cantidad se puede restar}
+Para cada $n=q^e d\le12\,000\,000$ de \eqref{eq:split}, usamos una segunda caja, ahora con límites $(12,6,4,3)$, y escribimos $U''$ para su producto truncado. En esa caja sea $a=Z_{n\bmod W}^W(U'')$. De los $a$ candidatos se descartan sólo los que se comprueba que son compuestos. El número restante es $b$. Para todo $t\ge0$,
+\begin{equation}
+  (a-t)_+-(b-t)_+
+  \ \le\ (Z_{n\bmod W}^W(U)-t)_+-(Z_n(U)-t)_+ .
+  \label{eq:saving}
+\end{equation}
+En efecto, la diferencia de la izquierda es $\min(a-b,(a-t)_+)$. Tanto $a$ como $a-b$ están acotados superiormente por sus análogos en el producto completo, ya que cada descarte es válido. En particular, el ahorro es no negativo y puede promediarse con pesos redondeados hacia abajo.
+
+La criba inicial admite los candidatos coprimos con $W$. Para el descarte adicional se comprueba si $nu+1$ tiene un factor primo entre 17 y 2500. Si $nu+1\le4^{13}$ se usa en su lugar una criba completa de Eratóstenes. En el caso más grande, todo divisor detectado es propio. Se aceleran las pruebas preparando las posiciones de $u$ para las cuales $n\equiv-u^{-1}\pmod{\ell}$ para cada primo $\ell$ de la lista. Son posiciones en una tabla de bits, no pruebas probabilísticas.
+
+\tit{El peso de cada corrección}
+La condición $d\mid T$ tiene probabilidad $\prod_{r^k\parallel d}\gamma_r/r^k$. Por tanto el factor que multiplica la esperanza condicional de \eqref{eq:saving} en \eqref{eq:split} es
+\[
+  \frac{\gamma_q}{q^e}\prod_{r^k\parallel d}\frac{\gamma_r}{r^k}
+  =\frac{\gamma_q}{n}\prod_{r\mid d}\gamma_r .
+\]
+Aquí y en adelante, los productos con índice $r$ recorren primos.
+
+\newpage
+\secx{6}{Condicionar el número de factores}
+Para calcular el umbral de \eqref{eq:saving} necesitamos la ley de $\Omega(T)$ bajo $d\mid T$. La función generadora de $T_r$ es
+\begin{equation}
+ \EE X^{T_r}=\frac{1-1/r}{1-X/r}\,(1-\beta_r+\beta_r X),
+ \qquad \beta_r=\frac{\gamma_r-1}{r-1}.
+ \label{eq:factor}
+\end{equation}
+La identidad se comprueba desarrollando las series. Dado $T_r\ge k$ con $k\ge1$, la ley de $T_r-k$ tiene colas $r^{-j}$. Por tanto, para condicionar por $r^k\parallel d$ quitamos el factor lineal de \eqref{eq:factor} y desplazamos el exponente en $k$. La independencia permite hacerlo para todos los primos de $d$.
+
+Si la serie antes de una división tiene coeficientes $a_j$, la serie tras ella tiene coeficientes
+\[
+ b_{-1}=0,\qquad b_j=(a_j-\beta_r b_{j-1})/(1-\beta_r).
+\]
+El programa mantiene intervalos. Para el extremo inferior usa el extremo inferior de $a_j$ y el superior de $b_{j-1}$, y al revés para el extremo superior. Si el extremo inferior resulta negativo se sustituye por cero. Sólo se conservan los grados de 0 a 20 antes del desplazamiento. Los grados restantes aportan un ahorro no negativo, que se omite.
+
+Sean $P_j$ las probabilidades condicionales redondeadas por defecto de $\Omega(T)=j+\Omega(d)$. Definimos
+\[
+ g(k)=\sum_{j=0}^{20}P_j(k-t_j)_+,\qquad
+ t_j=\frac{\delta_q(q-1)}{2^{j+\Omega(d)}} .
+\]
+Se necesita una cota \emph{inferior} para $g(a)-g(b)$. Se redondean hacia abajo los incrementos de $g$, no sus dos valores por separado. Si $t_j=l+\theta$, $l$ entero y $0\le\theta<1$, la contribución a la pendiente discreta aumenta en $P_j(1-\theta)$ en $l+1$ y en $P_j\theta$ en $l+2$. Dos sumas acumuladas de estos incrementos producen una tabla cuyas diferencias son cotas inferiores válidas.
+
+La enumeración descendente de los factores de $n$ visita cada $n$ una vez. Su mayor factor es $q$, se escoge su exponente $e$ y los demás primos están entre 11 y $q-1$. Se hacen $1\,528\,354$ correcciones. Sumadas con los pesos de la sección anterior y las masas inferiores de la segunda caja, dan al menos
+\[
+ 0{,}313044170537946.
+\]
+Se resta esta cantidad de la cota de la criba \emph{completa}, que ya incluye los errores de \eqref{eq:error}. Es legítimo porque \eqref{eq:saving} compara los conteos originales antes de cualquier redondeo o truncación de la cota superior. Así obtenemos
+\[
+  \sum_{11\le q\le10^5} C_q
+  \le 0{,}590997701161177-0{,}313044170537946
+  =0{,}277953530623231.
+\]
+
+\newpage
+\secx{7}{Control de todos los primos restantes}
+Para $10^5<q\le Q=4^{13}$ se toma $\delta_q=1/2$ y se prescinde de la prueba modular. Se usa $Z_n(U)\le D(U)$ en \eqref{eq:split}. El resultado ya no depende de $e$ ni del residuo de $d$, de modo que $\sum_{e\ge1} q^{-e}=1/(q-1)$ y se aplica \eqref{eq:operator} con módulo 1. La tabla de $D(U')$ cubre todos los valores hasta el tamaño de la caja. Se redondea por defecto el umbral $(q-1)/2^{j+1}$ al entero anterior, lo que aumenta la parte positiva. Se incluyen los dos primeros errores de \eqref{eq:error}. El cálculo produce la cota $0{,}003036040733372$.
+
+\tit{Una estimación analítica sin límite superior}
+Para $q>Q$ seguimos con $\delta_q=1/2$. Sea $V_q=T_2\prod_{3\le r<q}(1+T_r)$ el número de divisores pares de $R_q$ y sea $M_3(q)=\EE V_q^3$. El argumento de la parte positiva en \eqref{eq:stage}, antes de restar $\delta_q$, está acotado por $V_q/(q-1)$. La desigualdad $2(x-1/2)_+\le (32/27)x^3$ para $x\ge0$ se obtiene maximizando el cociente, cuyo máximo se alcanza en $x=3/4$. Así,
+\[
+ C_q\le\frac{32 M_3(q)}{27(q-1)^3}.
+\]
+El momento empieza en $\EE T_2^3\,\EE(1+T_3)^3=13\cdot33/4$. Por \eqref{eq:law}, cada primo $r\ge5$ incorporado multiplica el momento por
+\[
+ 1+\gamma_r\sum_{j\ge1}\frac{(j+1)^3-j^3}{r^j}
+  =1+\gamma_r\frac{7r^2-2r+1}{(r-1)^3}.
+\]
+El momento $M_*$ tras incorporar todos los primos hasta $Q$ es a lo sumo $125876333754846213/10^5$.
+
+Para $x=2^k Q$, todos los primos de $(x,2x]$ dividen $\binom{2x}{x}\le4^x$. Como $x\ge4^{13}$, hay a lo sumo $x/13$ de ellos. El multiplicador de cada uno es a lo sumo $1+14{,}01/x$, pues al escribir $y=r-1\ge x$ el incremento es $14/y+24/y^2+12/y^3$. El crecimiento del momento durante el intervalo es entonces menor que $\exp(14{,}01/13)<3$. Basta usar $\log 3>1+1/12$, que se deduce de los dos primeros términos de la serie de $2\operatorname{arctanh}(1/2)$.
+
+Por tanto $M_3(q)\le3^{k+1}M_*$ en ese intervalo. Usando $q-1\ge x$ y sumando,
+\[
+ \sum_{q>Q} C_q \le \frac{32}{27}\frac{3 M_*}{13 Q^2}
+       \sum_{k\ge0}(3/4)^k
+   =\frac{384 M_*}{351 Q^2}\le0{,}000305779536936 .
+\]
+Esto prueba la última fila de la cota y justifica el paso a primos arbitrariamente grandes.
+\newpage
+\secx{8}{Primeras etapas y parámetros}
+Queda explicar el cálculo de las tres primeras contribuciones. Para $q=3$ el índice agrupa también las potencias de 2. Sea $V$ el número de divisores pares del producto de las potencias anteriores a $q$. Su esperanza $M_q'$ es, respectivamente,
+\[
+  1,\qquad \frac32,\qquad \frac32(1+\gamma_5/4)
+       \qquad(q=3,5,7).
+\]
+Los exponentes anteriores se truncan con los límites de la primera caja de la sección 4. Para la potencia de $q$ se toman los exponentes hasta $E=15,10,8$ respectivamente. Se comienza en $e=0$ para $q=3$ y en $e=1$ para $q=5,7$. Sólo se admiten $m>4$. Para $m+1\le4^{13}$ la prueba de primalidad es exacta y para valores mayores se admiten todos los que carezcan de un divisor primo hasta $10\,000$. Esta relajación aumenta la suma.
+
+Sea $L_q$ el momento del número de divisores pares tras truncar los exponentes anteriores y redondear las masas por defecto. Por la cota de Lipschitz $\gamma_q$ de $h_q$, al resultado de la caja basta añadir
+\[
+  \frac{\gamma_q}{q-1}\left[b_q(M_q'-L_q)+M_q' q^{-E}\right],
+  \qquad b_3=3,\quad b_5=b_7=1.
+\]
+El primer término usa la suma de todas las potencias permitidas, y el segundo la de las omitidas. En $q=3$ la esperanza con $\delta_3=0$ es la suma de recíprocos, pues la potencia $2^i$ está disponible con probabilidad $2^{-i}$. Así se obtienen las tres primeras filas de la tabla inicial.
+
+\tit{Valores de $1000\delta_q$}
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$q$ &5&7&11&13&17&19&23&29\\
+$1000\delta_q$ &208&166&300&250&250&222&273&286\\
+\midrule
+$q$ &31&37&41&43&47&53&59&61\\
+$1000\delta_q$ &267&222&200&238&261&231&224&267\\
+\midrule
+$q$ &67&71&73&79&83&89&97&101\\
+$1000\delta_q$ &242&229&222&205&244&227&208&220\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para 2 y 3 se usa cero. Después de 101 se toman, en orden, los valores 235, 250, 265, 280, 305, 325, 355 y 395. Los intervalos correspondientes son abiertos por la izquierda y cerrados por la derecha y tienen extremos consecutivos 101, 250, 500, 1000, 2500, 5000, 10\,000, 30\,000 y 100\,000. Para los primos posteriores se usa 500.
+
+\textbf{Conclusión.} Las seis cotas suman menos de uno. La probabilidad de la unión de las clases es a lo sumo esa suma, lo que contradice la cobertura del producto. Toda cobertura debe por tanto incluir el módulo 4. \hfill$\square$
+
+\newpage
+\secx{9}{Guía de verificación}
+Se adjunta el programa \texttt{four.cpp}. Se requiere C++17 con enteros sin signo de 128 bits, por ejemplo GCC o Clang. Desde la carpeta del certificado se ejecutan las órdenes siguientes.
+\begin{verbatim}
+c++ -O3 -std=c++17 -Wall -Wextra -Werror -pthread four.cpp -o four
+./four 4
+\end{verbatim}
+El último argumento indica el número de hilos de la corrección. La salida completa está en \texttt{expected.txt}. La suma final, en unidades de $10^{-15}$, debe ser \texttt{990044228780580}. El programa genera sus propios datos sin acceder a fuentes externas.
+
+\tit{Correspondencia entre argumento y programa}
+\begin{center}
+\begin{tabular}{@{}lp{9.7cm}@{}}
+\toprule
+Función o clase & Operación\\
+\midrule
+\texttt{smooth\_and\_early} & Tres cotas de la sección 8.\\
+\texttt{Box}, \texttt{tables} & Conteos y pérdida del primer momento de la sección 4.\\
+\texttt{Outer} & Recurrencia \eqref{eq:operator}, interpolación y errores \eqref{eq:error}.\\
+\texttt{Filters}, \texttt{Correction} & Criba adicional, gradientes y pesos de las secciones 5 y 6.\\
+\texttt{Law} & Intervalos para los coeficientes condicionales de \eqref{eq:factor}.\\
+\texttt{tail} & Ambas cotas de la sección 7.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las probabilidades y los importes se expresan a escala $10^{15}$ y el tercer momento a escala $10^5$. Se usan divisiones enteras dirigidas. La suma de productos de una tabla por la distribución de los divisores está acotada, antes de dividir por la escala, por $M A_q 10^{30}$. Se comprueban las conversiones de los cocientes grandes a 64 bits. Se ha repetido el cálculo con controles de desbordamiento de Clang. Las pruebas adicionales del paquete son controles de implementación y no sustituyen la comprobación del argumento.
+
+\tit{Fuentes y estado de revisión}
+\small
+El \href{https://erdosproblemaday.com/problem/273}{problema 273} usa módulos distintos según la \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{formulación de Formal Conjectures}. L. Eriksson obtuvo en una \href{https://airr.science/papers/ARR-2026-0470Q1HM1B94Q9RG/}{prepublicación de diciembre de 2026} la condición $p_{\min}\le293$. El repositorio de \href{https://github.com/idealombrer/erdos-273-covering-pm1}{ideal\_ombrer} contiene una cota para los módulos con factores 2 y 3. En esta nota se recalcula esa contribución.
+
+El método se apoya en R. Hough \href{https://arxiv.org/abs/1307.0874}{(2015)}, P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe y M. Tiba \href{https://arxiv.org/abs/1811.03547}{(2022)}, y en la comparación por rangos de X. Dai, H. Li, J. Li y S. Yi \href{https://arxiv.org/abs/2611.15110}{(2026)}. Es también antecedente directo la \href{https://zenodo.org/records/25027823}{nota de F. Majchrzak} sobre el caso finito de este problema.
+
+Texto y código elaborados con ChatGPT en una sesión de investigación. Se trata de una demostración asistida por ordenador, con comprobaciones locales, pendiente de revisión externa y de formalización. No se reivindica prioridad.
+\end{document}
+

@@ -1,0 +1,259 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Modulus 16 in Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Modulus 16}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 16 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Modulus 16 in Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A necessary class and a joint estimate for two prime coordinates\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can a finite family $A_m=a_m+m\Z$ cover all integers if its moduli are distinct and every $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} Every such cover contains a class modulo 16. In particular, it uses all five smallest permitted moduli
+\[
+                            4,\quad6,\quad10,\quad12,\quad16.
+\]
+Also $A_{16}\cap A_4=\varnothing$.
+
+\tit{The main idea}
+A missing modulus 16 can be inserted with $A_{16}\subset A_4$. This changes no covered integer. If the class was already present and met $A_4$, it was already contained in $A_4$ since $4\mid16$. Therefore one proof excluding containment handles both assertions.
+
+After normalization, the earlier results leave sixteen choices with this containment. They reduce to three cases. Two are excluded by the estimates of Note 15 with new numerical weights. For the third we bound the cost of avoiding two prime coordinates together using a finite network flow.
+
+\tit{Distance to the original question}
+This is a computer-assisted partial result. The list of necessary choices on the original residues goes from 188 to 172. The shorter list of 22 choices for the existence problem in Note 15 is unchanged. Its construction already permitted moving a contained class to another place. The theorem does not decide the original question.
+
+The archive contains the cases and checking programs, together with Note 15 and the earlier proofs it uses. References such as N15.3 mean Section 3 of Note 15.
+\newpage
+\secx{1}{The three cases}
+By N15 the first four permitted moduli are compulsory. Insert 16 if needed, as on page 1. Insert 18 arbitrarily if absent. Record the residues at $4,6,12,16,18$ and the parity of the residue at 10 as
+\[
+                         (0,b,c,d,e),\qquad s\in\{0,1\}.
+\]
+Successive translations by multiples of the preceding period give $0\le b<2$, $0\le c<12$, $0\le d<4$ and $0\le e<6$. These preserve containment, which is exactly $d=0$.
+
+Intersect $d=0$ with the conditions in N15.3. The file \texttt{rules16.py} and the maps checked by \texttt{verify.py} give the following three targets.
+\begin{center}\small
+\begin{tabular}{@{}rrrrlrr@{}}
+\toprule
+Index& $b$ & $c$ & $d$ & $e$ & $s$ & Sources\\
+\midrule
+43&1&2&0&0&1&6\\
+45&1&2&0&3&1&6\\
+55&1&3&0&5&0&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each source there is a permutation modulo 144 sending the free positions of the target into the free positions of the source. It acts separately in the two parities. The coordinates on each side are the three binary digits above parity and two ternary digits. The permutations preserve congruences at every lesser depth. The inverse images of all remaining classes are then single classes with the same moduli, by the lifting argument in N15.3. In particular the target parity at 10 is respected. This proves that excluding the three targets suffices.
+
+\tit{What will be estimated}
+Fix a target and one region $z$ of the free residues, specified by parity and residue modulo 3. Its mass $M_z$ is its size divided by 144. As in N15, a listed modulus is an eligible $m\le10^6$ with no prime factor exceeding 11, outside the five fixed classes. There are 552 such labels. The 35 supported on 2 and 3 use N15.4. The next sections give an alternative price for the remaining 517. Only the tree for 45 uses this alternative.
+\newpage
+\secx{2}{A bound for two prime coordinates}
+Work on a period divisible by all moduli and all fixed small powers in use. By the Chinese remainder theorem the coordinates are finite prime-power spaces. Write $\gamma_l=(1-\delta_l)^{-1}$ and $0\le\delta_l\le1-1/l$. A measure of mass at most 1 will be called a subprobability. We charge the missing mass.
+
+Choose an order $p,q,r$ of $5,7,11$ with $q<r$. Fix the coordinates through $p$ for now. Consider the active listed classes that have a factor $q$ or $r$. Let $b$ be the sum of $q^{-i}$ over the classes with power $q^i$ and no factor $r$, and $c$ the analogous sum for $r$. Let $N_{ij}$ count the classes with exact powers $q^i,r^j$ for $i,j\ge1$. Write
+\[
+ v_i=\gamma_q/q^i,\qquad w_j=\gamma_r/r^j\quad(i,j\ge1),\qquad v_0=w_0=1.
+\]
+Use the upper charge
+\[
+ B(b,c,N)=\max_{0\le s,t\le1}\left\{
+ t\gamma_q(b-\delta_q)+s\gamma_r(c-\delta_r)
+ +\sum_{i,j}N_{ij}\min(s,v_i)\min(t,w_j)\right\}.
+\]
+Here $s,t$ are local variables. The maximum is attained at breakpoints, including 0 and 1, by separate linearity between breakpoints.
+
+\textbf{Claim.} There is a subprobability on the pair, avoiding all these classes, of missing mass at most $B$. Its marginals are bounded by $\gamma_q,\gamma_r$ times uniform, and its joint density by $\gamma_q\gamma_r$ times uniform.
+
+\textbf{Proof.} First use the actual union lengths $b',c'$ for the classes involving only one of the two primes. Delete those rows and columns. Scale the axes by $\gamma_q,\gamma_r$, leaving lengths $A=\gamma_q(1-b')$ and $D=\gamma_r(1-c')$. Give each row capacity equal to its scaled length from the source, each column its length to the sink, and each remaining permitted cell capacity equal to its scaled area.
+
+Every cut has capacity at least
+\[
+ A-S+D-T+ST-\sum_{i,j}N_{ij}\min(S,v_i)\min(T,w_j),
+\]
+where $S\le A$ is the row length on the source side and $T\le D$ the column length on the sink side. Indeed each forbidden rectangle removes at most the indicated product from the crossing area.
+\newpage
+\secx{2 continued}{The cut and its consequences}
+The deficit from 1 is at most $B$. To check the linear part set
+\[
+                  F=1-A-D+S+T-ST .
+\]
+We need $F\le t(1-A)+s(1-D)$ while keeping the mixed terms at least as large.
+\begin{itemize}
+\item For $S,T\le1$ and $A,D\ge1$ take $s=S,t=T$. The difference of the two sides is
+\[
+ (1-T)(1-A)+(1-S)(1-D)-(1-S)(1-T)\le0.
+\]
+\item For $T\le1$ and either $S\ge1$ or $D\le1$, use $s=1,t=T$. The difference is $(1-T)(S-A)\le0$. Interchanging axes gives the counterpart when $S\le1$ and either $T\ge1$ or $A\le1$.
+\item For $S,T\ge1$ take $s=t=1$. The difference is $-(1-S)(1-T)\le0$.
+\end{itemize}
+Each choice works for the mixed terms as $v_i,w_j\le1$. The max-flow min-cut theorem gives the subprobability, truncating the total flow to 1 if necessary. Replacing $b',c'$ by the larger sums $b,c$ can only increase the bound. This proves the claim.
+
+\tit{Increasing differences}
+The charge $B$ is nonnegative, nondecreasing and convex in its input vector. It is also supermodular, meaning that adding an input increment cannot decrease the gain from adding an increment in another coordinate. Indeed, the expression inside the maximum has increasing differences jointly in $s,t$ and all the inputs. For two inputs use the coordinatewise maximum and minimum of their optimizers as candidate optimizers at the corresponding maximum and minimum of the inputs. The supermodular inequality for the expression gives that for $B$. Convexity handles repeated increments of a single input. The slopes in $b,c$ are bounded by $\gamma_q,\gamma_r$.
+
+These facts will allow us to put the classes in any order and use their successive increases in cost as upper prices for any subfamily.
+\newpage
+\secx{3}{Using spare capacity at the first prime}
+Return to the prefix before $p$. Let $a$ be the sum of $p^{-i}$ over the active listed classes with $p^i$ as their only power among $p,q,r$. Avoid them by assigning at most $\gamma_p$ times uniform on their complement, keeping total mass at most 1. The loss is at most
+\[
+                        h_p(a)=\gamma_p(a-\delta_p)_+.
+\]
+
+In a given test designate one of $q,r$ as the target prime, say $q$. A target class has exact product $pq$ among the powers of $p,q,r$. Let $C$ be the number of active targets, and put
+\[
+                    \lambda=(p-1)/p^2,\qquad
+                    L=\min\{C,(\delta_p-a)_+/\lambda\}.
+\]
+For $\lfloor L\rfloor$ of the targets cap the total mass on their individual required residues modulo $p$ at $\gamma_p/p^2$ instead of $\gamma_p/p$. If needed, lower the cap on one further such residue by the fractional part of $L$ times $\gamma_p\lambda$. Repeated requirements on the same residue use the smallest cap. This reduces capacity by at most $\gamma_p\lambda L$.
+
+When $a<\delta_p$ the capacity before these reductions is at least $\gamma_p(1-a)=1+\gamma_p(\delta_p-a)$. Thus mass 1 can still be assigned. Otherwise nothing is reduced. In every case the bound $h_p(a)$ still holds. Each atom keeps its original upper bound.
+
+\tit{Integrating the pair estimate}
+For any nonnegative increasing supermodular set function of active labels, replace each condition by an initial interval of its upper mass in $[0,1]$. This can only increase the integral over a subprobability. To see it, order the labels by decreasing upper mass. Charge their successive increments to the labels present at a point. These increments dominate the value above its empty-set value, and integrating gives the initial-interval calculation.
+
+Normally a restriction modulo $p^i$ receives length $\gamma_p/p^i$ for $i>0$ and 1 for $i=0$. The target reduction changes only the interval of exact rank 1, of length $\gamma_p\lambda$. On it use the linear interpolation between $C-\lfloor L\rfloor$ and $C-\lceil L\rceil$ targets, in proportions giving mean $C-L$. All targets have identical effects on $B$.
+\newpage
+\secx{4}{Why the combined charge can be priced}
+For each set of active labels take $h_p(a)$ plus the integral of $B$ from Section 3. We show that this combined function is increasing and supermodular in the individual labels.
+
+The only term requiring proof beyond Section 2 is the charge for exact rank 1 combined with $h_p(a)$. With the other pair labels held fixed, let $f$ be the piecewise linear interpolation of
+\[
+                     k\longmapsto B(b_0+k/q,c,N)
+                       \qquad(k=0,1,\ldots),
+\]
+where $b_0$ omits the targets. If the target prime is $r$, interchange the two sides. The slopes are nonnegative, nondecreasing and at most $\gamma_q/q\le1$ in the displayed case. They are nondecreasing as any other pair input increases.
+
+The expression to consider is
+\[
+ \begin{cases}
+  \gamma_p\lambda f\big((C+(a-\delta_p)/\lambda)_+\big),
+          &a\le\delta_p,\\
+  \gamma_p(a-\delta_p)+\gamma_p\lambda f(C),
+          &a\ge\delta_p .
+ \end{cases}
+\]
+Below the breakpoint, convexity and the slope properties give increasing differences in $a,C$ and between either of them and any other input. Above it the dependence of the pair term on $a$ is constant. The change in slope of the displayed expression as a function of $a$ at $\delta_p$ is nonnegative, since the left slope is at most $\gamma_p$. Thus repeated increases of $a$ retain convexity. For fixed $a,C$ the two interpolation weights are fixed, preserving increasing differences in any two remaining inputs. The terms of other ranks follow directly from Section 2.
+
+\tit{From charges to prices}
+Compress the binary and ternary coordinates as in N15.4, using the preceding supermodularity. For clarity, in a fixed ternary row of width $u$ on the unit scale, a binary condition of depth $i$ has mass at most $\min(u,2^{-i})$. Replace it by an initial interval using Section 3. At each resulting binary position apply the same procedure to the available ternary rows. This gives exactly the diagram with sorted widths. Successive increases of the resulting charge along any order of the 517 listed labels give individual prices. Their sum over any sublist is an upper bound by increasing differences.
+\newpage
+\secx{5}{What happens at all later primes}
+There is a point to check here. With the new measure the two coordinates $q,r$ can be dependent. To keep the earlier estimates we prove a comparison for positive parts using just the rectangle bounds from Section 2.
+
+After rearranging the subsequent coordinates as in N7.3, the expression at a fixed later rank has the form
+\[
+                      \left(\sum_l a_l\ind_{E_l}-d\right)_+ .
+\]
+Each $E_l$ specifies a single residue on each axis at depths $i_l,j_l$, allowing zero depth. The nonnegative coefficients and threshold are rational. Each rectangle of depths $i,j$ has mass at most $v_i w_j$, even with one or both depths zero.
+
+\textbf{Comparison.} Its integral is at most the expectation obtained by replacing $E_l$ by $\{I\ge i_l,J\ge j_l\}$ for independent ranks with tails $v_i,w_j$.
+
+\textbf{Proof.} Clear denominators and split each term into unit copies. Process them in nondecreasing order of second depth. For a new copy of depths $i,j$, let $h$ be the larger of $i$ and the $d$-th smallest first depth among the earlier copies. If fewer than $d$ copies precede it, take $h=\infty$. For $d=0$ take $h=i$. The increase on the independent rank grid has expectation $v_h w_j$, with $v_\infty=0$.
+
+On the actual space keep a list of at most $d$ unpaid copies for each current residue on the second axis. On refinement copy the list to every descendant. Add the new copy to its required residue. Upon overflow discard a copy of greatest first depth. Its first depth is at least $h$, because the other $d$ earlier entries in the list before addition have maximum depth at least the $d$-th smallest earlier depth, and the maximum also dominates $i$.
+
+Charge the rectangle given by the discarded copy's first residue reduced to depth $h$ and the current second residue. It has mass at most $v_h w_j$. At any physical point each active copy was charged along its branch or is among at most $d$ unpaid copies. Thus the sum of charged indicators bounds the positive part. This gives the comparison after integration and division by the initial scale. For $d=0$ the new copy is charged immediately.
+\newpage
+\secx{6}{Combining the bounds}
+After Section 5, rearrange the $p$ conditions for the later positive parts using the ordinary upper lengths from Section 3, ignoring the extra target reductions. Then rearrange the two earlier coordinates as in Section 4. The later charge therefore uses exactly the same 96 reference cells as N15, with the same coefficients at the chosen caps.
+
+At each step we may lose mass. A complete cover requires at least the initial mass in total losses and subsequent charges. Indeed, the surviving measure is supported outside the classes already avoided, and the uncovered part must still be covered by the remaining classes. The loss of mass at the earlier step plus any upper bound on the later charge is then an upper bound on the initial mass. The distortion estimates of N7.2--3 apply to the remaining primes after 11.
+
+For a listed term on 2 and 3 alone use the earlier price $v_{m,z}$. An unlisted term with no prime above 11 costs at most
+\[
+                        \frac{1}{m}\prod_{\substack{l\mid m\\l=5,7,11}}\gamma_l
+\]
+on a compatible region, by the density bounds on exactly its restricted axes. For the pair use the marginal bounds if one axis is absent. Thus N11.3 still applies, grouped by the divisibility of $m$ by 3 and $\gcd(m,385)$.
+
+\tit{Integer test}
+For a positive combination of inequalities, price a listed modulus by the maximum over its allowed assignments after adding its weighted prices. The remaining steps are those of N15.6. At scale $S=10^{16}$ let $b$ be the lower demand including the provisional remainder, $a$ its downward-rounded correction, $y$ the vector of 96 upper rates and $u$ the lower multipliers for the assignment inequalities. The high costs $K$, common error $E$ and assignment deductions $D$ are also in units of $1/S$. A cover requires
+\[
+               (b+a)S-\max_i(y_i) E-\sum_i y_i K_i+\sum_j u_j D_j\le0 .
+\]
+This test is made at every leaf. The thresholds, positive multipliers, orders and assignment inequalities used to prove each contradiction are part of the certificate. Finding them by optimization is separate from checking them.
+\newpage
+\secx{7}{The finite contradiction}
+Use the first 32 arrays of N15.6. Each tree also uses the arrays below, computed by the same integer procedure and rounded down to multiples of $10^{-8}$. The columns give the last prime, the upper limit on the rank product and the number of iterations.
+
+\begin{center}\small
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Index&File & Arrays & Prime & Limit & Iterations\\
+\midrule
+43&\texttt{pick43.txt}&10&47&3\,700\,000&64\\
+45&\texttt{bank1.txt}&3&83&20\,000\,000&105\\
+45&\texttt{bank2.txt}&3&73&16\,000\,000&82\\
+45&\texttt{bank3.txt}&6&53&10\,000\,000&63\\
+55&\texttt{pick55.txt}&12&53&5\,000\,000&73\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every tree starts with only the parity of the residue at 10 fixed beyond the five classes. A split checks all assignments of the next label up to the symmetries of N15.7. In particular no restriction is imposed on the largest modulus, on the number of classes or on the number of primes in the period.
+
+\tit{Results}
+Write $g$ for the left side in Section 6 divided by $S^2$. The last column is $\lfloor10^9\min g\rfloor$.
+\begin{center}\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Index&Estimate & Leaves & Weighted tests & Gap\\
+\midrule
+43&N15.4&92&5\,769&3\,548\\
+45&Sections 2--5&497&33\,579&8\,079\\
+55&N15.4&383&27\,978&1\,329\\
+\midrule
+&Total&972&67\,326&1\,329\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact minimum is $132969195176051848272018849/10^{32}$. Thus all three trees lead to contradictions. The 16 maps from Section 1 exclude every choice with $d=0$, proving the theorem.
+
+The remaining 172 choices use 106 tuples and 15 configurations in the sense of N11.1. In particular, if 18 is absent then N15 still requires $d=2$. This last case is a possible further reduction to investigate.
+\newpage
+\secx{8}{Reproduction and scope}
+Extract the archive into an empty directory. Use Python 3.10 or later in normal mode. The following commands need only its standard library.
+\begin{verbatim}
+python3 -B integrity.py
+python3 -B rules16.py
+python3 -B check_stage.py
+python3 -B verify.py > local-output.txt
+cmp expected.txt local-output.txt
+\end{verbatim}
+Every command should succeed and the final comparison should be silent. The joint calculation can be lengthy. The optional C++17 implementation uses bounded integer arithmetic. See \texttt{README.md} for instructions, including how to compare the two implementations.
+
+\tit{Structure of the verification}
+The main program checks the earlier list of 188 choices against the recorded transfers, checks the exact set after their removal, and examines the three trees. The joint tree uses a compressed list of orders. These are expanded into lists of integers and checked against the required labels before use. The reference implementation is \texttt{joint\_exact.py}.
+
+This program recombines stored integer bounds for the later primes. The supplied scripts can also regenerate the bounds themselves. Note 15, with its case trees, is included as \texttt{note15.zip}. The earlier proofs through Note 7 are included recursively. Each earlier archive has its own instructions.
+
+\tit{Context}
+The question is \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day, number 273}. The framework uses the \href{https://arxiv.org/abs/1811.03547}{distortion method of Balister, Bollobás, Morris, Sahasrabudhe and Tiba} and the \href{https://arxiv.org/abs/2611.15110}{rank comparison of Dai, Li, Li and Yi}. Sections 2--5 give the joint argument used here.
+
+This computer-assisted research note was developed in a ChatGPT session. The checks do not establish priority, peer review or formal verification. Whether any finite cover exists remains open in this work.
+\end{document}

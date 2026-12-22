@@ -1,0 +1,355 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={An unavoidable factor 11 for Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Compulsory prime factors}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 9 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}An unavoidable factor 11 for\\Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}How narrowly can the uncovered integers be confined?\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can a finite family of congruences $x\equiv a_m\pmod m$ cover every integer if the moduli are distinct and each $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} In any such cover, at least \textbf{seventeen distinct moduli} would be divisible by 11. All eleven possible residues of $a_m$ modulo 11 must occur among these moduli.
+
+In particular, for $Q$ the least common multiple of the moduli, combining this result with Note 8 gives
+\[
+  \boxed{\quad 55440\mid Q,\qquad
+  Q\ \ge\ 55440\prod_{\substack{13\le r\le163\\ r\ \mathrm{prime}}}r
+       > 1.3838\cdot 10^{65}.\quad}
+\]
+The family may contain arbitrarily many other moduli, with arbitrarily large prime factors. The existence question remains open.
+\br
+\tit{The main idea}
+Delete all the moduli divisible by 11. We will show that gaps remain and obtain a quantitative limit on how much of the remaining gap can lie in any one arithmetic progression. The gap is measured by a probability distribution chosen in the proof.
+
+Each remainder modulo 11 has to fill the \emph{same} gaps. If a remainder has just one modulus to do this, all gaps must lie in its projected progression. Too many single choices would confine the gaps too narrowly. With fifteen moduli, only four possibilities survive that test. At sixteen, intersections of pairs of progressions rule out the remaining cases.
+
+Sections 1--2b give this deduction. Sections 3--10 prove the quantitative estimate using a computer-assisted argument. The archive includes the two earlier papers, referred to as N7 and N8, and reproduction instructions.
+\newpage
+\secx{1}{The distribution on the gaps}
+Call a modulus \emph{eligible} if $m+1$ is a prime at least 5. Take any finite family of classes with distinct eligible moduli prime to 11. We may enlarge its common period by any finite factors prime to 11 needed below. Let $H$ be its uncovered residues in this period.
+
+\tit{Gap lemma}
+The set $H$ is nonempty. There exists a probability measure $\nu$ supported on $H$ such that for every even divisor $R$ of the period and every class $A$ modulo $R$,
+\begin{equation}
+ \nu(A)\le \frac{D(R)g(R)}{R}
+          \le\frac{D(R)2^{\omega_{>11}(R)}}{R}.
+ \label{eq:gap}
+\end{equation}
+Here $\omega_{>11}$ counts distinct prime factors above 11, and $g(R)=\prod_{p\mid R,\ p>11}\gamma_p$ with $\gamma_p\le 2$ from N8.5. We use
+\[
+\begin{array}{c|rr}
+ D(R)&7\nmid R&7\mid R\\\hline
+ 3\nmid R&1050&1500\\
+ 3\mid R&337&472
+\end{array}.
+\]
+The same measure works for all the progressions simultaneously. Sections 3--10 prove the lemma.
+
+\tit{Looking at all lifts}
+Suppose a cover exists. Remove the moduli divisible by 11 and apply the lemma, including in the period the part prime to 11 of each removed modulus. Group the removed classes by $u=a_m\bmod11$. For any $x\in H$ all lifts with this fixed remainder need a class in group $u$, by the Chinese remainder theorem. Thus each group is nonempty.
+
+If there are at most fifteen removed moduli, each group contains at most five. A class with $121\mid m$ can meet only one of the eleven possible second digits over $u$. Consequently for \emph{each} $x\in H$ and \emph{each} $u$ there is some class in that group with
+\[
+ m=11r,\qquad 11\nmid r,\qquad x\equiv a_m\pmod r.
+\]
+Otherwise at most five of the eleven second digits could be covered above $x$. This also explains why higher powers of 11 cannot evade the argument.
+\newpage
+\secx{2}{Why fifteen moduli are insufficient}
+At least seven of the eleven groups must be singletons. Write $R$ for the least common multiple of their $r=m/11$. All of $H$ lies in one residue modulo $R$ since these requirements hold for every $x\in H$. Thus
+\[
+ R\le D(R)2^{\omega_{>11}(R)}.
+\]
+Four prime factors above 11 would already give $R/2^{\omega_{>11}}\ge 2\cdot13\cdot17\cdot19\cdot23/16>1500$, and each additional factor increases this lower bound. Hence $R\le12000$.
+
+Let $E(M)$ be the set of even $r\mid M$ with $11\nmid r$ and $11r+1$ prime. For even $R\le12000$ prime to 11 satisfying the bound above and $|E(R)|\ge7$, trial division gives the following complete list. In the last two columns remove the elements already in $E(R)$.
+\begin{center}\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$R$ & $E(R)$ & New at $2R$ & New at $3R$\\
+\midrule
+180 & 2, 6, 18, 30, 36, 60, 90 & 8, 120 & 270\\
+240 & 2, 6, 8, 30, 60, 80, 120 & 32, 480 & 18, 36, 90\\
+288 & 2, 6, 8, 18, 32, 36, 288 & 192, 576 & 216\\
+420 & 2, 6, 30, 42, 60, 210, 420 & 8, 56, 120, 840 & 18, 36, 90\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row has exactly seven old choices. Hence the other four groups are pairs. In a pair an effective $r$ must lie outside $E(R)$. Assign zero to any ineffective class with $121\mid m$. For an effective class put $k=\lcm(R,r)/R\ge2$. Its share of $\nu$ is at most $D(kR)2^{\omega_{>11}(k)}/(kR)$ by intersection with the common progression. The two shares must sum to at least 1.
+
+For $k\ge6$ the bound is at most $472/(6R)$ since each new prime above 11 contributes a factor at least $13/2$ to $k/2^{\omega_{>11}(k)}$. Check $2\le k\le5$ directly. At $R=180$ a share of at least $1/2$ requires $k=2,3$, giving only three choices for four pairs. At 240 or 288 it requires $k=2$, giving only two. At 420 a pair with even one $k\ge3$ has share at most $472(1/840+1/1260)<1$. Both members need $k=2$, giving only four choices for eight places. Each case contradicts distinctness.
+\newpage
+\secx{2a}{Testing sixteen moduli}
+Now suppose that at most sixteen original moduli are divisible by 11. Each group contains at most six, so the lifting argument of Section 1 still applies. In each group retain an inclusion-minimal cover of $H$ by the projections of its classes with exactly one factor of 11. These eleven subcovers together have at most sixteen members. At least six groups are singletons.
+
+Form $R$ as in Section 2 using the new singletons. Any member of a nonsingleton group has $r\nmid R$. Indeed if $r\mid R$, its class either contains all of $H$ or misses it, contradicting minimality. Put
+\[
+  c_R(k)=\frac{D(kR)2^{\omega_{>11}(kR)}}{kR},\qquad
+  k=\lcm(r,R)/R .
+\]
+Inside the common progression modulo $R$, each nonempty projection is a single progression of relative index $k$. Intersections of two such sets are empty or have relative index the least common multiple of the two indices.
+
+\tit{Seven singletons}
+Section 2 leaves only $R=180$ since there are at least three pairs. They must use the two index-2 choices and the one index-3 choice, in separate pairs. Write $c=c_{180}$. For $k\ge5$,
+\[
+ c(k)\le\max\{c(5),c(7),c(13)\}<1-c(3).
+\]
+To see this, split according to no factor 7 or above 11, a factor 7, or a factor above 11 without 7. Each new large prime increases the denominator by at least 13 while doubling the numerator. Thus the index-3 choice must be paired with index 4.
+
+For either other pair $(2,y)$, cover $H$ first by the index-4 set and then by the intersections of the index-3 set with each of $2,y$. Hence
+\[
+ 1\le c(4)+c(6)+c(\lcm(3,y)).
+\]
+For multiples of 3 at least 9 the last term is at most $c(9)$, by the same cases starting at $9,21,39$. But $c(4)+c(6)+c(9)<1$. Thus $\lcm(3,y)=6$, since $y$ cannot be 1, 2 or 3. Both pairs need $y=6$, for which the only possible $r$ is 216. This is impossible.
+\newpage
+\secx{2b}{Six singletons}
+In this case five pairs remain. The test of Section 2 with $|E(R)|\ge6$ gives
+\[
+ \begin{gathered}
+ 120,\ 180,\ 216,\ 240,\ 270,\ 288,\ 336,\ 420,\\
+ 546,\ 552,\ 612,\ 798,\ 896,\ 1472,\ 1840,\ 2912 .
+ \end{gathered}
+\]
+Each pair needs a member with $c_R(k)\ge1/2$. For $h=\omega_{>11}(R)$, four new primes are impossible since $R\cdot13\cdot17\cdot19\cdot23>3000\cdot2^{h+4}$ throughout the list. Thus it suffices to check $2\le k\le3000\cdot2^{h+3}/R$, testing each $r\in E(kR)$ with $\lcm(r,R)=kR$. Only $R=120$ has at least five such choices.
+
+Put $f=c_{120}$. Only $r=80$ gives $k=2$. Thus four pairs have all indices at least 3. For $k\ge3$ we have $f(k)\le f(3)=337/360$, by the same factor split as in Section 2a. Each member needs $f(k)\ge23/360$. With $h$ large prime factors this gives $23k\le3D(120k)2^h$. For $h=2$ even $13\cdot17$ is too large without 7, as is $7\cdot13\cdot17$ with 7. Hence $h\le1$ and $k\le123$.
+
+\tit{A short enumeration}
+The script \texttt{groups.py} finds 55 available indices and 64 unordered pairs $(a,b)$ meeting $f(a)+f(b)\ge1$ with enough distinct eligible $r$. For any two pairs $P,Q$, intersect the two covers of $H$. This requires
+\[
+ \sum_{i\in P,\,j\in Q} f(\lcm(i,j))\ge1
+\]
+with multiplicities. Allowing only available numbers of each index, eight multisets of four pairs survive. Two pairs $(u,v),(u,w)$ also require
+\[
+ 1\le f(\lcm(v,w))+
+ \max\{f(u),\,f(\lcm(u,v))+f(\lcm(u,w))\}.
+\]
+Indeed the two progressions of index $u$ are identical or disjoint. The first case uses their common set, the second the two crossed intersections. This removes all eight multisets. Thus at least seventeen moduli are necessary.
+\newpage
+\secx{3}{Building a measure from several tests}
+We prove the gap lemma. The earlier papers in the archive give the shared arguments and their notation. We apply N7.1--6 to the family prime to 11. Add missing initial classes for $4,6,12,16,18$ and enlarge the period by their least common multiple 144. This can only shrink the gap. A measure on the enlarged space can be projected to the given one.
+
+Let $U_z$ be the residues left by those classes in region $z=3s+j$, with parity $s$ and remainder $j\bmod3$. Put $M_z=|U_z|/144$. A modulus is compatible with the regions of its parity, restricted to its own $j$ if divisible by 3. Use a collection of tests $i$ with weights $\lambda_i>0$. Each test chooses a region $z_i$ and parameters $\delta_5^{(i)},\delta_7^{(i)}$. The parameters for $q\ge13$ are the same in all tests, as in N8.5. Put
+\[
+  \gamma_q=(1-\delta_q)^{-1},\qquad h_q(y)=\gamma_q(y-\delta_q)_+.
+\]
+
+Use the probability $\mathbb P_i$ of N7.2. Coordinates 2 and 3 are uniform. At prime $q\ge5$, for each fixed prefix let $\alpha$ be the uniform proportion covered at that stage by moduli of largest factor $q$. Allocate $h_q(\alpha)$ of the mass uniformly to the covered part and the rest uniformly to its complement. At the endpoints take the uniform law. Each atom costs at most $\gamma_q$ times uniform, conditionally on the entire prefix. We omit coordinate 11.
+
+\tit{A quantity to bound from below}
+Let $H'$ denote the remaining gap after the initial additions. Define a finite measure by
+\[
+   \rho(B)=\sum_i \lambda_i\,\mathbb P_i(B\cap U_{z_i}\cap H').
+\]
+Here and below residue sets are lifted to the enlarged common period. We will bound $\rho(\Z)$ from below by a positive $d$. It suffices to subtract upper charges for coverage within the tested regions from $\sum_i\lambda_i M_{z_i}$. This is the union bound of N7.2, keeping the uncovered term on the left. Dividing $\rho$ by its actual total mass then gives $\nu$.
+\newpage
+\secx{4}{Small moduli and the regional weights}
+The rank argument of N7.3 replaces coordinate conditions by nested initial segments. The resulting independent ranks satisfy
+\[
+  \PP(T_r\ge a)=\gamma_r/r^a\quad(a\ge1),\qquad
+  \gamma_2=\gamma_3=1 .
+\]
+For $m=q^a v$ with $q=\pr(m)\ge5$, a summand in the activation is
+\[
+ u_m=q^{-a}\ind_{\{v\,\mid\,\prod_{r<q}r^{T_r}\}} .
+\]
+Throughout the 11-free argument the rank at 11 is omitted. For a test in region $z$, sum the compatible $u_m$ at $q$ and apply $h_q$ to this sum. Multiply by the occupied fraction $F_z(T_2,T_3)$ of N7.3 and take expectations.
+
+There are 317 listed eligible moduli $m\le10^6$ with $\pr(m)\le7$ outside the initial five. Use N7.1 for the 35 with $\pr(m)\le3$. For the 99 at 5 and 183 at 7 use the ordered increments of N7.4. Convexity bounds the charge of any sublist by the sum of its prices. At a leaf of the case tree, sum prices over compatible tests with weights $\lambda_i$. Maximize over the still permitted assignments of each modulus. Call the sum over listed moduli $P$. Missing moduli may be assigned dummy choices. A listed class meeting only empty regions contributes zero, so any permitted choice suffices for its bound.
+
+\tit{Weights of a cylinder}
+Let $b=2\ind_{5\mid m}+4\ind_{7\mid m}$ and $\sigma=\ind_{3\mid m}$. Write
+\[
+ A_z(b)=\sum_{i:z_i=z}\lambda_i
+ (\gamma_5^{(i)})^{\ind_{b\in\{2,6\}}}
+ (\gamma_7^{(i)})^{\ind_{b\in\{4,6\}}},\quad
+ L_{b+\sigma}=
+ \begin{cases}
+  \max_z A_z(b)&\sigma=1,\\
+  \max_s\sum_j A_{3s+j}(b)&\sigma=0 .
+ \end{cases}
+\]
+For any even progression $B$ of modulus $m$ prime to 11 in the period, the conditional atom bounds in Section 3 give $\rho(B)\le L_{b+\sigma}g(m)/m$. Indeed each constrained coordinate costs at most $\gamma_r/r^{v_r(m)}$ successively. Sum only over compatible tests. This argument also applies before restricting to $H'$.
+\newpage
+\secx{5}{The remaining charges}
+For each $\sigma,b$ of Section 4, start with the reciprocal sum of all even numbers with largest prime factor at most 7 and these indicators,
+\[
+ \frac{1}{1+\sigma}
+ \left(\frac14\right)^{\ind_{b\in\{2,6\}}}
+ \left(\frac16\right)^{\ind_{b\in\{4,6\}}}.
+\]
+Subtract $1/m$ once for each such number with $m\le10^6$, and for each with $10^6<m\le10^{11}$ failing $2^m\equiv1\pmod{m+1}$. The resulting $R_{\sigma,b}$ includes every eligible residual modulus. As in N8.2 the charge for them is at most $E=\sum_{\sigma,b}R_{\sigma,b}L_{b+\sigma}$.
+
+\tit{A shared estimate for all high stages}
+For the moment include the rank at 11 in the reference calculation, with $\gamma_r=1$ through 11. Take all eligible moduli with largest prime factor $q\ge13$ at their respective stages, ignoring assignments. The reference cells are
+\[
+ C=\big(\min(T_2,4),\min(T_3,2),\ind_{T_5>0},\ind_{T_7>0},\ind_{T_{11}>0}\big)
+\]
+with first entry positive. Write $Z_q$ for the sum of the $u_m$ in this entire pool at $q$. With $S=10^{16}$, N8.5--6 give
+\[
+  \sum_{q\ge13}\EE[\ind_C h_q(Z_q)]\le K_C+e_C,\quad
+  \sum_C K_C=1545511919045876/S,\ \ 
+  \sum_C e_C\le 2007788828259/S
+\]
+for nonnegative errors. In particular all stages above $2^{26}$ have already been allowed for. The base tables are \texttt{early.txt} for $13\le q\le101$ and \texttt{late.txt} thereafter. We use no deductions for the assignments of high moduli here.
+
+Sections 6--9 lower the second table by three nonnegative amounts in each cell. The new estimates compare successive upper expressions for the full charge. Each saving is rounded down. The base error allowance remains unchanged, even if part of the charge was originally assigned to that allowance.
+\newpage
+\secx{6}{A larger threshold on repeated factors}
+For $q\ge103$ write
+\[
+ X=\prod_{r\le11}r^{T_r},\qquad T=\prod_{13\le r<q}r^{T_r},\quad
+ j=\Omega(T),\qquad D_q=\delta_q(q-1).
+\]
+Here $\Omega$ counts factors with multiplicity. For $n=q^a d$, $d\mid T$, let $Y_n$ count even $u\mid X$ for which $nu+1$ survives the tests of N8.5. In particular, when $q\le80000$ and $n>120000000$ the only test is $\gcd(nu+1,1155)=1$.
+
+The starting split in N7.12--14 bounds $h_q(Z_q)$ by
+\[
+ \gamma_q\sum_{a\ge1} q^{-a}\sum_{d\mid T}
+ f_{D_q/2^j}(Y_{q^a d}),\qquad f_t(y)=(y-t)_+.
+\]
+Indeed $\tau(T)\le2^j$ and $\sum_a q^{-a}D_q=\delta_q$. If $T$ has a repeated prime, $\tau(T)\le3\cdot2^{j-2}$. The factor $(e+1)/2^e$ is at most $3/4$ for any exponent $e\ge2$.
+
+Raise the threshold from $D_q/2^j$ to $4D_q/(3\cdot2^j)$ on the repeated states with $a=1$, $q\le80000$, $n>120000000$, $X\le10^9$ and $j\le26$. The total allocated threshold for the first power is still at most $D_q$. The saving at integer $y$ before weighting is the length of $[0,y]$ inside the interval between these thresholds.
+
+\tit{Accounting for the repeated states}
+Track the expected divisor count by degree $j$ and $d\bmod1155$ using N7.13. Subtract the corresponding squarefree subdistribution. At each prime $p$ the latter uses just exponents 0 and 1, with probabilities
+\[
+ P_0=1-\gamma_p/p,\qquad P_1=\gamma_p(p-1)/p^2 .
+\]
+The transfer is $P_0 I+P_1 x(I+M_p)$, where $x$ raises the degree and $M_p$ multiplies the residue by $p$. Round the full array down and the squarefree array up. Section 8 explains the finite subtraction. The first saving, from \texttt{sqgain.cpp}, totals $34920774571339/S$.
+\newpage
+\secx{7}{Extra trial divisors without independence}
+Retain $103\le q\le5003$, $X\le10^6$, $j\le14$ and $n=qd>120000000$. Write $t$ for the threshold after Section 6 and
+\[
+  A=\{u\mid X:2\mid u,\ \gcd(nu+1,1155)=1\},\qquad y=|A|.
+\]
+For each prime $13\le p\le47$ let $C_p$ count $u\in A$ with $p\mid nu+1$. Let $H_p$ count those whose \emph{first} such divisor is $p$. All these divisors are proper. Put $R_0=\sum_p H_p$. The reduction is
+\[
+ f_t(y)-f_t(y-R_0)=\min(R_0,f_t(y)).
+\]
+For $s<p$ in the same prime range, let $C'_{ps}$ count simultaneous hits on the larger set $A'$ obtained using 15 in place of 1155. Put $y'=|A'|$. Then $C_p\le H_p+\sum_{s<p} C'_{ps}$.
+
+\tit{Two ways to bound the reduction}
+Let $\ell(y)=f_t(y)/y$ for $y>0$, with $\ell(0)=0$. This is nondecreasing. As $R_0\le y$, the reduction is at least
+\[
+ \sum_p\ell(y) H_p\ \ge\
+ \sum_p\left(\ell(y) C_p-\sum_{s<p}\ell(y') C'_{ps}\right)_+ .
+\]
+Alternatively choose $b_p\ge0$ with $\sum_p b_p\le1$. The reduction is at least $\sum_p\min(H_p,b_p f_t(y))$. Subadditivity of the clipped count in its first argument bounds this last sum below by
+\[
+ \sum_p\left(\min(C_p,b_p f_t(y))-
+                  \sum_{s<p}\min(C'_{ps},b_p f_t(y'))\right)_+ .
+\]
+In either formula one may take expectations of the differences before applying the outer positive parts. This follows by convexity. For fixed $X$ the program integrates over all retained degrees, residues and stages first. It chooses $b_p=0$ or $1/k$ with integer cost $\lceil240/k\rceil$ and budget 240. This guarantees the required sum. Finally it takes the better of these two bounds separately at each $X$.
+\newpage
+\secx{8}{Computing the sieve savings}
+To price a single test use the divisor distribution modulo $1155p$. For a pair use $15ps$. Keep only units, since a nonunit cannot become a unit on multiplication and gives zero hits in the relevant test. The factors 3, 5, 7, 11 are absent from $n$. At each prime of $T$, use N7.13 and the squarefree transfer of Section 6. Drop any multiplied residue that leaves the units. Keep the unmultiplied term.
+
+\tit{Removing the finite part}
+Both improvements require $qd>120000000$. From the full exposure subtract each $d$ with $qd$ at most that bound, with the appropriate degree and residue. For $p^a\parallel d$ the probability of forcing that exponent is $\gamma_p/p^a$. Conditional on it, the residual exponent at $p$ has geometric tails $p^{-l}$ for $l\ge1$. Use N7.14 to replace its factor in the degree polynomial and shift by $a$. In the squarefree subdistribution a forced $a\ge2$ gives zero. At $a=1$ divide out $P_0+P_1x$ and replace it by $(p-1)/p$ before the shift. Both divisions use interval endpoints with reversed direction for subtractions.
+
+In Section 6 subtract an upper bound on the repeated part of this finite exposure. For Section 7 compute lower bounds for singles and upper bounds for pairs, subtracting opposite endpoints. Use scale $S$. Clip negative lower bounds to zero. If $a,b$ bound total and squarefree exposure in one direction, charge $\min(a,b)$ at the smaller threshold and the balance at the larger. This is valid because each of the priced quantities is nonincreasing in the threshold.
+
+\tit{Rounding the curves}
+For $b_p=1/k$, use
+\[
+ \min(c,f_t(y)/k)=\big[f_t(y)-f_t((y-kc)_+)\big]/k.
+\]
+At integer arguments the slopes of $f_t$ are zero up to $\lfloor t\rfloor$, then $1-\{t\}$, then 1. Round the weighted fractional slope in the required direction, retaining the full rounded weight thereafter. Thus every ordered difference has the required bound. The weights include $\gamma_q/q$. Multiply the final nonnegative savings by $\PP(X)=16/(77X)$ rounded down and round each cell down. The saving from \texttt{tight.cpp} totals $111477258834092/S$.
+\newpage
+\secx{9}{Combining first powers before charging}
+For $103\le q\le1009$, $qT\le2400000000$ and $X\le10^6$ use the first power of $q$ as one group. Every retained $j$ is at most 6 since $103\cdot13^7>2400000000$. For $d\mid T$ write $Y_d^\circ$ for the current number of surviving candidates at $n=qd$, and $t_d$ for the threshold in Section 6.
+
+For $qd\le120000000$ keep the tests from N8.5, namely proper prime divisors through 2000 and the base-2 Fermat test when $qd\le2000000$ and $qdu\le3\cdot10^{12}$. For $qd>120000000$ the count $Y_d^\circ$ is already screened through 47 by Section 7. Let $Y_d^*$ apply the full trial tests through 2000 in both ranges and retain the Fermat tests. Then $Y_d^*\le Y_d^\circ$. The new deduction before averaging is
+\[
+ \frac{\gamma_q}{q}
+ \left[\sum_{d\mid T}f_{t_d}(Y_d^\circ)
+           -f_{D_q}\left(\sum_{d\mid T}Y_d^*\right)\right].
+\]
+The bracket is nonnegative because $\sum_{d\mid T}t_d\le D_q$. Using the single positive part is valid by the split over powers in Section 6. Every term with $qd>120000000$ here belongs to the range of Sections 6--7. Starting from the counts screened through 47 ensures that no saving is used twice.
+
+\tit{A finite sum}
+Use $\PP(X)=16/(77X)$ and
+\[
+ \PP(T=t)=\prod_{13\le p<q}(1-\gamma_p/p)
+      \prod_{p\mid t}\frac{\gamma_p(p-1)}{(p-\gamma_p)p^{v_p(t)}}.
+\]
+Round the two masses down at scales $10^9$ and $S$ respectively, including $\gamma_q/q$ in the second and rounding down after each factor. As in N8.4 accumulate the exact bracket at denominator $3000\cdot 2^8$. The program \texttt{uplift47.cpp} gives a total deduction of $35855830102545/S$ after downward cell rounding. Thus the revised sum of $K_C$ is $1363258055537900/S$.
+\newpage
+\secx{10}{The exact comparison}
+In the reference cells with $T_{11}=0$ only moduli prime to 11 can be active. Drop the last index and multiply those 48 entries and their errors by $11/10$, since $\PP(T_{11}=0)=10/11$. The resulting table $\widehat K$ bounds the desired pool with an unassigned error $\widehat\eta$,
+\[
+ \sum_C\widehat K_C=0.10458010242334864,\qquad
+ \widehat\eta=0.00022085677110849 .
+\]
+Apply N7.5--6 to these four-coordinate cells. The nonnegative shape multipliers add monotonicity and mixed differences of the conditional expectations to the upper charge. At cells with positive 3-rank, take the largest resulting coefficient or zero, whichever is greater. Transfer two copies of this coefficient to each parity at 3-rank zero, with the cell probability ratio, as in N7.6. Then take the same maximum there. Write $w_C$ for the resulting coefficients and $w_*=\max_C w_C$.
+
+The tree checker verifies 576 normalized initial choices, 68 configurations, 165 leaves and 4,977 individual tests. For every leaf
+\[
+ \rho(\Z)\ \ge\ d=\sum_i\lambda_iM_{z_i}-P-E
+             -\sum_C w_C\widehat K_C-w_*\widehat\eta .
+\]
+The smallest $10^9d/\sum_i\lambda_i$ rounded down is $808068$. The table gives the minima of $10^9d/L_k$ rounded down, where $k=\sigma+b$ as in Section 4.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & Minimum & $D$ & $k$ & Minimum & $D$\\
+\midrule
+0 & 1,293,090 & 1,050 & 4 & 893,441 & 1,500\\
+1 & 3,182,094 & 337 & 5 & 2,532,229 & 472\\
+2 & 989,903 & 1,050 & 6 & 707,629 & 1,500\\
+3 & 2,969,711 & 337 & 7 & 2,122,887 & 472\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case $D d>L_k$. Normalize $\rho$ and apply the final bound of Section 4. This proves \eqref{eq:gap}, completing the proof of the lemma and hence of the theorem.
+\newpage
+\secx{11}{How to check the result}
+The \href{https://erdosproblemaday.com/problem/273}{problem page} and \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures formulation} give the question. Note 7 describes the background for the distortion and rank arguments. Note 8 supplies the unrestricted base tables and separately proves $5040\mid Q$ and the presence of 33 different prime factors in $[13,10^8]$. The smallest product of 33 such primes uses all primes from 13 through 163. Multiplying by $5040\cdot11$ gives the bound on page 1.
+
+\tit{Reproducibility}
+Extract the certificate and run the following in the directory containing \texttt{cert}. The first command checks file integrity. The second runs the rational comparisons and the first enumeration. The third tests sixteen moduli.
+\begin{verbatim}
+python3 -B integrity.py
+(cd cert && python3 -B check.py)
+python3 -B cert/groups.py
+\end{verbatim}
+Both checks should finish with \texttt{PASS}. To rebuild both base tables and all three deductions with C++17 and run small direct checks, use
+\begin{verbatim}
+FULL=1 sh replay.sh
+\end{verbatim}
+The archive explains the input formats. All optimization is confined to finding the trees. The checker reads the resulting integers and uses exact fractions. The arithmetic is computer-assisted and remains subject to mathematical review.
+
+\tit{Where the proof stops}
+For any proposed cover, the same distribution $\nu$ constrains all eleven groups. For example, each group with fewer than eleven classes must cover the gaps with its projected classes having exactly one factor of 11. Their bounds in \eqref{eq:gap} must therefore sum to at least 1.
+
+With many classes in each group, the argument using six singletons no longer applies. The gap lemma concerns the family obtained after deleting an entire prime factor. A negative answer to the original question requires an uncovered integer with all those classes restored, or an independent obstruction. No general answer or priority claim is asserted here.
+\br
+\small
+Research note developed with ChatGPT. The accompanying checks are numerical and combinatorial. No formal proof assistant is required.
+\end{document}

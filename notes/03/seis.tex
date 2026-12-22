@@ -1,0 +1,400 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={El módulo 6 es necesario en el problema 273 de Erdős},pdfauthor={Nota de investigación asistida por ordenador}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Sistemas de congruencias}
+\fancyfoot[L]{\small\sffamily\color{azul}Nota de investigación \enspace · \enspace Diciembre de 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{mcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\color{tinta}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}El módulo 6 es necesario en el\\problema 273 de Erdős\par}
+\vspace{4pt}
+{\large\color{verde}Un certificado que distingue las dos paridades\par}
+\vspace{6pt}
+\br
+\textbf{Pregunta.} ¿Se puede cubrir todo $\Z$ con una familia finita de clases de congruencia de módulos distintos $m=p-1$, donde $p\ge5$ recorre primos?
+
+\textbf{Teorema.} Toda familia que cumpla esas condiciones y cubra $\Z$ contiene una clase de módulo $6$. Por tanto debe usar el primo $7$. La afirmación vale sin límite para el mayor primo ni para el período.
+
+\textbf{Alcance.} Esta nota excluye las familias que omiten el módulo $6$. Sumada a la prueba separada sobre el módulo $4$, deja como candidatos únicamente los sistemas que contienen ambos. Sigue pendiente decidir si alguno de ellos cubre $\Z$.
+\br
+\tit{Por qué importa separar pares e impares}
+Una clase módulo 10, por ejemplo, puede cubrir números pares o números impares según el residuo elegido. Una vez elegida la paridad, se mantiene para todas las estimaciones. En cambio, nada obliga a que una clase módulo 30 tenga la misma paridad.
+
+La prueba compara, en cada mitad, la masa de los enteros que quedan por cubrir con lo que pueden cubrir las demás clases. La suma de esas cotas se mejora combinando varias medidas. Se conserva el dato de que un mismo módulo sólo puede contribuir en una de las dos mitades.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Tamaño de la comprobación & Cantidad\\
+\midrule
+Elecciones iniciales tras identificar traslaciones & 96\\
+Perfiles diferentes que necesita el argumento & 27\\
+Módulos tratados individualmente tras los cuatro iniciales & 317\\
+Casos finales al fijar algunas paridades & 31\\
+Desigualdades de cobertura combinadas & 222\\
+\bottomrule
+\end{tabular}
+\end{center}
+En los 31 casos, la capacidad ponderada de las clases es estrictamente inferior a la masa que tendrían que cubrir. La menor diferencia, dividida por la suma de los pesos de las desigualdades, excede $0{,}00118328$. Es un margen de la demostración, sin interpretación como densidad natural de enteros descubiertos.
+
+\newpage
+\secx{1}{Las primeras cuatro clases}
+Supongamos que existe una cobertura que omite el 6. Podemos completarla con una clase para cada módulo ausente de
+\[
+ H=(4,12,16,18),\qquad G=\lcm(H)=144.
+\]
+La demostración del presente teorema es independiente de la prueba sobre el 4. Sea $U$ el conjunto de residuos módulo $G$ que las cuatro clases dejan libres y sea $U_s$ su parte de paridad $s$, con $s=0$ para pares y $s=1$ para impares. Escribimos $M_s=|U_s|/G$.
+
+Por traslación basta considerar residuos $a_i$ con
+\[
+  0\le a_i<\gcd(m_i,\lcm(m_1,\ldots,m_{i-1}))\qquad(m_i\in H),
+\]
+donde la lista se toma en el orden indicado y el mínimo común múltiplo vacío es 1. En efecto, aún podemos trasladar por cualquier múltiplo del período de las clases ya fijadas. Resultan $1\cdot4\cdot4\cdot6=96$ tuplas.
+
+\tit{Separación por mayor factor primo}
+Sea $q$ el mayor factor primo de $m$ y sea $D_q$ el grupo de módulos con ese valor de $q$. Distinguimos el primo $q$ del primo $p=m+1$. Cada módulo es par, y escribimos $s(m)$ para la paridad de la clase que usa el módulo. Para $m\notin H$ con $q\le3$ usamos, en la mitad $s=s(m)$, la cota
+\[
+  v_{m,s}=\frac{1}{\lcm(G,m)}
+   \max_{\substack{0\le j<g\\ j\equiv s\bmod 2}}
+         |\{x\in U:x\equiv j\bmod g\}|,\qquad g=\gcd(G,m).
+\]
+Cada residuo compatible determina exactamente una clase módulo $\lcm(G,m)$. Esta cota usa la medida uniforme en las coordenadas 2 y 3.
+
+\tit{Las demás coordenadas}
+Sea $L$ el período de la familia, ampliado por múltiplos si conviene. Identificamos $\Z/L\Z$ con el producto de las coordenadas de tamaños $n_r=r^{v_r(L)}$ para los primos $r\mid L$. Damos ley uniforme a 2 y 3. En orden creciente, para $q\ge5$ elegimos
+\[
+ 0\le\delta_q\le 1-1/q,\qquad \gamma_q=(1-\delta_q)^{-1},
+ \qquad h_q(x)=\gamma_q(x-\delta_q)_+,\qquad z_+=\max(0,z).
+\]
+Para 5 y 7 podremos usar varios pares de parámetros, por separado en cada paridad. Para $q\ge11$ fijamos los mismos parámetros para todas las desigualdades.
+
+\newpage
+\secx{2}{De clases reales a rangos independientes}
+Fijado el prefijo, sea $\alpha$ la fracción uniforme de la coordenada $q$ cubierta por las clases de $D_q$. Asignamos masa condicional $h_q(\alpha)$ a esa parte y el resto al complemento, uniformemente en ambas. Si $\alpha=0$ o 1 tomamos la ley uniforme. Cada átomo tiene masa a lo sumo $\gamma_q/n_q$, pues $h_q(\alpha)\le\gamma_q\alpha$ y $1-h_q(\alpha)\le\gamma_q(1-\alpha)$.
+
+Sea $I_{m,r}$ el indicador de la condición de la clase de $m$ en la coordenada $r$, igual a uno si $r\nmid m$. En la paridad $s$ se tiene
+\[
+ \alpha\le\sum_{\substack{m\in D_q\\s(m)=s}}q^{-v_q(m)}\prod_{r<q} I_{m,r}.
+\]
+Queremos integrar $h_q$ de esta suma sobre $U_s$. Para ello usamos la siguiente desigualdad. Si $X=\sum_i z_i\ind_{S_i}$ con $z_i\ge0$, la suma de sus $k$ mayores valores es a lo sumo $\sum_i z_i\min(k,|S_i|)$. Esta cota se alcanza simultáneamente para todo $k$ cuando se sustituyen los conjuntos por intervalos iniciales. La misma sustitución maximiza la suma de los $k$ mayores valores de $h_q(X)$, ya que ésta es
+\[
+ \gamma_q\max_{0\le j\le k}\left(\sum_{i=1}^{j} X_i^\downarrow-j\delta_q\right),
+\]
+con $X_i^\downarrow$ los valores en orden decreciente. Bajo una cota por átomo se maximiza la esperanza llenando los mayores valores hasta esa cota, con un posible átomo parcial.
+
+Aplicamos la sustitución a las coordenadas $5\le r<q$ en orden inverso. Una condición de exponente $j$ ocupa $n_r/r^j$ posiciones. En la medida que llena las posiciones iniciales, la condición queda representada por $\ind_{\{T_r\ge j\}}$ con
+\begin{equation}
+ \PP(T_r\ge j)=\gamma_r/r^j\quad(j\ge1),\qquad \PP(T_r\ge0)=1.
+ \label{eq:ranks}
+\end{equation}
+La comparación es puntual para el prefijo y para cada valor de los rangos posteriores ya introducidos. La ley resultante se puede tomar independiente porque la cota por átomo sólo depende de $r$ y de los parámetros fijados para la paridad. En la familia original sólo se usan los exponentes hasta $v_r(L)$. Podemos prolongar las leyes a todos los exponentes y agregar coordenadas auxiliares. En las coordenadas 2 y 3 usaremos \eqref{eq:ranks} con $\gamma_2=\gamma_3=1$ y una restricción de área descrita a continuación.
+
+\newpage
+\secx{3}{La forma de los residuos libres}
+En cada paridad contamos los elementos de $U_s$ en cada una de las nueve filas módulo 9. Ordenamos los anchos de mayor a menor, formando un diagrama con las casillas ocupadas a la izquierda. Cada fila tiene a lo sumo ocho casillas. Al ampliar $G$ a $2^A3^B$ con $A\ge4$, $B\ge2$, se amplía cada casilla por factores $2^A/16$ y $3^B/9$.
+
+Para justificar la sustitución reordenamos primero en la coordenada 2 dentro de cada fila, usando la cota para los mayores valores de la sección 2 con $k$ el ancho de la parte libre. En la paridad fijada, cada condición de exponente $i\ge1$ ocupa $2^{A-i}$ posiciones. Después reordenamos en la coordenada 3 dentro de cada columna. Los anchos quedan ordenados, y las condiciones en ambas coordenadas se convierten en rectángulos iniciales.
+
+En el rectángulo de la paridad, con índices $1\le i\le2^{A-1}$, $1\le j\le3^B$, los rangos $T_2,T_3$ son los mayores $a,b$ tales que $2^ai\le2^A$, $3^bj\le3^B$. La masa se mide en unidades de $1/(2^A3^B)$. Es la ley de \eqref{eq:ranks} restringida a $T_2\ge1$, sin renormalizar, y truncada a los exponentes máximos.
+
+Definimos $F_s(a,b)$ como la fracción ocupada por el diagrama dentro del rectángulo de rangos $(a,b)$. Basta usar $(\min(a,4),\min(b,2))$. En efecto, a partir de esos límites sólo se subdividen la primera columna y la primera fila, cada una de anchura o altura uniforme dentro de las casillas originales. Para $T_2=0$ fijamos $F_s=0$.
+
+\tit{La desigualdad necesaria}
+Escribamos $Z_{q,s}$ para la suma
+\[
+ Z_{q,s}=\sum_{\substack{m\in D_q\\s(m)=s}}
+ q^{-v_q(m)}\prod_{r<q}\ind_{\{T_r\ge v_r(m)\}} .
+\]
+La cobertura y la cota de la unión implican, para cada paridad y cada par permitido de parámetros en 5 y 7,
+\begin{equation}
+ M_s\le
+ \sum_{\substack{m\notin H,\ s(m)=s\\q(m)\le3}}v_{m,s}
+ +\sum_{q\ge5}\EE[F_s(T_2,T_3) h_q(Z_{q,s})] .
+ \label{eq:cover}
+\end{equation}
+Esta condición vale simultáneamente para todas las medidas, pues una familia que cubre todo el producto lo cubre bajo cualquiera de ellas.
+
+\newpage
+\secx{4}{Precios para los primeros módulos}
+Para $q\le7$ tratamos individualmente los módulos admisibles $m\le10^6$ fuera de $H$ y distintos de 6. Se obtienen 35 con $q\le3$, 99 con $q=5$ y 183 con $q=7$. Cada uno tiene una única paridad, común a todas las desigualdades \eqref{eq:cover}. Podemos asignar arbitrariamente la de cualquier módulo ausente, pues añadir clases sólo amplía la cobertura.
+
+Para $q=5,7$ fijamos un orden cualquiera de la lista correspondiente. Si $z_m$ es el sumando activo de $m$ en $Z_{q,s}$, sin exigir paridad, y $B_m$ la suma de los $z_l$ anteriores en el orden, definimos el precio
+\[
+  v_{m,s}=\EE\!\left[F_s(T_2,T_3)
+      \big(h_q(B_m+z_m)-h_q(B_m)\big)\right].
+\]
+Puede usarse un orden diferente para cada desigualdad. Para cualquier subconjunto $J$ de la lista, la suma de los precios sobre $J$ acota por arriba la pérdida obtenida con ese subconjunto. En efecto, al sumar sólo en $J$, el prefijo de cada término es a lo sumo $B_m$. Por convexidad, el incremento de $h_q$ es no decreciente en el prefijo. Basta sumar los incrementos restringidos, que se cancelan salvo el valor final.
+
+\tit{Módulos mayores con los mismos factores}
+Sea $R_3,R_5,R_7$ una cota para las respectivas sumas omitidas de $1/m$. Partimos de las sumas geométricas sobre todos los módulos pares con esos factores, sin exigir primalidad,
+\[
+ \sum_{a\ge1,\,b\ge0}2^{-a}3^{-b}=\frac32,\qquad
+ \frac32\sum_{c\ge1}5^{-c}=\frac38,\qquad
+ \frac32\sum_{c\ge0}5^{-c}\sum_{d\ge1}7^{-d}=\frac5{16}.
+\]
+En la caja con exponentes máximos $(24,15,10,8)$ restamos una vez los recíprocos de los módulos ya tratados, los de $\{2,4,6,12,16,18\}$ y los que corresponden a $m+1$ con un divisor primo propio de valor a lo sumo 1000. Resulta
+\[
+ R_3<0{,}00000436,\qquad R_5<0{,}00001635,\qquad R_7<0{,}00006471.
+\]
+
+Como $F_s\le1$ y $h_q$ es $\gamma_q$-Lipschitz, al lado derecho de cada desigualdad de cobertura le basta añadir por estos módulos
+\[
+ E_{5,7}=R_3+\gamma_5 R_5+\gamma_5\gamma_7 R_7 .
+\]
+La potencia positiva de 5 en un término de $D_7$ introduce un factor $\gamma_5$ en \eqref{eq:ranks}. Si esa potencia es cero, el mismo factor sigue siendo una cota superior.
+
+\newpage
+\secx{5}{Un perfil común para todos los demás módulos}
+Para $q\ge11$ fijamos los parámetros de la sección 11. Usamos una ley de referencia con $\gamma_5=\gamma_7=1$ y particionamos $T_2\ge1$ en 48 celdas
+\[
+  C=(a,b,c,d)=
+  (\min(T_2,4),\min(T_3,2),\ind_{\{T_5>0\}},\ind_{\{T_7>0\}}).
+\]
+Cada celda tiene masa de referencia
+\[
+ \mu_C=\frac{(4,2,1,1)_a (6,2,1)_b (4,1)_c (6,1)_d}{144\cdot35},
+\]
+con $a$ indexado desde 1 y los demás índices desde 0. Al cambiar los parámetros de 5 y 7, la masa se multiplica por $R(5,c)R(7,d)$, donde
+\[
+ R(r,1)=\gamma_r,\qquad R(r,0)=\frac{r-\gamma_r}{r-1}.
+\]
+La ley condicional dentro de la celda permanece idéntica cuando tiene masa positiva.
+
+Definimos $X_{s,C}=\sum_{q\ge11}\EE[h_q(Z_{q,s})\mid C]$ bajo la ley de referencia. Se usa la familia finita real. Así, la parte de \eqref{eq:cover} con $q\ge11$ es
+\[
+ \sum_C \mu_C F_s(a,b) R(5,c) R(7,d) X_{s,C}.
+\]
+Estos $X$ desconocidos son comunes a todas las desigualdades. Cumplen dos propiedades.
+
+\tit{1. Monotonía}
+Si $C'$ es la celda siguiente en una de las cuatro coordenadas, manteniendo las otras, entonces $X_{s,C'}-X_{s,C}\ge0$. En efecto, se pueden acoplar los rangos cambiando sólo esa coordenada a un valor mayor. Todos los sumandos activos y $h_q$ son no decrecientes.
+
+\tit{2. Capacidad compartida}
+Por convexidad y $h_q(0)=0$ se cumple $h_q(u)+h_q(v)\le h_q(u+v)$ para $u,v\ge0$. Como cada módulo tiene una sola paridad, se puede acotar la suma con todos los módulos admisibles de ambas paridades, usados una vez. Las secciones 7 a 10 producen 48 cantidades $K_C$ y un error $\varepsilon$ tales que, para algunos $\eta_C\ge0$,
+\begin{equation}
+ \mu_C(X_{0,C}+X_{1,C})\le K_C+\eta_C,\qquad
+ \sum_C\eta_C\le\varepsilon.
+ \label{eq:cells}
+\end{equation}
+La extensión a todos los módulos se usa al calcular estas cotas. En las desigualdades de monotonía siguen figurando los valores de la familia original.
+
+\newpage
+\secx{6}{Cómo verificar una contradicción}
+Cada caso final del archivo \texttt{trees.json} especifica pesos positivos $\lambda_i$, una paridad $s_i$, dos parámetros y dos órdenes de los módulos para cada desigualdad $i$ de \eqref{eq:cover}. Restamos el exceso de la sección 4 del lado izquierdo y sumamos con esos pesos. Denotamos
+\[
+ D=\sum_i\lambda_i(M_{s_i}-E_{5,7}^{(i)}),\qquad
+ P_{m,s}=\sum_{i:s_i=s}\lambda_i v_{m,s}^{(i)}.
+\]
+Si la paridad de $m$ está fijada en el caso, tomamos $P_m=P_{m,s(m)}$. En otro caso, tomamos $P_m=\max(P_{m,0},P_{m,1})$. Así se cobra el módulo en una sola mitad para el conjunto de todas las desigualdades.
+
+Los coeficientes iniciales de $\mu_C X_{s,C}$ son
+\[
+ b_{s,C}=\sum_{i:s_i=s}\lambda_i F_s(a,b)R^{(i)}(5,c)R^{(i)}(7,d).
+\]
+Se permite sumar al lado derecho múltiplos $t\ge0$ de las diferencias $X_{s,C'}-X_{s,C}$ de la sección 5. Para ello se añade $t/\mu_{C'}$ al coeficiente de $C'$ y se resta $t/\mu_C$ del de $C$. Denotamos los coeficientes resultantes por $b'_{s,C}$. Como los $X$ son no negativos, con $\rho_C=\max(0,b'_{0,C},b'_{1,C})$ la condición \eqref{eq:cells} da
+\begin{equation}
+ \boxed{\quad D\le \sum_m P_m +\sum_C\rho_C K_C+\varepsilon\max_C\rho_C .\quad}
+ \label{eq:test}
+\end{equation}
+
+\tit{Enumeración del certificado}
+Las 96 tuplas producen 27 perfiles distintos de áreas y cotas $v_{m,s}$ con $q\le3$. Estos datos determinan todos los lados de \eqref{eq:test}. En 25 perfiles se obtiene una contradicción directamente. Para $(0,1,3,3)$ se distinguen las dos paridades de 28. Para $(0,1,2,3)$ se distingue la paridad de 10, después la de 40 si la clase módulo 10 es impar, y la de 28 si ambas clases son impares. Quedan en total $25+2+4=31$ casos.
+
+En cada hoja, el verificador calcula la diferencia entre el lado izquierdo y el derecho de \eqref{eq:test}, dividida por $\sum_i\lambda_i$. El mínimo es mayor que $1183284/10^9$ y ocurre en $(0,1,2,3)$ con las clases de módulos $10,40,28$ impares. La generación de las combinaciones utilizó programación lineal. La comprobación de cada desigualdad sólo requiere los datos del certificado y aritmética racional.
+
+\newpage
+\secx{7}{Una cota que incluye factores arbitrarios}
+Queda establecer \eqref{eq:cells}. En esta parte usamos siempre la ley de referencia. Sean
+\[
+ V=2^{T_2}3^{T_3}5^{T_5}7^{T_7},\quad
+ T=\prod_{11\le r<q}r^{T_r},\quad
+ Z_n(V)=\#\{u\mid V:2\mid u,\ nu+1\text{ primo}\}.
+\]
+El producto se toma sobre primos. Agregar todos los módulos de mayor factor $q$ y extender las leyes sólo puede aumentar la carga en cada celda. La suma activa en esa etapa queda acotada por $\sum_{e\ge1}q^{-e}\sum_{l\mid T}Z_{q^e l}(V)$.
+
+Escribimos $j=\Omega(T)$ para el número de factores con multiplicidad. El número de divisores $\tau(T)$ es a lo sumo
+\[
+ D(T)=2^j\begin{cases}1&\text{si }T\text{ es libre de cuadrados},\\
+                 3/4&\text{en otro caso}.\end{cases}
+\]
+En efecto, para $k\ge2$ se tiene $(k+1)/2^k\le3/4$. Sea $\theta=\delta_q(q-1)/D(T)$. Por la subaditividad de la parte positiva,
+\begin{equation}
+ h_q\left(\sum_{e\ge1}q^{-e}\sum_{l\mid T}Z_{q^e l}(V)\right)
+ \le\gamma_q\sum_{e\ge1}q^{-e}\sum_{l\mid T}(Z_{q^e l}(V)-\theta)_+ .
+ \label{eq:split6}
+\end{equation}
+En efecto, los umbrales de la derecha consumen en total $\delta_q\tau(T)/D(T)\le\delta_q$ antes del factor $\gamma_q$. Calculamos la esperanza con el indicador de cada celda.
+
+\tit{Criba modular}
+Si $11\le q\le10^5$, sustituimos la condición de primalidad por $\gcd(nu+1,W)=1$, con $n=q^e l$ y $W=3\cdot5\cdot7\cdot11\cdot13=15015$. Es una relajación pues $nu+1\ge23$. Denotamos el nuevo conteo por $Z^W_n$. Sólo importa $n\bmod W$.
+
+Antes de procesar cada $q$ mantenemos la distribución de los divisores
+\[
+ D_{j,i}=\EE_T\!\left[\ind_{\{\Omega(T)=j\}}
+      \#\{l\mid T:l\equiv i\bmod W\}\right]
+\]
+y su parte $S_{j,i}$ con $T$ libre de cuadrados. Para el segundo caso de $D(T)$ el umbral es $4/3$ del primero. El cálculo de estos dos vectores usa sólo sumas, productos y divisiones con redondeos dirigidos.
+
+\newpage
+\secx{8}{Cálculo de la cota superior por celda}
+Sea $P_r$ el operador que envía la masa del residuo $i$ al residuo $ri\bmod W$, sumándola si coinciden varios orígenes. Incorporar el primo $r$ en $T$ corresponde a multiplicar el vector de series $\sum_j D_{j,\cdot} X^j$ por el operador
+\[
+ (1-\gamma_r/r)I+\gamma_r(1-1/r)
+ \left[(I-XI/r)^{-1}(I-XP_r/r)^{-1}-I\right].
+\]
+El coeficiente en grado $k>0$ es $\gamma_r(1-1/r)r^{-k}\sum_{a=0}^k P_r^a$, por la ley del rango y las elecciones del divisor. Para $S$ se usa sólo el operador hasta grado 1. Se parte de masa 1 en $(j,i)=(0,1)$ y se guardan los grados hasta 20. El cálculo usa dos recurrencias geométricas para la parte de grado positivo.
+
+Se redondea $D$ por defecto y $S$ por exceso. De la masa guardada de $D$, asignamos al umbral pequeño el mínimo de ambos registros y el resto al umbral grande. Es válido porque la masa de umbral pequeño se puede sobreestimar a expensas de la de umbral grande, y toda masa omitida se cargará al precio máximo. Para cada $q$ se procesan las potencias hasta la primera $q^e\ge 20\,000\,000$. Los pesos tras multiplicar por $\gamma_q/q^e$ se redondean por defecto.
+
+Para $10^5<q\le Q=4^{13}$ usamos una sola clase de residuos, contamos todos los divisores pares, usamos $D(T)=2^j$ y redondeamos el umbral por defecto al entero inferior. Aquí $\delta_q=1/2$ y el factor total de todas las potencias es $2/(q-1)$.
+
+\tit{Acumulación por pendientes}
+Para cada residuo de $n$ se suman los términos ponderados $(z-\theta)_+$ como función del entero $z$. Si $\theta=k+\xi$, $0\le\xi<1$, la pendiente discreta aumenta en $1-\xi$ en $k+1$ y en $\xi$ en $k+2$. Para un peso entero, se redondea hacia arriba la masa del primer salto y se da el resto al segundo. Esto aumenta la cota. Para la criba con $W$ se reduce todo umbral mayor que 1536 a ese valor.
+
+Truncamos los rangos de $V$ en $(24,15,10,8)$. Para cada residuo se cuentan los divisores admitidos mediante cuatro sumas acumuladas y se evalúan las funciones anteriores. Los pesos de los átomos truncados se redondean por defecto. Tanto esta caja como la de la sección siguiente conservan la celda de cada punto.
+
+\newpage
+\secx{9}{Descuento por candidatos compuestos}
+Para $q\le10^5$ y $n=q^e l\le240\,000\,000$ hacemos un segundo conteo con límites $(13,7,5,4)$ en los exponentes de $V$. Sea $a$ el número de candidatos que pasan la criba $W$ en esta caja reducida y sea $b$ el número que queda tras detectar compuestos. Para $nu+1\le Q$ se usa una criba completa de Eratóstenes. Para valores mayores se buscan factores primos entre 17 y 5000 mediante las congruencias $n\equiv-u^{-1}\pmod p$. Todos esos factores son propios.
+
+Para cada $\theta\ge0$ se cumple
+\[
+ (a-\theta)_+-(b-\theta)_+
+ \ \le\ (Z^W_n(V)-\theta)_+-(Z_n(V)-\theta)_+ .
+\]
+En efecto, el lado izquierdo es $\min(a-b,(a-\theta)_+)$. Tanto $a-b$ como $a$ sólo pueden aumentar al pasar al conteo completo. El descuento se realiza respecto de la cota anterior a las truncaciones y redondeos, con sus errores ya incluidos.
+
+\tit{La ley al exigir que el divisor aparezca}
+El factor para este descuento es $\gamma_q q^{-e}\PP(l\mid T)=(\gamma_q/n)\prod_{r\mid l}\gamma_r$, con producto sobre primos. Para condicionar la ley de $\Omega(T)$ usamos
+\[
+ \EE X^{T_r}=\frac{1-1/r}{1-X/r}(1-\beta_r+\beta_r X),
+ \qquad \beta_r=\frac{\gamma_r-1}{r-1}.
+\]
+Si $r^v\parallel l$, condicionamos por $T_r\ge v$. La ley de $T_r-v$ tiene colas $r^{-j}$. Por ello se divide por el factor lineal y se añade $v$ al desplazamiento. Si $l$ contiene un cuadrado, la parte libre de cuadrados es cero. En otro caso, para esa parte se sustituye, por cada $r\mid l$, el factor
+\[
+ (1-\gamma_r/r)+\gamma_r(1-1/r)X/r
+ \qquad\text{por}\qquad 1-1/r
+\]
+antes de aplicar el desplazamiento. Esto exige cero copias adicionales de $r$.
+
+La división de una serie de coeficientes $a_j$ por $u+vX$ con $u>0$, $v\ge0$ usa $b_j=(a_j-vb_{j-1})/u$, $b_{-1}=0$. Se mantienen intervalos, usando para el extremo inferior el menor $a_j$ y el mayor $b_{j-1}$, y al revés para el superior. Los extremos inferiores negativos se sustituyen por cero. Se conservan los grados hasta 20 antes del desplazamiento. Los restantes dan descuentos no negativos y se omiten.
+
+\newpage
+\secx{10}{Errores y suma infinita}
+El descuento es mayor con el umbral pequeño. Por eso se toma la masa total por defecto y se asigna al umbral pequeño el mínimo de esa masa y la cota inferior de la parte libre de cuadrados. Para el descuento se redondean por defecto ambos saltos de la pendiente de la sección 8. Así se obtienen cotas inferiores para las diferencias de valores. Se enumeran los $n$ por factorización decreciente desde su mayor primo $q$, visitando exactamente una vez cada uno de los $22\,139\,101$ enteros pertinentes.
+
+\tit{Errores acumulados hasta $Q$}
+En la ley de referencia, el número $D_V=T_2(1+T_3)(1+T_5)(1+T_7)$ de divisores pares de $V$ tiene media $M=35/16$. El peso total hasta $Q$ antes de truncar está acotado por exceso por $A$, calculado a partir de
+\[
+  \sum_{11\le q\le Q}\frac{\gamma_q}{q-1}
+             \prod_{11\le r<q}\left(1+\frac{\gamma_r}{r-1}\right).
+\]
+Esto usa la media de $\tau(T)$. Si $A'$ es el peso guardado y $M'$ la media truncada de $D_V$ con pesos inferiores, basta añadir en total
+\[
+ M(A-A')+A(M-M').
+\]
+El primer término cubre incluso las potencias y los grados omitidos. El segundo se sigue de que cada divisor adicional aumenta la parte positiva a lo sumo en uno. Estos errores se pueden repartir entre las celdas que los originaron, ya que las truncaciones de $V$ respetan su partición.
+
+\tit{Primos $q>Q$}
+Sea $Y_q=T_2\prod_{3\le r<q}(1+T_r)$. La suma activa es a lo sumo $Y_q/(q-1)$. Por $2(x-1/2)_+\le (32/27)x^3$, basta la cota del tercer momento. Comienza en $\EE T_2^3\,\EE(1+T_3)^3=13\cdot33/4$ y al incluir $r\ge5$ se multiplica por
+\[
+ 1+\gamma_r(7r^2-2r+1)/(r-1)^3.
+\]
+Se obtiene sumando las diferencias de cubos con \eqref{eq:ranks}. El valor $M_*$ tras incluir los primos hasta $Q$ es a lo sumo $94455696456075421/10^5$, con $\gamma_5=\gamma_7=1$.
+
+Para $x=2^k Q$ hay a lo sumo $x/13$ primos en $(x,2x]$, pues su producto divide $\binom{2x}{x}\le4^x$. Cada multiplicador es a lo sumo $1+14{,}01/x$. Por tanto el momento crece por un factor menor que $\exp(14{,}01/13)<3$ en el intervalo. Aquí basta $\log 3>1+1/12$, por los dos primeros términos de la serie de $2\operatorname{arctanh}(1/2)$.
+
+\newpage
+\secx{11}{Valores del cálculo y conclusión}
+Usando $q-1\ge 2^k Q$ en el intervalo correspondiente y sumando, la contribución de $q>Q$ queda acotada por
+\[
+ \frac{32}{27}\frac{3 M_*}{13Q^2}\sum_{k\ge0}(3/4)^k
+    =\frac{384M_*}{351Q^2}\le0{,}000229452338353.
+\]
+Se añade a los errores de la sección 10. Esto cubre cualquier familia finita, con independencia del primo más grande.
+
+\tit{Parámetros empleados}
+La ley de referencia tiene $\delta_5=\delta_7=0$. Para los demás primos hasta 101 la tabla da $1000\delta_q$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$q$ &11&13&17&19&23&29&31&37\\
+$1000\delta_q$ &300&250&250&222&273&286&267&222\\
+\midrule
+$q$ &41&43&47&53&59&61&67&71\\
+$1000\delta_q$ &200&238&261&231&224&267&242&229\\
+\midrule
+$q$ &73&79&83&89&97&101&&\\
+$1000\delta_q$ &222&205&244&227&208&220&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Después de 101 se toman, en orden, los valores 235, 250, 265, 280, 305, 325, 355 y 395. Los intervalos son abiertos por la izquierda y cerrados por la derecha y tienen extremos consecutivos 101, 250, 500, 1000, 2500, 5000, $10\,000$, $30\,000$ y $100\,000$. Para los primos siguientes se usa 500.
+
+\tit{Perfil y error}
+El archivo \texttt{profile.txt} contiene, para cada celda, una cota bruta y un descuento en unidades de $10^{-15}$. Su diferencia en esa escala da $K_C$. La cabecera indica el error global $\varepsilon$ en la misma escala. Las cantidades satisfacen
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Suma de cotas brutas & $0{,}473813168489618$\\
+Suma de descuentos & $0{,}269637985971117$\\
+Error global $\varepsilon$ & $0{,}000256155145316$\\
+\midrule
+$\sum_C K_C+\varepsilon$ & $0{,}204431337663817$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para comprobar \eqref{eq:test} se usan las 48 entradas por separado. La suma por sí sola pierde la información de los rangos y de la paridad. Con \eqref{eq:cells} ya justificada, las 31 contradicciones de la sección 6 prueban que toda cobertura debe usar el módulo 6. \hfill$\square$
+
+\newpage
+\secx{12}{Guía de reproducción}
+Se requiere C++17 con enteros sin signo de 128 bits y Python 3.10 o posterior. El paquete contiene los programas, las combinaciones de desigualdades y salidas de referencia. Se puede reproducir la demostración desde su directorio con las órdenes
+\begin{verbatim}
+c++ -O3 -std=c++17 -pthread profile.cpp -o profile
+./profile rebuilt.txt 4
+python3 verify.py rebuilt.txt trees.json
+\end{verbatim}
+El último argumento de \texttt{profile} indica el número de hilos. Los archivos \texttt{profile.txt} y \texttt{rebuilt.txt} deben coincidir. El verificador debe terminar con \texttt{PASS}. Sólo comprueba las combinaciones de desigualdades y prescinde del optimizador que las encontró.
+
+\begin{center}
+\begin{tabular}{@{}lp{9.4cm}@{}}
+\toprule
+Componente & Función\\
+\midrule
+\texttt{Counts}, \texttt{Curves} & Distribuciones e integración por pendientes de la sección 8.\\
+\texttt{Prob}, \texttt{Correction} & Intervalos de probabilidad y descuentos de las secciones 9 y 10.\\
+\texttt{Box}, \texttt{charge} & Átomos truncados y agregación de las 48 celdas.\\
+\texttt{compute} & Cotas de error, tercer momento, escritura del perfil.\\
+\texttt{frames}, \texttt{Early} & Configuraciones y precios de las secciones 1 a 4.\\
+\texttt{Checker} & Celdas, monotonía, paridades y desigualdad final.\\
+\bottomrule
+\end{tabular}
+\end{center}
+El cálculo del perfil usa escala $10^{15}$ y el tercer momento escala $10^5$. Para controlar los enteros se incluyen instrucciones de compilación con comprobaciones de desbordamiento. Los archivos \texttt{controls.cpp} y \texttt{tests.py} añaden comprobaciones por otros métodos, entre ellas una criba separada para el número de correcciones, conteos directos de divisores en 35 casos y un cálculo independiente de precios en una muestra.
+
+\tit{Fuentes y revisión}
+\small
+El \href{https://erdosproblemaday.com/problem/273}{problema 273} requiere módulos distintos, como explicita \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures}. Son antecedentes el método de \href{https://arxiv.org/abs/1307.0874}{R. Hough}, la distorsión de \href{https://arxiv.org/abs/1811.03547}{P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe y M. Tiba}, la comparación por rangos de \href{https://arxiv.org/abs/2611.15110}{X. Dai, H. Li, J. Li y S. Yi} y la \href{https://zenodo.org/records/25027823}{reducción por paridades de F. Majchrzak}. Para condiciones previas sobre el período y el menor primo, véase la \href{https://airr.science/papers/ARR-2026-0470Q1HM1B94Q9RG/}{prepublicación de L. Eriksson}.
+
+Texto y código elaborados con ChatGPT en una sesión de investigación. Demostración asistida por ordenador con verificaciones locales, pendiente de revisión externa y formalización. No se reivindica prioridad.
+\end{document}

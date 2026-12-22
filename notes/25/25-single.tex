@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={One remaining pattern in the 375 case of Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}One remaining pattern}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 25 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}One remaining pattern in the 375 case of Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A forced residue modulo 12 for the class at 72\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can a finite collection of classes $A_m=a_m+m\Z$ cover all integers if their moduli are distinct and every $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} Suppose such a cover exists and
+\[
+           a_{12}\not\equiv a_4\pmod2,\qquad A_{12}\cap A_{16}\ne\varnothing.
+\]
+Then the class at 72 occurs and satisfies
+\[
+                   \boxed{a_{72}\equiv a_{12}+6\pmod{12}.}
+\]
+Given the six classes at $4,6,10,12,16,18$, at most twelve pairs $(a_{36},a_{72})$ are possible. Up to maps preserving the possibility of completion there is just one pattern, with $a_{10}$ even and
+\[
+     (a_4,a_6,a_{12},a_{16},a_{18},a_{36},a_{72})=(0,1,3,3,5,17,9).
+\]
+
+\tit{Where the result applies}
+The six initial classes cover 375 positions exactly once in a period of 720 under the hypothesis. This is the arrangement $67$ with even class at 10 in Note 21. Note 24 left two patterns with 244 gaps each after including 36 and 72. We exclude one of them using three finite trees of inequalities that allow arbitrarily large prime factors.
+
+The surviving pattern still requires a proof or a construction. The general question remains open in this work. This is a computer-assisted research draft.
+
+\newpage
+\secx{1}{The last two patterns}
+Translate to $a_4=0$. By Notes 22--24 every cover in this case has one of the following two forms after a permutation of the free residues, preserving parity and mapping each class to a class at the same modulus. In both forms $a_{10}$ is even and
+\[
+     (a_4,a_6,a_{12},a_{16},a_{18},a_{36})=(0,1,3,3,5,17).
+\]
+The two possible representatives for $a_{72}$ are 9 and 71. Over the four normalized initial tuples the maps in Note 23 give
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Representative & Pairs & Condition before the map\\
+\midrule
+9 & 48 & $a_{72}\equiv a_{12}+6\pmod{12}$\\
+71 & 8 & $a_{72}\equiv a_{36}+18\pmod{36}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rows are disjoint. The script \texttt{rules25.py} checks the partition together with all of the earlier maps. It suffices to exclude 71 for the indicated tuple.
+
+\tit{Why the positions matter}
+For each parity $s$ and residue $j$ modulo 3, called a region $z=3s+j$, sort the three counts in the corresponding residues modulo 9. Use the points modulo 144 left by the seven fixed classes, leaving 10 for the assignment calculation. The three even regions all have widths $(4,4,4)$. The odd regions have widths
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$a_{72}$ & $j=0$ & $j=1$ & $j=2$\\
+\midrule
+9 & $(2,4,4)$ & $(0,0,0)$ & $(0,3,7)$\\
+71 & $(4,4,4)$ & $(0,0,0)$ & $(0,1,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The overall gap count cannot distinguish them. The estimates below retain how the gaps are distributed.
+
+\newpage
+\secx{2}{A bound respecting parity}
+At a fixed rank event in a high prime stage, write the charge as $h(v)=\gamma(v-\delta)_+$. The common moduli have no factor 3 and serve a single parity. Let $A_s$ denote their total active weight at parity $s$ in this section only. The specific moduli serve one region each, with active weight $B_z$. Write
+\[
+      C=A_0+A_1,\qquad D=\sum_z B_z,\qquad
+      M=\max_z W_z,\qquad N=\max_s\sum_{j=0}^2 W_{3s+j},
+\]
+where $W_z$ are nonnegative region weights. Then
+\[
+  \sum_z W_z h(A_{\lfloor z/3\rfloor}+B_z)
+       \le M\{h(C+D)-h(C)\}+Nh(C).
+\]
+Indeed, the common terms cost at most $N\sum_s h(A_s)\le Nh(C)$. Add the $B_z$ one at a time starting at $C$. Each increment dominates the corresponding increment starting at $A_{\lfloor z/3\rfloor}$ by convexity.
+
+\tit{Using the 96 cells}
+The capped ranks are $t=(a,b,c,d,e)$ at $2,3,5,7,11$. The charge from common moduli does not depend on $b$. We use weights vanishing at $b=0$. At each $t$ with $b>0$, charge $M_t$ against the total table. At the corresponding $t_0=(a,0,c,d,e)$ add
+\[
+                (\mu_t/\mu_{t_0})(N_t-M_t)
+\]
+to the coefficient, where $\mu$ is the rank mass. The ratios for $b=1,2$ are $1/3,1/6$. This gives the direct upper estimate before deducting the saving of Section 3. Permutations within each triple of regions and an exchange of the triples preserve the argument.
+
+\newpage
+\secx{3}{Paying once for a fixed choice}
+The proof uses the early stages through 101. At stage $q$, reserve some active moduli $d q^e$ with even $d$ dividing the sampled earlier rank product. Use the same candidate tests as the early table. Let $C_0$ be the unreserved common weight and $D_1$ the reserved specific weight. The part of the preceding upper estimate available for the reserved terms is
+\[
+        R=N\{h(C)-h(C_0)\}+M\{h(C+D_1)-h(C)\}.
+\]
+In fact the unreserved common charge is at most $Nh(C_0)$. Add unreserved specifics last. Their charge is at most $M\{h(C+D)-h(C+D_1)\}$.
+
+For the intervening increments start each region at $C_0$ instead of its actual unreserved common load. Convexity allows this increase. The unused allowance is $u=(\delta-C_0)_+$. In each region order the reserved labels and spend $u$ on them in that order. Pay $\gamma$ times each remaining weight. These payments dominate the charge of every subset because no subset received more than $u$ in exemptions.
+
+\tit{The order of the operations}
+For each $d$, add the weighted payments across events first. A specific label pays at most its largest region total. A common label pays at most the larger of its two parity sums. The same modulus has the same choice at all ranks. Different powers of $q$ may be assigned differently. Their shares of the reserved weight at fixed $d$ are constant whenever $d$ is active. Convexity permits averaging whole-label assignments with those shares.
+
+Subtract the resulting payment bound from the sum of the $R$ allowances. Use the positive part only after aggregation at each stage. The actual saving is nonnegative event by event, so a lower submeasure of the rank probabilities suffices. The exact truncations and rounding bounds are given in \texttt{lines/LINES.md}.
+
+\newpage
+\secx{4}{Complete upper bounds for individual rows}
+The next estimate can use different coefficients for the early and late ranges. For one region the stage charge is increasing and supermodular in the vector of earlier ranks. Activation is by divisibility. The active sets at two ranks intersect in the set active at their coordinatewise minimum. Their union is contained in the set active at the maximum. The claimed inequalities follow by monotonicity and convexity of $h$. Coupling the same independent geometric excesses above each cap preserves the two properties after taking conditional expectations.
+
+Consequently, adding nonnegative multiples of the following differences to a linear form can only increase its upper bound.
+\[
+ X(t+e_i)-X(t),\qquad
+ X(t+e_i+e_j)-X(t+e_i)-X(t+e_j)+X(t).
+\]
+Here $i\ne j$ and all corners must lie on the grid. This argument also applies to the common charge on its four-dimensional grid.
+
+\tit{From a proposed inequality to an exact price}
+Start with the masses of the proposed linear form. Apply separately specified changes of the above types for the early and late charges. At positive ternary rank use the estimate of Section 2. At zero ternary rank charge the common part once per parity, taking account of coefficients already carried to that rank. For the early part the fitted nonnegative weights receive the saving of Section 3. Any excess over them is charged separately. The late price includes the common error at its largest nonnegative coefficient.
+
+The appendix \texttt{lines/LINES.md} and its rational checker give the exact formulas and the 27 rows. Each row has an upper endpoint $U$ already including all errors. If its multiplier in integer units is rounded down to $k$, subtracting $(k+1)U$ in the unreduced numerator safely covers the fractional remainder. This adjustment is made even for a missing multiplier.
+\newpage
+\secx{5}{A further change to the late estimate}
+For the ordinary table, including the direct upper estimate of Section 2, we use an additional refinement of Note 24, Section 2. Use that notation $X,T,n=qd,j=\Omega(T)$ and the same threshold $t$. Restrict attention to first powers and
+\[
+  103\le q\le1009,\quad 2.4\cdot10^9<n\le2.4\cdot10^{10},
+  \quad X>10^5,\quad j\le16.
+\]
+The product range starts strictly above that of Note 24. From candidates $nu+1$ surviving trial division through 47, with even $u\mid X$, continue trial division through 997 at $u\le10^5$, and apply the base-2 Fermat test at $u\le2500$.
+
+If the original and new counts are $Y$ and $Z$, the gain before the stage factor is
+\[
+                 \min\{Y-Z,(Y-t)_+\}.
+\]
+It increases weakly under divisibility of $X$. For each of the two prime ranges, through 317 and from 331 onward, tabulate a lower bound for $10^5<x\le1.2\cdot10^6$ and use the largest available value among $x\mid X$. Integrate through $X\le10^{10}$, as in Note 24.
+
+The earlier extrapolation on $X>10^5$ contributed $836\,520\,332\,014$ units of $10^{-16}$. Use the larger credit in each cell. The new increment is $1\,321\,916\,567\,871$ units. The table total including the common error becomes
+\[
+  0.0829189206450314+0.0273177504861697=0.1102366711312011.
+\]
+The complete rows of Section 4 retain the earlier Note 24 table. Each is a separate upper bound on the same conditional charges. The appendix \texttt{outerx/README.md} gives the numerical details.
+
+\newpage
+\secx{6}{The three contradictions}
+Work at the representative with $a_{72}=71$. Use the joint two-prime test of Note 16 with the changes above. We have the 113 assignment bounds through Note 24, ten more of the same kind, ten direct bounds from Sections 2--3 and 27 complete rows from Section 4. In all three trees the class at 10 is even.
+
+The following split is exhaustive. If 22 or 28 is absent we may assign it any parity, or simply add the corresponding class. Both moduli are allowed. Each lower split covers the possible assignments up to permutations fixing prior choices. The fixed high estimates respect the parity of the regions, and the low tests retain their allowed prime orders.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+22 & 28 & Terminal branches & Weighted tests\\
+\midrule
+Odd & Either & 386 & 29,329\\
+Even & Odd & 280 & 18,636\\
+Even & Even & 506 & 42,638\\
+\midrule
+\multicolumn{2}{@{}l}{Total}&1,172&90,603\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the integer expression of Note 22, Section 5 with the signed prices of Section 4. Every cover requires a nonpositive value. The minimum over all three trees, in units of $10^{-32}$ of the original probability scale, is
+\[
+                         67140357591683906228255391>0.
+\]
+Consequently the representative 71 is impossible. By Section 1 every remaining choice satisfies the asserted congruence, and the counts in Note 24 give two choices at 36 and six at 72. All twelve are mapped to the representative 9. \hfill$\square$
+
+The inequalities have no upper cutoff on the primes of a putative cover. The finite computations restrict the deductions claimed from the upper bounds.
+
+\newpage
+\secx{7}{The remaining pattern as a covering question}
+The single representative at $a_{72}=9$ gives a concrete test for this entire case. We may also take $a_{10}=0$ by translating by a multiple of 144. Such translations preserve the other seven starting classes and act transitively on the five even residues modulo 10.
+
+\tit{Even integers still to be covered}
+These are exactly
+\[
+                   x\equiv2\pmod4,\qquad x\not\equiv0\pmod5.
+\]
+There are 144 in every period of 720.
+
+\tit{Odd integers still to be covered}
+They lie in the following 20 residues modulo 144, giving 100 integers in every period of 720.
+\[
+ \begin{array}{rrrrrrrrrr}
+ 11 & 21 & 29 & 33 & 45 & 47 & 57 & 65 & 69 & 71\\
+ 93 & 101 & 105 & 107 & 117 & 119 & 129 & 137 & 141 & 143
+ \end{array}
+\]
+
+\tit{Exact equivalence}
+A cover in the 375 case exists if and only if these two sets admit covers by two finite, disjoint collections of remaining admissible moduli, with one residue for each modulus. In one direction transport the cover by the maps and split the remaining classes by parity. In the other, add the eight specified classes. All other starting arrangements still require separate arguments.
+
+\tit{Verification}
+The certificate includes \texttt{rules25.py} for the maps and gap sets, \texttt{verify.py} for the three exact trees and \texttt{rebuild25.sh} to regenerate the new numerical data. The two mathematical appendices cited above form part of the proof.
+\end{document}

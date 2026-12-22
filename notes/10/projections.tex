@@ -1,0 +1,339 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Common gaps and projections for Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Common gaps and projections}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 10 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\newcommand{\vp}{v_p}
+\newcommand{\gaps}{\mathcal H}
+\newcommand{\Tmax}{\Theta}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Common gaps and projections\\for Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}What must the classes at 11 and 13 accomplish together?\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Choose finitely many distinct moduli $m$ with $m+1$ prime and $m+1\ge5$. Can one choose a single residue $a_m$ for each of them so that every integer belongs to some class $a_m\bmod m$?
+
+\textbf{Theorem.} In any such cover the following requirements hold.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Prime $p$&11&13\\
+\midrule
+Minimum number of moduli divisible by $p$&25&28\\
+Required distinct residues $a_m\bmod p$ among these&11&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover, at least \textbf{ten} residues modulo 13 must occur among classes whose modulus is divisible by 13 \emph{exactly once}. There is no bound on the number of moduli divisible by $13^2$ or a higher power.
+
+Writing $Q$ for the least common multiple of the moduli, Notes 8 and 9 and the theorem give
+\[
+ \boxed{\quad720720\mid Q,\qquad Q>1.3838\cdot10^{65}.\quad}
+\]
+The two counts in the table can overlap. The new factor 13 was already included in the smallest possible product used for the numerical lower bound.
+\br
+\tit{Why the groups interact}
+Remove every class with a factor $p$ in its modulus. We prove that some integers remain uncovered, then ask how each of the $p$ remainders can cover those same gaps. A short list of classes confines the gaps to a few progressions. Intersecting these progressions with the other lists gives a recursive test.
+
+The result is computer-assisted. A family satisfying all the requirements above is still possible as far as this argument goes. The existence question remains open.
+\newpage
+\secx{1}{A measure on the common gaps}
+Fix $p=11$ or $13$. Begin with any finite collection of distinct eligible moduli prime to $p$, with arbitrary residues. Call an integer eligible as a modulus when it is one less than a prime at least 5. Take a common period $L$ prime to $p$. We may enlarge $L$ to include any finite number of needed factors prime to $p$. Write $\gaps$ for the uncovered residues modulo $L$.
+
+\tit{Gap lemma}
+The set $\gaps$ is nonempty. There exists a probability measure $\nu$ supported on $\gaps$ such that, for every even $R\mid L$ and every progression $B$ of modulus $R$,
+\begin{equation}
+ \nu(B)\le D_p(i(R))\,g_p(R)/R,\qquad
+ g_p(R)=\prod_{\substack{\ell\mid R,\ \ell>11\\\ell\ {\rm prime}}}\gamma_\ell .
+ \label{eq:cyl}
+\end{equation}
+The constants $\gamma_\ell=(1-\delta_\ell)^{-1}\le2$ use the schedule of N8.5. We abbreviate Note $j$ as N$j$. The index of a modulus records the primes among $3,5,7,11$ which divide it,
+\[
+ i(R)=\ind_{3\mid R}+2\ind_{5\mid R}+4\ind_{7\mid R}+8\ind_{11\mid R}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$i$&0&1&2&3&4&5&6&7\\
+\midrule
+$D_{11}(i)$&214&81&268&90&301&103&367&123\\
+$D_{13}(i)$&253&106&416&142&352&177&506&182\\
+$D_{13}(i+8)$&375&160&614&214&529&238&701&263\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining sections prove this lemma and its consequences. Only $i\le7$ occurs at $p=11$. One measure controls every progression simultaneously.
+
+\tit{Restoring the classes}
+Suppose a cover exists. Remove all classes with $p\mid m$ and include the part of each $m$ prime to $p$ in $L$. Group the removed classes by $a_m\bmod p$. For each $x\in\gaps$ every first digit modulo $p$ is attainable above $x$ by the Chinese remainder theorem. Thus all $p$ groups are nonempty. For a group of fewer than $p$ classes, those with $p^2\mid m$ can meet fewer than $p$ second digits. At each $x$ some class with $m=pr$ and $p\nmid r$ must therefore satisfy $x\equiv a_m\pmod r$.
+\newpage
+\secx{2}{Several lists cover the same set}
+Suppose the total number of removed classes is at most $N$, with $N=24$ for $p=11$ and $N=27$ for $p=13$. Set aside the $m_0$ groups having at least $p$ classes. Since every group is nonempty,
+\[
+ 0\le m_0\le\left\lfloor\frac{N-p}{p-1}\right\rfloor,\qquad
+ K=p-m_0,\qquad n=N-pm_0.
+\]
+In each remaining group keep only classes with $v_p(m)=1$ and project them to modulus $r=m/p$. Each of these $K$ lists covers $\gaps$. Together they use at most $n$ entries. All projected moduli are distinct, even and prime to $p$, and $pr+1$ is prime. Call such $r$ admissible.
+
+Let $s$ and $b$ count lists of size one and two, respectively. Test all possibilities
+\[
+ \max(0,2K-n)\le s\le K,\qquad
+ \max(0,3K-2s-n)\le b\le K-s .
+\]
+These bounds follow by charging each other list at least three entries. Discarding any $h$ whole lists leaves at most
+\begin{equation}
+ n(h)=n-h-(h-s)_+-(h-s-b)_+
+ \label{eq:slots}
+\end{equation}
+entries, since there are at most $s$ singletons and $s+b$ lists of size at most two.
+
+\tit{An initial bound for every intersection}
+Take $M=80000$. For any $R=1$ or even $R\le M$ prime to $p$, let $F(R)$ initially be 1, capped by \eqref{eq:cyl} for even $R$. We need the bound only when $R$ divides $L$. For larger even $R$ put
+\[
+ F(R)=\eta=8\max_i D_p(i)/M<1 .
+\]
+Indeed $2^h/R\le8/M$ for $h\le3$ distinct prime factors above 11. For $h\ge4$ use $R\ge2\cdot13\cdot17\cdot19\cdot23$ at $h=4$. Each additional factor increases $R/2^h$. This proves the claimed bound at every larger modulus.
+
+Let $E(R)$ be the number of admissible divisors of $R$. If $s>0$, all gaps lie in a single progression of modulus $R_*$, the least common multiple of the singletons. Take $R_*=1$ when $s=0$. Hence $F(R_*)=1$, $R_*\le M$ and $E(R_*)\ge s$.
+\newpage
+\secx{3}{The descending calculation}
+Process even $R\le M$ prime to $p$ in decreasing order, followed by 1. Each improved $F(R)$ is an upper bound on the mass $x$ of \emph{any} progression $B$ modulo $R$ when $R\mid L$. Write $e=E(R)$. When $e\ge K$, keep the existing bound. Otherwise discard $e$ lists including every list using a divisor of $R$. This is possible by distinctness, padding with arbitrary lists if needed.
+
+Each remaining entry meets $B$ in at most one progression of modulus $J=\lcm(R,r)>R$. Its mass is bounded by the value $F(J)$ already obtained. Form a decreasing sequence $a_1,a_2,\ldots$ of the largest such bounds from all admissible $r\nmid R$, adding unlimited copies of $\eta$. Only $n(e)$ entries are needed. For $jR\le M$ the number of $r$ giving $J=jR$ is
+\[
+ c_1=e,\qquad c_j=E(jR)-\sum_{\substack{d\mid j\\d<j}}c_d .
+\]
+This follows by partitioning admissible divisors of $jR$ by their least common multiples with $R$. Only $j$ prime to $p$ is needed.
+
+If $e<s$, at least $s-e$ singletons remain, giving $x\le a_{s-e}$. Otherwise, for each $0\le j<K-e$ discard a further $j$ lists including all which use any of the first $j$ options. Unused options and tied values pose no problem, since the options can be individually indexed and the discard padded. Then
+\begin{equation}
+ (K-e-j)x\le \sum_{i=j+1}^{j+n(e+j)} a_i .
+ \label{eq:aver}
+\end{equation}
+Indeed each of these lists covers all the gaps in $B$, and the entries used are distinct. Their total number is bounded by \eqref{eq:slots}.
+
+We can impose all these bounds simultaneously. Each call at a larger $J$ uses the original $K,n,s,b$. Every original list must cover $\gaps$ in each subprogression, irrespective of any lists discarded in the calculation at $R$.
+\newpage
+\secx{4}{A bound from short lists}
+There is a further restriction when $e\ge s$ and $t=s+b-e>0$. At least $t$ remaining lists have length at most two. If one is a singleton, then $x\le a_1$. Otherwise choose $t$ pairs from these lists. Sort the upper bounds for their $2t$ entries into decreasing order, say $v_1,\ldots,v_{2t}$. We have $v_i\le a_i$.
+
+For $1\le i\le t$, the $i$ smallest entries have distinct partners. At least one of these partners is outside the first $i-1$ positions. Its pair has sum at most $v_i+v_{2t+1-i}$. Every pair covers all the gaps in $B$. Therefore
+\[
+ x\le\max\left(a_1,\min_{1\le i\le t}(a_i+a_{2t+1-i})\right).
+\]
+Use the minimum of all the applicable upper bounds. It is safe to skip a calculation if the existing value is at most $\eta$, or to replace a smaller child value by $\eta$.
+
+\tit{The finite contradiction}
+The program \texttt{lists.py} uses trial division for $pr+1$, divisor counting for $E$, and rounds all upper bounds up to multiples of $10^{-9}$. Only the moduli with initial value 1 and $E(R)\ge s$ can serve as $R_*$. We take the largest final value among them. Here are the maxima over the possible triples $(m_0,s,b)$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$&$N$&Largest possible $s$&Triples&Maximizer&$R_*$&Maximum\\
+\midrule
+11&24&5&32&$(0,2,6)$&6&0.990090577\\
+13&27&6&35&$(0,3,6)$&12&0.937592115\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both maxima are strictly smaller than 1. This contradicts the fact that $\nu$ is a probability supported on $\gaps$, all of which lies in one progression modulo $R_*$. This proves both total counts in the theorem, subject to the gap lemma.
+
+These particular bounds cease to give strict contradictions at the next budgets. A bound that reaches 1 yields no construction of a cover.
+\newpage
+\secx{5}{What higher powers of 13 can do}
+We now allow as many moduli as desired. For $u\bmod13$ let $\mathcal A_u$ be the set of $r$ for which $m=13r$ occurs, $13\nmid r$, and $a_m\equiv u\pmod{13}$. Define
+\[
+ w_u=\sum_{r\in\mathcal A_u}D_{13}(i(r))g_{13}(r)/r .
+\]
+We will show the stronger inequality
+\begin{equation}
+ \sum_{u\bmod13}\min(1,w_u)>9.009.
+ \label{eq:mass}
+\end{equation}
+Thus at least ten $\mathcal A_u$ must be nonempty.
+
+Fix a nonempty set $U$ of $k$ first digits at 13. Restrict integers to those with first digit in $U$, using uniform measure on that part of the 13-coordinate before distortion. Discard classes requiring a digit outside $U$ and reserve the classes indexed by $\mathcal A_u$ for $u\in U$. We price the reserved classes at the end.
+
+Leave every modulus prime to 13 unchanged. A remaining modulus $m=13^{a+1}r$, with $a\ge1$ and $13\nmid r$, has a requirement of relative size $1/(k13^a)$ in the restricted 13-coordinate. Give it the formal index $n=m/13$. The indices remain distinct, since precisely the changed ones are divisible by 13. The eligibility test on all indices is
+\[
+ \chi(n)n+1\text{ prime},\qquad
+ \chi(n)=\begin{cases}13&13\mid n,\\1&13\nmid n.\end{cases}
+\]
+The case $n=2$ remains excluded. All earlier coordinates through 11 have the same low moduli as before.
+
+\tit{Two reference estimates}
+Write $d=3/8$, and use the distortion threshold $d/k$ at 13 on the restricted space. Elsewhere use the same thresholds as in the 13-free test. For $h_b(z)=(z-b)_+/(1-b)$,
+\[
+ h_{d/k}(Z/k)=\lambda h_d(Z),\qquad
+ \lambda=\frac{1-d}{k-d}=\frac5{8k-3}.
+\]
+This handles the stage at 13 itself, with $Z$ the sum of activated $13^{-a}$ for the projected indices.
+\newpage
+\secx{6}{A mixture on the reference ranks}
+At later stages the conditional density cap at 13 gives, for any required projected exponent $a\ge1$,
+\[
+ \frac{1}{1-d/k}\frac{1}{k13^a}
+ =\lambda\,\frac{1}{1-d}\,\frac{1}{13^a}.
+\]
+In the rearrangement of N7.3, the lengths of the initial intervals for all requirements at 13 can therefore be taken to be the right-hand side. The reference rank is zero with mixture weight $1-\lambda$. With weight $\lambda$ it has the usual distorted law at threshold $d$, which itself has a mass at zero. This statement concerns the reference comparison after rearrangement. It imposes no independence on the original residue choices.
+
+When the rank is set to zero, all changed indices disappear and the other assignments are exactly those of the 13-free family. The other component uses the projected indices with the eligibility test of Section 5. The same mixture applies to every test and every later stage. For stage 13, Section 5 supplies the identical weights with zero charge in the first component.
+
+Let $\Delta_0>0$ and $\Delta_1$ be the two lower bounds for the normalized difference between available mass and total charge, evaluated on the same row of tests, as defined in Sections 7--10. We allow $\Delta_1$ to be negative. The weighted uncovered mass before restoring the reserved classes is at least
+\[
+ (1-\lambda)\Delta_0+\lambda\Delta_1.
+\]
+Let $A_i$ be the normalized compatible mass in Section 7 for the given row. Each reserved class costs at most $A_{i(r)}g_{13}(r)/((k-d)r)$ by the same conditional cap, since its 13-requirement is just one first digit. Multiply the necessary covering inequality by $(k-d)/\Delta_0$ and use $D_{13}(i)\ge A_i/\Delta_0$. This gives
+\[
+ \sum_{u\in U}w_u\ \ge\ k-\left(1-\frac{5\Delta_1}{8\Delta_0}\right)> k-3.991,
+\]
+where the last comparison is checked in Section 10. Choose $U=\{u:w_u<1\}$. Adding the other digits with unit contribution proves \eqref{eq:mass}. For empty $U$ the sum is 13 immediately.
+\newpage
+\secx{7}{Building the gap measures}
+This section uses the weighted inequalities of N7.1--6, N7.16--17 and N9.3--5. We give their role here so that the use of an uncovered \emph{measure} is explicit. The archive includes the cited proofs.
+
+Add missing classes at $4,6,12,16,18$ and use the 68 initial configurations of N7. Split their remaining residues modulo 144 into regions $z=3s+j$ according to parity $s$ and residue $j\bmod3$. Denote these sets by $U_z$. The added classes can only shrink the set of gaps. All low choices are compatible with one of the case trees, using dummy choices for absent moduli.
+
+For each test $i$ in the selected leaf, start with the uniform coordinates at 2 and 3. Expose successive prime powers, skipping the deleted prime. For covered fraction $\alpha$ in a fibre use mass $h_{\delta_q}(\alpha)$ on that part, uniform within each part. The conditional density is at most $\gamma_q=(1-\delta_q)^{-1}$. The thresholds at $5,7,11$ can vary by test. Write $\mu_i$ for the resulting law, $z_i$ for the region and $t_i>0$ for the test weight. Normalize by $\Lambda=\sum_i t_i$. Use the subprobability
+\[
+ \rho(B)=\Lambda^{-1}\sum_i t_i\,\mu_i(B\cap U_{z_i}\cap\gaps).
+\]
+Here and below the gaps can be taken after adding the initial classes. All periods contain the required prime powers.
+
+For a pattern $a=i(R)$ of Section 1 define $A_a$ by summing
+\[
+ \frac{t_i}{\Lambda}\prod_{\ell\in\{5,7,11\},\ \ell\mid R}\gamma_\ell^{(i)}
+\]
+over compatible tests and taking the maximum over residue choices. If $3\mid R$, maximize the sum within one region. Otherwise maximize the sum over one parity. Successive conditional caps give $\rho(B)\le A_a g_p(R)/R$. In fact this holds before restricting to gaps. Thus a positive lower bound $\Delta$ on $\rho(\Z)$ gives \eqref{eq:cyl} whenever $D_p(a)\ge A_a/\Delta$, upon normalizing $\rho$ to obtain $\nu$. For the mixture, keep the 13-coordinate of Section 5 and include only the classes preceding the restoration of the reserved ones.
+\newpage
+\secx{8}{Three calculations of the high charges}
+Each test starts with $\mu_i(U_{z_i})=|U_{z_i}|/144$. Subtract upper bounds on all further covered mass by the union bound. The terms through 11 use the ordered marginal prices of N7.4 and the remainders in N8.2, or N9.4--5 when deleting 11. The other terms use the rank comparison of N7.3. In the reference law the independent ranks satisfy
+\[
+ \PP(T_r\ge a)=\gamma_r/r^a\quad(a\ge1)
+\]
+with $\gamma_r=1$ through 11. Low tests reweight the 96 cells specified in N7.5. We use three calculations.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Folder&Rank at 13&Eligibility of an index $n$&Early cutoff\\
+\midrule
+\texttt{eleven}&N8.5&$n+1$ prime&$10^{11}$\\
+\texttt{zero}&identically zero&$n+1$ prime&$10^{11}$\\
+\texttt{lift}&$\delta_{13}=3/8$&$\chi(n)n+1$ prime&$10^{10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \texttt{eleven} we condition on $T_{11}=0$ after the calculation, exactly as in N9.10. For \texttt{zero} omit stage 13 and every index divisible by 13. Keep 13 among the trial divisors. No other threshold of N8.5 changes.
+
+\tit{Accounting for the change of index}
+In \texttt{lift} the labels are indexed by $n$ for the rank law, projections, degrees, ranges and thresholds. Only the test of $n+1$ changes. For $q\le101$ the prime candidate is $\chi(n)n+1$ even when $q=13$. The lower early cutoff keeps the candidate within 64 bits. Untested labels remain available. On the states used for N7.8--9 the powers with a common cofactor still activate together. Hence the deductions there apply separately to \texttt{zero} and \texttt{lift}. Both mixture weights are nonnegative.
+
+The finite rank tables and the infinite error use N8.5--6 throughout. At the final tail the divisor moments still use the actual reference schedule. The calculation of that error ignores primality and remains valid under the modified eligibility test.
+\newpage
+\secx{9}{The sieve and the joint deduction}
+For $q\ge103$ put $X=\prod_{\ell\le11}\ell^{T_\ell}$ and $T=\prod_{11<\ell<q}\ell^{T_\ell}$, over primes. For $d\mid T$ and $n=q^a d$ let $Y_n$ count the even $u\mid X$ passing the current tests on $\chi(n)nu+1$. Take $\chi=1$ except in \texttt{lift}. We use $j=\Omega(T)$, $D=\delta_q(q-1)$ and $f_t(y)=(y-t)_+$. The N9.6 split gives the upper charge
+\[
+ \gamma_q\sum_{a\ge1} q^{-a}\sum_{d\mid T} f_{D/2^j}(Y_{q^a d}).
+\]
+The following deductions refine the N8.5 calculation. Put $N_0=120000000$.
+
+\tit{Repeated factors and small trial primes}
+Use exactly N9.6 for the repeated factor saving at $a=1$, $n>N_0$, $q\le80000$, $X\le10^9$, $j\le26$. The threshold there rises to $4D/(3\cdot2^j)$ if $T$ has a repeated prime. The next saving uses N9.7--8 for $q\le5003$, $X\le10^6$, $j\le14$ and the same $a,n$ ranges. Test through 47. For the upper pair penalty replace the wheel 15 by 105 except in \texttt{lift}. Either divides 1155 and thus gives the required superset. In \texttt{eleven} and \texttt{zero} also use N9.7--8 with wheel 15 over $5009\le q\le80000$ and $j\le17$. The two ranges are disjoint.
+
+\tit{The transfer at 13}
+In \texttt{lift} initialize the high divisor transfer at 13. At $T_{13}=0$ assign mass $1-\gamma_{13}/13$ to the multiplier 1. At each $T_{13}=h\ge1$ give each divisor choice $0\le e\le h$ mass $\gamma_{13}\cdot12/13^{h+1}$. Its multiplier on the tested residue is 1 for $e=0$ and $13^{e+1}$ otherwise. The squarefree transfer keeps only $h\le1$. Drop nonunits when the test requires units. In finite subtractions use exactly the same change of multiplier. Forced-divisor probabilities still use the original $e$. For the finite base tests the cutoff $N_0$ is on $n$, while the two Fermat cutoffs are on $\chi(n)n$ and $\chi(n)nu$.
+\newpage
+\secx{9a}{Testing more first powers}
+Use $103\le q\le5003$ for \texttt{eleven} and \texttt{zero}. Stop at $1500$ for \texttt{lift}. Take $a=1$, $n=qd\le N=2400000000$ and $X\le10^6$. For $n\le N_0$ let $Y_d^\circ$ be the count after the finite base tests. Above $N_0$ use the tests through 47. Count $Y_d^*$ after applying all proper trial divisors through 2000 and the base-2 Fermat test whenever $\chi(n)nu\le3\cdot 10^{12}$. Every previous rejection is retained.
+
+Let $t_d$ be the threshold after the repeated factor improvement. The first saving, before taking expectations, is
+\[
+ \frac{\gamma_q}{q}
+ \sum_{\substack{d\mid T\\qd\le N}}
+       [f_{t_d}(Y_d^\circ)-f_{t_d}(Y_d^*)].
+\]
+Calculate it for $j\le16$, \emph{without} requiring $qT\le N$. At degrees 15 and 16 we may start with the stronger through-47 tests since the previous uncredited difference is nonnegative. For fixed $d$ the forced factor probabilities of N9.8 give the expected contributions by $j$ and by squarefreeness. Each difference above is nonnegative and nonincreasing in $t_d$. Use lower endpoints as in N9.8, with the smaller of the total and squarefree lower bounds for the smaller threshold.
+
+For $qT\le N$ charge all the remaining first powers jointly as in N9.9. The further saving is
+\[
+ \frac{\gamma_q}{q}\left[
+ \sum_{d\mid T}f_{t_d}(Y_d^*)-
+ f_D\left(\sum_{d\mid T}Y_d^*\right)\right]\ge0 .
+\]
+Indeed $\sum_{d\mid T}t_d\le D$. These states have $j\le6$ since $103\cdot13^7>N$. Every divisor has undergone the first saving above, so the two differences telescope. Use the exact state probabilities of N9.9 with the current schedule and round down as there. The code separates $q\le1009$ and $q\ge1013$ into two files. No joint saving from N8 or N9 is added separately.
+\newpage
+\secx{10}{The row comparisons}
+Put $S=10^{16}$. The following totals are in units of $S^{-1}$, before projecting out the rank at 11 in the first column. The late totals include the unassigned error on the last line.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+&\texttt{eleven}&\texttt{zero}&\texttt{lift}\\
+\midrule
+Through 101&829792603267774&450091169403749&680712224950451\\
+From 103&416095775717618&273925610533859&462466480594686\\
+Error included&2007788828259&1106782664717&2078427998616\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p=11$ apply N9.10 with this revised table. The 165 leaves are unchanged. The minima of $\lfloor10^9\Delta/A_i\rfloor$ at the eight patterns, in increasing order of $i$, are
+\[
+\begin{array}{rrrr}
+4681623&12370226&3739137&11217412\\
+3325055&9766932&2727246&8181739 .
+\end{array}
+\]
+Dividing $10^9$ by each and rounding up gives $D_{11}$.
+
+For $p=13$ use the 671 rows of N7.17 and the additional low saving of N8.2. In ordinary units let $b$ be their combined target, $w_C$ the 96 upper multipliers and $u_h$ the 13 lower multipliers. With cell charges $K_C$ excluding the common error $\epsilon$, and deductions $G_h$ of N7.8--9 for $q\le61$, use
+\[
+ \Delta=b-\sum_C w_C K_C-\max_C(w_C)\epsilon+\sum_h u_h G_h.
+\]
+Use the \texttt{zero} inputs for $\Delta_0$ and the \texttt{lift} inputs for $\Delta_1$. Each set of deductions is computed using its own rank law. All products use integers at scale $S^2$. The smallest $\Delta_0$ exceeds $0.00220816$. Round $A_i$ up at scale $S$ before division by $\Delta_0$. Taking the largest ceiling over the 671 rows gives $D_{13}$. This proves the gap lemma.
+
+Finally the maximum of $1-5\Delta_1/(8\Delta_0)$ is attained in configuration 63, leaf 130. Rounding up gives $3.990153068$, strictly below $3.991$. This proves \eqref{eq:mass} and completes the theorem.
+\newpage
+\secx{11}{Reproduction and scope}
+The \href{https://erdosproblemaday.com/problem/273}{problem page} and \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures formulation} specify the question. The archive contains N7, N8 and N9 together with their computational references. The only earlier inputs to the present row calculations are the trees and tables identified in the archive. The result uses no assumption on the number of primes in the period.
+
+\tit{Commands}
+Extract the certificate into a new directory. From the directory containing \texttt{verify.py}, run
+\begin{verbatim}
+python3 -B integrity.py
+python3 -B verify.py
+\end{verbatim}
+The second command checks the common inputs, recomputes 671 rate vectors, checks the 11-free trees and performs the two list calculations and the lift comparison. It ends with \texttt{PASS projections}. These checks use the provided rank tables. For independent small tests and a rebuild of those tables use
+\begin{verbatim}
+sh replay.sh small
+sh replay.sh full
+\end{verbatim}
+The full computation takes substantially longer. The README gives the compiler requirements and separate commands for each calculation. Floating point is used only to choose orders in the search for deductions. Each credited amount must be supported by directed integer calculations.
+
+\tit{What remains open}
+A cover would now need all 13 first digits, with at least ten supplied at exact exponent one. It would also require enough classes in the 11 and 13 groups to escape the short-list argument. There is no upper bound in the question on the size of those groups. In particular \eqref{eq:mass} is a necessary lower bound that a sufficiently large family might satisfy.
+
+For an unrestricted negative answer one still needs to force a gap after \emph{all} the removed classes have been restored, or to obtain a separate contradiction. A positive answer would require a verified finite cover.
+\br
+\small Computer-assisted research note developed with ChatGPT. The reasoning and implementation remain subject to mathematical review.
+\end{document}

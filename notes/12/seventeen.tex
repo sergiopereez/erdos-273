@@ -1,0 +1,164 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Seventeen patterns for Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Seventeen patterns}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 12 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Seventeen patterns for\\Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A reduction by moving congruence classes\par}
+\vspace{5pt}
+\br
+\textbf{Question.} Is there a finite cover of $\Z$ by classes $A_m=a_m+m\Z$ with distinct moduli $m$ such that $m+1$ is a prime at least 5?
+
+\textbf{Elementary reduction.} If a cover exists, one exists containing all five moduli $4,6,12,16,18$ with their residues taken from the following table. Choose $d,e$ independently within a row.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$a_4$&$a_6$&$a_{12}$&$d=a_{16}$&$e=a_{18}$&Patterns\\
+\midrule
+0&0&2&$1,2$&$1,4$&4\\
+0&1&2&$1,2$&$0,3$&4\\
+0&1&3&$1,2,3$&$0,3,5$&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover we can arrange $a_{10}=0$ or $1$. Thus there are 34 choices for the six classes. This reduction needs no numerical upper bounds on later moduli.
+
+\textbf{With Note 11.} In the first row delete $(d,e)=(2,4)$ and require $a_{10}=1$. This leaves \textbf{29 choices}, three from the first row and 26 from the other two. Excluding all 29 would prove a negative answer. A cover in any one of them would prove a positive answer.
+
+\tit{Why the distinction matters}
+The table states where to look for \emph{some} cover if one exists. We may change residues of existing classes, or add missing moduli, while preserving coverage. The reduction alone does not exclude any original cover individually. The five exclusions from Note 11 use additional inequalities.
+
+Section 1 proves the elementary statement. Section 2 checks the five exclusions used here. Section 3 describes an optional reduction for two more moduli. Neither this note nor the accompanying calculations resolve the existence question.
+\newpage
+\secx{1}{Proof of the elementary reduction}
+Insert any missing classes for the six moduli in the statement. A class contained in the union of the others may be moved at will. Work on a common period divisible by $144$ and by every modulus in the family.
+
+\tit{Permitted relabellings}
+Use the Chinese remainder theorem. In the 2-coordinate, permute the two children of any residue modulo $2^k$ at will, carrying their descendants with them. Use the same rule with the three children in the 3-coordinate. In the 3-coordinate use \emph{independent} permutations on even and odd integers. This works since every modulus is even. Each class lies in a single parity, and a class modulo each prime power is carried to another class modulo that same power. The combined map is a permutation of the period and preserves the covering property.
+
+Set $a_4=0$. If $A_{12}$ lies inside $A_4$ or $A_6$, move it to any position modulo 12 outside both. Such a position exists since these two classes together use at most five of the twelve positions.
+
+\tit{The exchange}
+Suppose $A_6$ is even and $A_{12}$ odd. Replace $A_6$ by the class modulo 6 containing the old $A_{12}$. Replace $A_{12}$ by the unique class modulo 12 equal to the old $A_6\setminus A_4$. The latter exists because an even class modulo 6 occupies two positions modulo 12 and exactly one of them is in $A_4$. The union with $A_4$ only grows. The two replacement classes now have opposite parities.
+
+Thus if $A_6$ is still even, $A_{12}$ is even too. Permute the three residues modulo 3 inside the even integers to put $a_6=0$ and $a_{12}=2$. The two required residues modulo 3 are distinct since $A_{12}$ avoids $A_6$. The only free position in this parity is $10\bmod12$.
+
+If $A_6$ is odd, put $a_6=1$. For even $A_{12}$ we may set $a_{12}=2$ by a permutation in the even integers. For odd $A_{12}$ choose $a_{12}=3$ by interchanging the odd residues modulo 4 if needed and relabelling the two remaining ternary residues on the odd side. This gives the three rows of the table.
+\newpage
+\secx{1 continued}{The last three choices}
+If $A_{16}$ is contained in $A_4$, move it outside. Its residue modulo 4 is now $1,2$ or $3$. In the first two rows, none of the first three classes distinguishes the two odd residues modulo 4. We can replace $3$ by $1$ there. Using deeper binary permutations gives the specified residue modulo 16 itself.
+
+A class modulo 18 fixes a parity and one residue modulo 9. If $A_{18}$ is covered by the first three classes, move it to a parity and a residue modulo 3 where free positions remain. We may permute the three children at the next ternary digit without disturbing the earlier choices.
+\begin{itemize}
+\item In row one the only free even residue modulo 3 is $1$. This gives $e=4$. The odd residues modulo 3 are interchangeable, giving $e=1$.
+\item In row two, every even integer congruent to $2\bmod3$ lies in $A_4$ or $A_{12}$. The other two even positions modulo 3 are interchangeable, giving $e=0$. On the odd side two positions remain outside $A_6$, giving $e=3$.
+\item In row three, the even positions modulo 3 are interchangeable, giving $e=0$. On the odd side the class may agree with $A_{12}$ modulo 3 or have the other residue outside $A_6$. These give $e=3,5$ respectively.
+\end{itemize}
+Finally translate the 5-coordinate to put $a_{10}$ at the representative of its parity in $\{0,1\}$. This does not affect the other five classes. This proves the reduction.\hfill$\square$
+
+\tit{An independent finite check}
+The 576 translation representatives used in Note 11 are also covered by explicit maps in \texttt{maps.txt}. For each, the checker sends the positions outside one of the 17 patterns into the positions outside the original five classes, using congruence-preserving permutations of the binary and ternary coordinates within each parity. Applying the inverse permutation to every other class now covers the positions outside the selected pattern. Section 3 gives the precise criterion.
+\newpage
+\secx{2}{Five exclusions from Note 11}
+Only the first row needs the earlier result. Here $A_4$ and $A_6$ meet. Use the indices of Note 11, which label its signatures of the first five classes. With $(a_4,a_6,a_{12})=(0,0,2)$ the correspondence is
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Index &29&30&32&33\\
+\midrule
+$(a_{16},a_{18})$ &$(1,1)$&$(1,4)$&$(2,1)$&$(2,4)$\\
+Excluded $a_{10}$ &0&0&0&0 and 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete tree at 33 and the three single comparisons at 29, 30 and 32 are sufficient. In the notation of Note 11 a positive difference
+\[
+ g=d-\sum_C w_C K_C-\max_C(w_C)\epsilon+\sum_h u_hG_h
+\]
+contradicts coverage in the selected case. Each such comparison includes all later primes and prime powers.
+
+The accompanying script \texttt{short.py} uses these four tree files from the original archive. It recomputes the weights and corrects the low remainders. The two leaves of case 33 and the three other leaves give the following bounds.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Index &29&30&32&33&33\\
+Leaf &0&0&0&0&1\\
+\midrule
+$\lfloor10^9 g\rfloor$ &761276&609670&2168700&3824103&357330\\
+\bottomrule
+\end{tabular}
+\end{center}
+All five differences are positive. We are left with $3+2(4+9)=29$ choices. This step uses the full mathematical estimates in Note 11 even though only five final comparisons are needed.
+
+\tit{One point about the conclusion}
+When $A_4$ and $A_6$ meet but $A_{12}$ has the opposite parity, the exchange in Section 1 may change the question of whether the two classes meet. Thus ruling out only the three surviving choices in the first row would show that one could concentrate on disjoint $A_4,A_6$. The existence of an overlapping cover would still require an additional argument to exclude it individually.
+\newpage
+\secx{3}{Optional refinement at 36 and 72}
+For fixed residues $r$ at selected moduli dividing 144 let $U(r)$ be the set of residues modulo 144 left free. A pattern also records the parity $s$ of $A_{10}$. Suppose we have a cover of pattern $(r,s)$. We can pass to $(r',s')$ with the same selected moduli whenever a permutation $\pi$ of the following kind satisfies
+\[
+ \pi(U(r'))\subseteq U(r),\qquad \pi(s'\bmod 2)=s\bmod 2.
+\]
+We allow a global parity exchange. Within each parity, use a permutation of the eight binary positions preserving congruence modulo 2 and 4 in the coordinate $\lfloor(x\bmod16)/2\rfloor$, and a permutation of the nine ternary positions preserving congruence modulo 3.
+
+Extend these permutations to the full period by carrying all deeper digits along. Relabel every class outside the selected moduli by $\pi^{-1}$. These classes cover all the inverse images of $U(r)$ and hence all of $U(r')$. Insert the classes specified by $r'$ in place of the old ones. As before, we may translate the 5-coordinate to normalize $A_{10}$. This proves the criterion.
+
+\tit{Complete map tables}
+We may insert a class for each of $36,72$ since $37,73$ are primes. Include modulus 36 first. For each of the 29 patterns and all 36 residues, \texttt{step36.txt} gives a target from a list of 81 and a permutation satisfying the criterion. From these 81 patterns consider all 72 residues at the next step. The analogous file \texttt{step72.txt} uses 531 targets.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Modulus added&Starting patterns&Maps checked&Targets\\
+\midrule
+36 &29&1044&81\\
+72 &81&5832&531\\
+\bottomrule
+\end{tabular}
+\end{center}
+This includes every placement, even one that covers nothing new. The lists are sufficient for the existence problem. We do not claim they have minimum size.
+\newpage
+\secx{4}{A concrete case and verification}
+In the list for modulus 36, index 30 has a single retained extension. Its seven residues are
+\[
+ (a_4,a_6,a_{12},a_{16},a_{18},a_{10},a_{36})=(0,0,2,1,4,1,10).
+\]
+Here the first three classes leave only $10\bmod12$ on the even side. Modulo 36 these are $10,22,34$. The class modulo 18 takes $22$, and the class modulo 36 takes $10$. The other two classes are odd. Only $34\bmod36$ remains on the even side. Other placements in the original case can pass to a different index by the preceding maps.
+
+For any later class with modulus $m$ and residue $a_m$, write $d=\gcd(36,m)$. On this even progression it contributes nothing if $d\nmid a_m-34$. Otherwise $x=34+36t$ lies in it precisely on one class of $t$ modulo $m/d$. This exposes the need to cover the odd side and one additional progression with a single stock of moduli. Equal values of $m/d$ can arise from distinct $m$.
+
+\tit{Reproduction}
+In a fresh extraction of this note's ZIP, use Python 3.10 or later.
+\begin{verbatim}
+python3 -B integrity.py
+python3 -B verify.py > local-output.txt
+cmp expected.txt local-output.txt
+\end{verbatim}
+The last line of the output must be \texttt{PASS normal forms}. The checker verifies the permutations and the five exclusions, using the previously computed numerical inputs. The earlier archive \texttt{note11.zip} contains instructions to regenerate those inputs. The elementary 17-pattern reduction is independently checkable with \texttt{python3 -B normal.py}.
+
+\tit{Sources and scope}
+\small
+The question is recorded at \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day}. The \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures statement} specifies distinct moduli. Note 11, \emph{The class modulo twelve in Erdős problem 273}, is included with its supporting calculations. This research note was developed in a ChatGPT session. No claim of priority, independent peer review or formal verification is made.
+\end{document}

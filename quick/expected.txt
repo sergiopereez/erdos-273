@@ -1,0 +1,6 @@
+PASS 1152 choices 220 graphs 154 different singleton counts before exclusions
+PASS sharp bounds for arbitrary six residues
+PASS 150 surviving choices 20 graphs 20 singleton counts
+PASS counts in ascending order 339 356 365 366 371 375 376 381 382 383 387 389 390 395 401 405 407 423 427 429
+PASS after assuming Note 19 list and Note 21 exclusion, 19 arrangements
+PASS conditional on earlier exclusions, 48 placements, 1 representative, 144 even gaps and 100 odd gaps

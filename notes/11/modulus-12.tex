@@ -1,0 +1,248 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={The class modulo twelve in Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}The class modulo twelve}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 11 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\newcommand{\Am}[1]{A_{#1}}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}The class modulo twelve\\in Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}What the smallest classes must cover\par}
+\vspace{5pt}
+\br
+\textbf{Question.} Choose finitely many distinct moduli $m$ such that $m+1$ is a prime at least 5. For each chosen $m$ choose one class $A_m=a_m+m\Z$. Can their union be all the integers?
+
+\textbf{Theorem.} Every such cover must include the moduli $4,6,12$ and satisfy
+\[
+ A_{12}\cap(A_4\cup A_6)=\varnothing .
+\]
+If $A_4$ and $A_6$ meet, then $10,16,18$ must occur as well. In this case $A_{10}$ has the parity opposite to that of $A_4$ and $A_6$, and
+\[
+ A_{16}\cap A_4=\varnothing,\qquad
+ A_{18}\cap(A_6\cup A_{12})=\varnothing.
+\]
+
+\tit{Why the first requirement matters}
+Every class modulo 12 lies entirely inside one class modulo 4 and one class modulo 6. The theorem forces it to cover a new twelfth of the integers. In residues modulo 12, the three compulsory classes together must cover either five or six positions. Five occurs when $A_4$ and $A_6$ overlap, six when they are disjoint.
+
+\begin{center}
+\setlength{\tabcolsep}{6pt}\small
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule
+Position &0&1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$A_4$ &\multicolumn{1}{c}{$\bullet$}&&&&$\bullet$&&&&$\bullet$&&&\\
+$A_6$ &$\bullet$&&&&&&$\bullet$&&&&&\\
+$A_{12}$ &&&\textcolor{verde}{$\blacksquare$}&&&&&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Here $a_4=a_6=0$ and $a_{12}=2$. The new class contributes position 2. Choosing 4 or 6 instead would repeat a position and is ruled out. The diagram illustrates the local constraint only.\par}
+
+\tit{How far this takes the argument}
+We test the residue choices for $4,6,12,16,18$ jointly. Of 68 distinct configurations in the test, 38 are impossible even with arbitrary additional moduli. In eight further configurations one choice of parity for $A_{10}$ is impossible. The unrestricted existence question remains open.
+
+This is a computer-assisted partial result. The following pages give the argument, with supporting calculations in the accompanying archive. References of the form N7.3 mean Section 3 of Note 7. The earlier notes used below are included in the archive.
+\newpage
+\secx{1}{The finite alternatives}
+Assume there is a cover. Insert one class for each missing modulus in $H=(4,6,12,16,18)$. Any residues may be used. For now we also allow a missing modulus 10 to be inserted arbitrarily. Every insertion preserves a cover.
+
+Translate the integers so that the residues $r=(a,b,c,d,e)$ for $H$ lie in
+\[
+ [0,1)\times [0,2)\times [0,12)\times [0,4)\times [0,6).
+\]
+At each step we may translate by multiples of the least common multiple of the earlier moduli. This permits exactly the reduction modulo its gcd with the next modulus. Thus there are 576 integral tuples to check. A further datum is the parity of $A_{10}$ relative to $A_4$, which is now even.
+
+Write $U$ for the positions in $\Z/144\Z$ outside the five classes. Split $U$ by parity $s$ and residue $j\bmod3$, and set $z=3s+j$. Each part $U_z$ has mass $M_z=|U_z|/144$. For an additional modulus $m$ write $m\sim z$ when its class agrees in parity and, if $3\mid m$, in its residue modulo 3. In particular a class modulo 10 may contribute in three regions of one parity.
+
+\tit{When two tuples give the same test}
+In $U_z$ record the three widths in residues $j,j+3,j+6\bmod9$. Sort them in decreasing order, align them at the left of a $16$ by $9$ grid, and leave the other rows empty. The fractions of the grid occupied at each capped pair of ranks in N7.3 form the first part of the record. The second consists of the numbers
+\[
+ v_{m,z}=\frac{\max_{t\bmod g}|\{x\in U_z:x\equiv t\bmod g\}|}
+                    {\lcm(m,144)},\qquad g=\gcd(m,144),
+\]
+for the 35 listed moduli with no factor above 3. Section 2 specifies the list.
+
+Sort the three records within each parity. Equal results give identical inequalities up to relabelling the regions, by N7.17. This only uses symmetry of the bounds. We need no transformation carrying the original cover to another one. Number distinct results from zero on first occurrence in lexicographic order of $r$. The verifier obtains 68.
+
+\tit{The six remaining configurations when $A_4$ meets $A_6$}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Index &20&23&24&29&30&32\\
+\midrule
+Representative $(c,d,e)$ & $(1,2,3)$&$(1,3,2)$&$(1,3,3)$&$(2,1,1)$&$(2,1,4)$&$(2,2,1)$\\
+Tuples &12&12&12&12&4&6\\
+$|U|$ &70&71&68&68&71&73\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six representatives have $a=b=0$. The equalities and inequalities between residues in Section 6 are checked on all tuples, including the ones that share a representative.
+\newpage
+\secx{2}{A necessary inequality for a cover}
+List the 552 eligible moduli $m\le10^6$ outside $H$ with $\pr(m)\le11$, where $\pr$ is the largest prime factor. We may insert any missing listed class and move a listed class meeting only empty regions. For the parity test at 10 the selected side is nonempty in every case used. Moreover a class modulo 10 meets every nonempty region of that parity by the Chinese remainder theorem.
+
+Use the distortion comparison of N7.2--4. For a prime $q\ge5$ write
+\[
+ \gamma_q=(1-\delta_q)^{-1},\qquad h_q(x)=\gamma_q(x-\delta_q)_+,
+ \qquad 0\le\delta_q\le 1-1/q.
+\]
+Let $\gamma_2=\gamma_3=1$ and take independent ranks with
+$\PP(T_p\ge k)=\gamma_p/p^k$ for $k\ge1$. At stage $q$ a class with $m=q^a v$ and $\pr(v)<q$ contributes
+\[
+ u_m=q^{-a}\ind_{\{v\mid\prod_{p<q}p^{T_p}\}} .
+\]
+Allow $v=1$. Let $F_z$ be the occupied fraction at the ranks of 2 and 3 from Section 1. If all of $U_z$ is covered, then
+\[
+ M_z\le\sum_{\substack{m\notin H,\ m\sim z\\ \pr(m)\le3}}v_{m,z}
+  +\sum_{q\ge5}\EE\!\left[F_z\, h_q\!\left(
+                  \sum_{\pr(m)=q,\,m\sim z}u_m\right)\right].
+\]
+At each prefix, let $\alpha$ be the fraction of the $q$ fibre covered by the classes whose largest prime factor is $q$. Give that part mass $h_q(\alpha)$ and its complement the rest, uniformly on each part. Each atom has at most $\gamma_q$ times uniform mass. Rearranging the earlier coordinate tests into nested sets gives the independent ranks as an upper bound. N7.2--3 prove these steps.
+
+For $q=5,7,11$ fix any order of the listed moduli of that stage. With $B_m$ the sum of all earlier listed activations in that order, assign $m$ the price $\EE[F_z(h_q(B_m+u_m)-h_q(B_m))]$. Each sublist costs at most the sum of its prices, since removing other terms decreases convex increments. Distinct tests may use distinct orders and thresholds at these three primes.
+\newpage
+\secx{3}{Where distinctness enters the proof}
+A leaf of a case tree specifies finitely many inequalities from Section 2, with positive weights $\lambda_i$, and may restrict the compatible regions of some listed moduli. Set $\Lambda=\sum_i\lambda_i$. For a listed modulus, sum its weighted prices in each region. Then maximize over its permitted assignments, adding the three prices of a parity \emph{before} maximizing if $3\nmid m$. Call the result $P_m$. The modulus has a single assignment in every test. This is why a maximum suffices.
+
+For the unlisted moduli with $\pr(m)\le11$, use N8.2. In each group $s=\ind_{3\mid m}$ and $b=\gcd(m,385)$ start with the reciprocal sum
+\[
+  \frac1{1+s}\prod_{p\mid b}\frac1{p-1}
+\]
+over even 11-smooth numbers in that group. Remove every $m\le10^6$ and each $10^6<m\le10^{11}$ with $2^m\not\equiv1\bmod(m+1)$. Write $R_{s,b}$ for the remainder. By the Lipschitz bound on the positive part, a compatible unlisted modulus costs at most $\prod_{p\mid b}\gamma_p^{(i)}/m$ in test $i$. Thus an upper bound for the weighted cost is
+\[
+ E'=\sum_{b\mid385}\left(R_{1,b}\max_z J_z(b)
+          +R_{0,b}\max_{s=0,1}\sum_{j=0}^2 J_{3s+j}(b)\right),
+ \quad J_z(b)=\sum_{i:z_i=z}\lambda_i\prod_{p\mid b}\gamma_p^{(i)} .
+\]
+For the remaining stages use any certified lower endpoint $d$ satisfying
+\[
+ d\ \le\ \frac{\sum_i\lambda_i M_{z_i}-\sum_m P_m-E'}{\Lambda}.
+\]
+As in N8.2 the program starts with the larger error of N7.4 and adds the saving from the replacement. It rounds both parts down separately in units of $1/S$ with $S=10^{16}$. All listed prices are first rounded up at that scale.
+
+\tit{The shared upper bound}
+For $q\ge13$ the reference ranks take $\gamma_p=1$ through 11. The tests of Section 2 reweight that law in the small coordinates. A positive rank at $p=5,7,11$ has multiplier $\gamma_p^{(i)}$ and a zero rank has multiplier $(p-\gamma_p^{(i)})/(p-1)$. These depend only on whether each rank vanishes.
+\newpage
+\secx{4}{Comparing each leaf with all later stages}
+Use the 96 reference cells
+\[
+ C=\big(\min(T_2,4),\min(T_3,2),\ind_{T_5>0},\ind_{T_7>0},\ind_{T_{11}>0}\big)
+\]
+with $T_2\ge1$. For a high stage use the pool containing every possible label of that stage, before any assignment to the six regions. Write $K_C+e_C$ for an upper bound on the sum of its reference charges over \emph{all} high stages, restricted to cell $C$, with $e_C\ge0$ and $\sum_C e_C\le\epsilon$.
+
+We apply N7.5--6, 8--9 and 16--17. To recall the key step, in one parity let $B$ be the sum of activations for $3\nmid m$, and $Y_j$ the sum for $3\mid m$ assigned to $j$. For any $q$ convex increments give
+\[
+ \sum_j h_q(B+Y_j)-2h_q(B)\le h_q\left(B+\sum_j Y_j\right).
+\]
+The two parities can then be added using $h_q(x)+h_q(y)\le h_q(x+y)$. This limits simultaneous use of the pool. N7.5 adds nonnegative first and mixed differences of conditional charges. N7.8--9 give further savings by requiring the same assignment of a given cofactor across rank states.
+
+The file \texttt{rows.py} carries out N7.16--17 for the present trees. A leaf specifies nonnegative multipliers for those differences and savings. Combine the weighted tests, add the chosen differences, apply the chosen savings inequalities and then the preceding pool bound to the remaining coefficients. As in N7.17, normalize by $\Lambda$ and round the resulting coefficients $w_C$ upward and the 13 multipliers $u_h$ downward at scale $S$. Write $G_h$ for the saved lower amounts in Section 5. A cover requires
+\[
+ \boxed{\quad d\le\sum_C w_C K_C+\max_C(w_C)\epsilon-\sum_{h=1}^{13}u_hG_h .\quad}
+\]
+This follows prime by prime, with the same coefficients for every $q\ge13$. The reference pool is enlarged to the extent needed for each upper calculation. No stage count restriction from earlier notes is used.
+\newpage
+\secx{5}{The numerical bounds}
+Take the thresholds of N8.5, also listed in \texttt{high/PROOF.md}. The earlier 21 stages $13\le q\le101$ use N7.10--11 with cutoff $10^{11}$. For $13\le q\le61$ use the same pools to compute the N7.8--9 deductions. On states of rank product at most $2\cdot10^7$, the terms for a given cofactor are always active together. The distribution of their weight between the six regions can be arbitrary but must stay fixed across those states. The code prices these terms by convex increments. It uses only integer lower bounds on the savings from the chosen orders. The 13 column sums are checked against \texttt{credits.txt}.
+
+For $q\ge103$ start with the split threshold estimate of N8.5. The table shows integer amounts at scale $S$, including the common error in the starting and final bounds. Each intermediate line is a reduction.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source or refinement & Amount\\
+\midrule
+Starting bound for $q\ge103$ &717727104606361\\
+Smaller common error beyond $2^{26}$ &1726350921555\\
+Repeated prime factors, \texttt{sq1} &34920774571339\\
+Intermediate sieve, \texttt{raw47} &68374923175409\\
+Two further refinements, \texttt{mg1} and \texttt{mg2all} &126679106690905\\
+Sieve above $2.4\cdot10^9$, \texttt{m47} &69330517311871\\
+Further trial tests, \texttt{outer47} &20693302310343\\
+Sieve at $5009\le q\le80000$, \texttt{tail47} &20983795816660\\
+Extension to larger low ranks &3710451855748\\
+\midrule
+Final bound for $q\ge103$ &371307881952531\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact ranges, derivations and rounding rules are in \texttt{high/PROOF.md} and its four supporting derivations plus \texttt{HARRIS.md}. In particular the extension to larger low ranks applies only to monotone savings. It excludes both combined refinements \texttt{mg1} and \texttt{mg2all}.
+
+The first 21 stages total $829792603267774/S$. With the later stages this gives $\sum_C K_C+\epsilon=1201100485220305/S$, where $\epsilon=281437906704/S$. Each comparison uses all 96 separate entries.
+\newpage
+\secx{6}{The contradictions and their consequences}
+The complete trees cover the following configurations
+\[
+ 0\text{--}19,\quad21,\ 22,\quad25\text{--}28,\quad31,\ 33,\quad34\text{--}42,\quad53 .
+\]
+In each tree the verifier checks every split against the permitted assignments. Two regions in one parity with identical records may be exchanged if neither is fixed by an earlier specific choice. All other choices must occur. There are also eight trees for the additional condition that $A_{10}$ be even, with indices
+\[
+ 20,\ 23,\ 24,\ 29,\ 30,\ 32,\ 43,\ 44.
+\]
+Let $g$ be the left side minus the right side of the boxed inequality. The checks give these lower bounds, with the last column rounded down.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Trees& Tuples&Leaves&Tests& $\lfloor10^9\min g\rfloor$\\
+\midrule
+Complete &354&152&8264&154914\\
+Even $A_{10}$ only &70&8&244&323910\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every gap is strictly positive. Thus $2\cdot354+70=778$ of the $2\cdot576=1152$ choices including the parity are impossible.
+
+For each of the 222 tuples remaining after the complete exclusions, $c\not\equiv a\bmod4$ and $c\not\equiv b\bmod6$. If modulus 12 had been absent we could have inserted a class contained in $A_4$. If either 4 or 6 had been absent we could have inserted a class containing $A_{12}$. In each case we may first insert any other missing classes. This proves the unconditional part.
+
+If $A_4$ meets $A_6$ then $b=0$. Only 58 of those 222 tuples have $b=0$, with indices $20,23,24,29,30,32$. They all have $d\not\equiv a\bmod4$, and $e$ differs from both $b$ and $c$ modulo 6. The eight extra trees exclude even $A_{10}$ in all six configurations. A missing modulus 10, 16 or 18 could have been inserted to violate one of these conditions. This proves the conditional part.\hfill$\square$
+\newpage
+\secx{7}{Verification and remaining cases}
+Extract the certificate and run the following in its directory with Python 3.10 or later.
+\begin{verbatim}
+python3 -B integrity.py
+python3 -B verify.py > local-output.txt
+cmp expected.txt local-output.txt
+\end{verbatim}
+The second command checks the supplied input tables and reconstructs all 160 inequalities from their trees. It uses standard-library Python. The optimization that suggested the witnesses is unnecessary for checking them. The last line should read
+\begin{verbatim}
+PASS 160 positive comparisons and matching rows
+\end{verbatim}
+To test the underlying numerical calculations, use the commands below. The full rebuild needs a C++17 compiler with unsigned 128-bit arithmetic and can take several hours.
+\begin{verbatim}
+sh high/replay.sh small
+sh high/replay.sh full
+\end{verbatim}
+The detailed file formats and the locations of the earlier supporting proofs are in \texttt{README.md}.
+
+\tit{What remains}
+The first 38 exclusions leave 30 configurations. With the parity of $A_{10}$ added there are 52 remaining pairs of a configuration and a parity, representing 374 normalized choices. These counts describe the finite case split. They do not measure the probability of a cover or the difficulty of the remaining proof. Solving all remaining pairs by a valid impossibility argument would settle the problem in the negative. A positive answer would require a family that actually covers all integers.
+
+\tit{Sources and scope}
+\small
+See \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures statement}. The argument uses the \href{https://arxiv.org/abs/1811.03547}{distortion method of Balister, Bollobás, Morris, Sahasrabudhe and Tiba} and the \href{https://arxiv.org/abs/2611.15110}{rank comparison of Dai, Li, Li and Yi}. Note 7 gives the version used here. Notes 7 and 8 supply mathematical lemmas and numerical routines. Their conclusions about the period are unnecessary here.
+
+This computer-assisted research note was developed in a ChatGPT session. The checks described above do not establish priority, peer review or formal verification.
+\end{document}

@@ -1,0 +1,319 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Period restrictions for Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Addendum to Note 7}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 8 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Period restrictions for Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A compulsory divisor and 33 largest prime factors\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can we cover every integer by a finite collection of congruences $x\equiv a_m\pmod{m}$ if the moduli are distinct and each $m+1$ is a prime at least 5?
+
+Write $\pr(m)$ for the largest prime factor of $m$, and let $Q$ denote the least common multiple of the original moduli.
+\br
+\tit{Theorem}
+A cover would have to satisfy both of the following conditions.
+\begin{itemize}
+\item At least \textbf{33 different primes} in $[13,10^8]$ each occur as $\pr(m)$. The corresponding groups together contain at least 1,448 moduli.
+\item The period $Q$ is divisible by $\mathbf{5040}=16\cdot9\cdot5\cdot7$.
+\end{itemize}
+Consequently, with the product taken over primes,
+\[
+ \boxed{\quad Q\ \ge\ 5040\prod_{13\le r\le163} r\
+                  >\ 1.258\cdot10^{64} .\quad}
+\]
+Neither assertion restricts the allowed number or size of the moduli in advance. The existence question remains open.
+\br
+\tit{What changed}
+The first argument improves the count in Note 7 by keeping several divisors together when estimating a covered fraction. The second uses a different set of parameters. It bounds all the prime groups simultaneously and shows how the bound decreases when high moduli lack a particular prime power. Thus adding more groups cannot evade the second test.
+
+This is a computer-assisted addendum. The companion archive includes the text, code, case files and numerical tables of Note 7. We use its lemmas and case split. We do not assume any of the earlier numerical conclusions.
+\newpage
+\secx{1}{The common calculation}
+References to sections of the companion paper are prefixed by N7.
+
+The initial moduli $H=(4,6,12,16,18)$ leave a set of residues modulo 144. N7.1 splits it into six regions $z=3s+j$ according to parity $s$ and residue $j\bmod3$. A class with $3\mid m$ is assigned to one region. Every other class may serve the three regions of its parity. Write $m\sim z$ for this compatibility. Missing initial moduli can be added for the test. They never enter our counts or exclusions.
+
+Call an eligible modulus outside $H$ \emph{listed} if $m\le10^6$ and $\pr(m)\le11$. Write \emph{high} for $\pr(m)\ge13$. N7.2--6 use
+\[
+ \gamma_q=(1-\delta_q)^{-1},\qquad h_q(x)=\gamma_q(x-\delta_q)_+,\qquad
+ \PP(T_r\ge l)=\gamma_r/r^l\quad(l\ge1)
+\]
+for independent nonnegative ranks. The reference law takes $\gamma_r=1$ through 11. For $q\ge13$ the reference cell is
+\[
+ C=\big(\min(T_2,4),\min(T_3,2),\ind_{T_5>0},\ind_{T_7>0},\ind_{T_{11}>0}\big).
+\]
+We only need the 96 cells with $T_2\ge1$. For any pool $\mathcal P_q$ containing the original moduli with largest factor $q$, define
+\[
+ Z_q=\sum_{q^a v\in\mathcal P_q,\ q\nmid v}q^{-a}
+          \ind_{\{v\mid\prod_{r<q}r^{T_r}\}},\qquad
+ H_{q,C}=\EE[\ind_C h_q(Z_q)].
+\]
+Use nonnegative bounds $H_{q,C}\le K_{q,C}+e_{q,C}$ and $\sum_C e_{q,C}\le\epsilon_q$.
+
+N7.16--17 produce 671 rows from 68 initial configurations. Each row has a lower target $d$, 96 nonnegative coefficients $r_C$ and 13 multipliers $u_h$. Put $r_*=\max_C r_C$. For the row reached by the original assignments, a cover requires
+\[
+ d\le\sum_q\left(\sum_C r_C K_{q,C}+r_*\epsilon_q
+                         -\sum_h u_h L_{q,h}\right)
+\]
+over the high stages included in the test. Stages known to vanish can be omitted. Here $L_{q,h}$ is an optional deduction from N7.8--9. Setting all $L_{q,h}=0$ is valid for any one common choice of thresholds at $q\ge13$. The cell coefficients already include the corresponding upper costs.
+\newpage
+\secx{2}{Charging a residual modulus only once}
+Consider even $m>10^6$ with $\pr(m)\le11$. Group them by $s=\ind_{3\mid m}$ and $b=\gcd(m,385)$. The sum of reciprocals in the same group without the size restriction is
+\[
+ R^0_{s,b}=\frac1{1+s}\prod_{p\mid b}\frac1{p-1}.
+\]
+Indeed $\sum_{l\ge1}2^{-l}=1$ and the positive powers of each odd prime $p$ have reciprocal sum $1/(p-1)$.
+
+From this sum subtract $1/m$ once for each even 11-smooth $m$ in the group satisfying either of
+\[
+ m\le10^6,\qquad
+ 10^6<m\le10^{11}\ \text{ and }\ 2^m\not\equiv1\pmod{m+1}.
+\]
+Call the remainder $R_{s,b}$. The first range is dealt with individually in N7.1 and N7.4. The second removes only composites $m+1$. Thus $R_{s,b}$ bounds the reciprocal sum of the eligible residual moduli in that group.
+
+For a row with weights $\lambda_i$, regions $z_i$ and small-prime parameters $\gamma_p^{(i)}$ as in N7.16, define
+\[
+ A_z(b)=\sum_{i:z_i=z}\lambda_i\prod_{p\mid b}\gamma_p^{(i)},
+ \qquad \Lambda=\sum_i\lambda_i.
+\]
+Each residual modulus costs at most $\prod_{p\mid b}\gamma_p^{(i)}/m$ in a compatible test $i$. This follows from the Lipschitz bound in N7.4 using just the prime factors actually present. For $\pr(m)\le3$ the ordinary bound $1/m$ suffices. The sum over all tests, before division by $\Lambda$, is therefore at most
+\[
+ E'=\sum_{b\mid385}\left(
+ R_{1,b}\max_z A_z(b)+R_{0,b}\max_{a=0,1}\sum_{j=0}^2 A_{3a+j}(b)\right).
+\]
+The two maxima implement the two assignment rules. They apply even when a residual class meets an empty region.
+
+Replace the entire old allowance by $E'$. With $S=10^{16}$ and the old allowances $E_i$ of N7.4 this increases the target to
+\[
+ d'=d+\frac1S\left\lfloor S\frac{\sum_i\lambda_i E_i-E'}{\Lambda}\right\rfloor .
+\]
+The code checks that the increase is nonnegative in every row.
+\newpage
+\secx{3}{Keeping the first powers together}
+For this section and the next use exactly the thresholds of N7.7. Fix $151\le q\le313$. At fixed ranks put
+\[
+ w=\prod_{r\le11}r^{T_r},\qquad T=\prod_{13\le r<q}r^{T_r},
+ \qquad k=\Omega(T),\qquad D=\delta_q(q-1).
+\]
+Here $\Omega$ counts prime factors with multiplicity. For $d\mid T$, let $Y_d$ count the even $u\mid w$ for which $qdu+1$ survives the tests of N7.14. We only apply the following change on
+\[
+ w\le10^6,\qquad 2\mid w,\qquad qT\le1\,200\,000\,000 .
+\]
+Thus every $qd$ is within that section's trial range. We exclude proper prime divisors through 2000, and use the same Fermat test when $qd\le2\cdot10^6$ and $qdu\le3\cdot10^{12}$.
+
+N7.12 splits the threshold over powers $q^a$ and then over divisors. We may instead keep the first power together. Its new contribution is
+\[
+ \frac{\gamma_q}{q}\left(\sum_{d\mid T}Y_d-D\right)_+ .
+\]
+For $a\ge2$ keep the old separate contributions with threshold $D/2^k$. This is still an upper bound because $\tau(T)\le2^k$ and the thresholds used sum, after weighting, to at most $\sum_{a\ge1}q^{-a}D=\delta_q$.
+
+It follows that the old bound admits the nonnegative deduction
+\[
+ J_q(w,T)=\frac{\gamma_q}{q}\left[
+ \sum_{d\mid T}(Y_d-D/2^k)_+
+          -\left(\sum_{d\mid T}Y_d-D\right)_+\right].
+\]
+The first term always dominates the second by the divisor bound. For example, with two divisor counts 2 and 8 and threshold 10, separate thresholds of 5 charge 3 before scaling. The joint test charges zero.
+
+N7.13--14 upper-bound the full expected sum with the stated tests, including any error from truncation. Their composite deduction is at most the difference between the coarse and tested sums. Our new deduction starts from those same tested counts. Hence there is no double use of a composite exclusion.
+\newpage
+\secx{4}{The new group count}
+For the retained states of Section 3, the joint probability is the product of $16/(77w)$ and
+\[
+ \PP(T=t)=
+ \prod_{13\le r<q}(1-\gamma_r/r)
+ \prod_{r\mid t}\frac{\gamma_r(r-1)}{(r-\gamma_r)r^{v_r(t)}}.
+\]
+Each product is over primes. The first factor for $w$ follows by multiplying the geometric probabilities through 11. The formula for $t$ starts from all zero ranks and replaces the probability at each positive exponent.
+
+The program \texttt{joint.cpp} computes a lower bound $J_{q,C}$ on the expectation of $\ind_C J_q(w,T)$ on the retained states. It rounds the low probability down at scale $10^{11}$ and the product $(\gamma_q/q)\PP(T=t)$ down at scale $10^{16}$ after each factor. The bracket in Section 3 is formed in exact units $1/(1000\cdot2^k)$, aligned to $k=8$ and summed before rounding the cell discount down at scale $S$. The program checks $k\le8$. The total over the 30 selected stages is $7840751682861/S$.
+
+\tit{From charges to a count}
+Define $\mathcal R$ as in N7.7, using the original assignments,
+\[
+ \mathcal R=\left\{13\le q\le10^8:\ 
+ \max_z\sum_{\substack{\pr(m)=q\\m\sim z}}q^{-v_q(m)}>\delta_q\right\},
+ \qquad \omega_q=\min\{1,(8200/(q-1))^{3/2}\}.
+\]
+In each selected stage replace $K_{q,C}$ by $K_{q,C}-J_{q,C}$. Leave the errors and the deductions for primes through 61 unchanged. Apply N7.18 with 32 copies of $r_*/2500$. Under $\sum_{q\in\mathcal R}\omega_q\le32$ the sum of the 32 largest costs plus $404294946339\,r_*/S$ must reach $d'$.
+
+The smallest deficit among all 671 rows is
+\[
+ 6272216673171588125660419378\cdot10^{-32}>0 .
+\]
+It occurs in frame 20, leaf 0. Therefore $\sum_{q\in\mathcal R}\omega_q>32$. Each prime in $\mathcal R$ needs at least $1+\lfloor q\delta_q\rfloor$ compatible moduli in some region. The 33 cheapest such bounds total 1,448, by sorting through 8200. Beyond that point in $\mathcal R$ the threshold is $1/4$. The groups are disjoint.
+\newpage
+\secx{5}{A separate estimate for all prime groups}
+For the rest of the proof we start again at Section 2. Use all high stages together, with no limit on their number. Set all the $L_{q,h}$ to zero. For $13\le q\le101$ take the following thresholds.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$q$ &13&17&19&23&29&31&37\\
+$1000\delta_q$ &326&300&267&339&328&301&327\\
+\midrule
+$q$ &41&43&47&53&59&61&67\\
+$1000\delta_q$ &313&339&329&324&319&335&345\\
+\midrule
+$q$ &71&73&79&83&89&97&101\\
+$1000\delta_q$ &352&342&348&352&348&363&371\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thereafter the values of $1000\delta_q$ are
+\[
+ 251,\ 220,\ 250,\ 259,\ 273,\ 310,\ 320,\ 360,\ 385,\ 420,\ 500
+\]
+on the half-open intervals starting respectively at
+\[
+ 103,\ 151,\ 503,\ 1009,\ 2003,\ 5003,\ 10007,\ 20011,\ 50021,\ 100003,\ 10^6 .
+\]
+For $13\le q\le101$, \texttt{early.cpp} uses N7.10--11 with $M=10^{11}$. The 21 stages together cost at most $829792603267774/S$.
+
+\tit{The finite part above 101}
+Write $B=2^{26}$. For $103\le q\le B$ use N7.12--14 with the new schedule and wheel modulus $W$ given below.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Upper limit on $q$ & $80\,000$ & $400\,000$ & $3\,000\,000$ & $B$\\
+$W$ & 1155 & 105 & 15 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each change, rebuild the divisor distribution with every previous prime above 11 under the new wheel. Retain degrees through 26, powers through the first $q^a\ge 2\cdot10^7$ and even $w\le10^{12}$. Use N7.13 for the missing mass. For $q\le80\,000$ apply the N7.14 deductions for $n=q^a d\le120\,000\,000$ and $w\le10^9$, with the same tests through 2000 and the same Fermat bounds. The computation visits 10,068,229 values of $n$. We use no such deduction at higher stages.
+\newpage
+\secx{6}{A bound with no final cutoff}
+Let $N_x=T_2\prod_{3\le p\le x}(1+T_p)$ count even divisors and set $M_3(x)=\EE N_x^3$. For the schedule of Section 5, N7.15 gives $M_3(3)=429/4$ and a multiplier at each prime $p\ge5$ of
+\[
+ 1+\gamma_p\frac{7p^2-2p+1}{(p-1)^3}.
+\]
+Rounding up at scale $10^5$ after each step gives
+\[
+ M_3(B)\le72061708607371422/10^5 .
+\]
+For $x=2^j B$, $j\ge0$, every prime in $(x,2x]$ divides $\binom{2x}{x}\le4^x$. As $\log x\ge26\log2$, there are at most $x/13$ such primes. Put $t=p-1\ge x$. Here $\gamma_p=2$, so the multiplier exceeds 1 by
+\[
+ \frac{14}{t}+\frac{24}{t^2}+\frac{12}{t^3}\le\frac{14.1}{x}.
+\]
+It follows that $M_3(2x)\le e^{14.1/13}M_3(x)<3M_3(x)$. Indeed the first three terms of the expansion $2\sum_{n\ge0}(1/2)^{2n+1}/(2n+1)$ give $\log3>1+1/12+1/80>14.1/13$.
+
+Now $h_q(y)=2(y-1/2)_+\le32y^3/27$ and $Z_q\le N_{q-1}/(q-1)$. The entire charge above $B$ is bounded by
+\[
+ \sum_{j\ge0}\frac{32}{27}\frac{x}{13}\frac{3^{j+1}M_3(B)}{x^3}
+ =\frac{384M_3(B)}{351B^2}
+ \le\frac{1750527301793}{S}.
+\]
+\tit{Combined bounds}
+For all high stages take the pool of every eligible modulus. By Sections 5--6 there are nonnegative errors $e_C$ with
+\[
+ \sum_{q\ge13}H_{q,C}\le K_C+e_C,\qquad
+ \sum_C K_C=\frac{1545511919045876}{S},\qquad
+ \sum_C e_C\le\eta=\frac{2007788828259}{S}.
+\]
+The two tables give the individual $K_C$. The last bound includes both the N7.13 missing mass and the entire tail above $B$. Each row uses the individual cell entries, so their distribution matters.
+\newpage
+\secx{7}{Removing a prime power from high moduli}
+Choose $b=p^a$ in $\{16,9,5,7\}$. In each case $a$ is the last value of the $p$ coordinate in our cells. Consider the restricted pool obtained by deleting every high modulus divisible by $b$.
+
+In a cell below this last value, none of the deleted moduli can be active. In a last cell $C$, replace $T_p\ge a$ by $T_p=a-1$ and call the resulting cell $C^-$. The activation of the restricted pool at the original ranks equals the activation of the full pool at the modified ranks. This holds pointwise for all other ranks, since a surviving modulus requires an exponent at most $a-1$.
+
+The reference probabilities have ratio
+\[
+ \frac{\PP(T_p\ge a)}{\PP(T_p=a-1)}=\frac1{p-1}.
+\]
+Consequently a valid array for the restricted pool is
+\[
+ K_C^{(b)}=
+ \begin{cases}
+ K_{C^-}/(p-1)&\text{if }C\text{ has last }p\text{ coordinate},\\
+ K_C&\text{otherwise}.
+ \end{cases}
+\]
+The same transformation applies to the errors. Each preceding cell is copied at most once, so their new sum is at most $p\eta/(p-1)$. This includes the case $p=3$, where the masses at $T_3=1$ and $T_3\ge2$ are $2/9$ and $1/9$.
+
+\tit{Allowing actual exceptions}
+Return to the original high moduli that are divisible by $b$. With the schedule of Section 5 write
+\[
+ g(m)=\prod_{\substack{r\mid m\\r\ge13}}\gamma_r,\qquad
+ H_b=\sum_{\substack{m\text{ in the cover}\\\pr(m)\ge13,\ b\mid m}}\frac{g(m)}m .
+\]
+The product includes each prime once. The additive cost of restoring a modulus $m=q^l v$ at its stage is at most
+\[
+ \gamma_q q^{-l}\PP\left(v\mid\prod_{r<q}r^{T_r}\right)=g(m)/m
+\]
+by the Lipschitz bound and independence. This is a bound summed over cells. We may therefore put $H_b$ in the error allowance and multiply it by $r_*$. N7.5--6 still apply to the actual assignments since this last pool contains every actual high modulus.
+\newpage
+\secx{8}{Testing the four possible omissions}
+Let $n_b$ count the original listed moduli divisible by $b$ with $\pr(m)\le7$. In particular these counts exclude the five initial moduli. If $n_b\le t$, retain the $t$ highest prices for these listed moduli and remove the remaining prices from the row. For $b=5$ retain them all with no condition on $n_b$.
+
+To justify this operation, give absent listed moduli dummy assignments so that the case tree reaches a leaf. Use only actual listed moduli when bounding the covered mass. The ordered prices in N7.4 bound any sublist. Hence the sum of the $t$ largest allowed prices is enough even if some of those labels are themselves absent. All listed moduli with largest factor 11 and all residual moduli retain their full allowances.
+
+Use the upward rounded $P_m$ of N7.17. Write $c_b$ for the sum of the removed prices divided by $\Lambda$ and rounded down to units of $1/S$. We have $c_5=0$. Under the condition in the table a cover requires
+\[
+ H_b\ \ge\
+ \frac{d'+c_b-\sum_C r_C K_C^{(b)}}{r_*}-\frac{p\eta}{p-1}.
+\]
+Here $r_*>0$ in every row. The minima over all 671 rows, rounded down, are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$b$ & Condition & Lower bound for $10^9 H_b$ & Frame & Leaf\\
+\midrule
+16 & $n_{16}\le1$ & 2,146,546 & 51 & 99\\
+9 & $n_9\le3$ & 13,530,279 & 63 & 61\\
+5 & None & 4,960,166 & 63 & 130\\
+7 & $n_7\le12$ & 295,462 & 51 & 115\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $b\nmid Q$, we have $n_b=0$ and $H_b=0$, a contradiction in each case. The four prime powers are pairwise coprime. Thus $5040\mid Q$. For 5 the stronger conclusion $H_5>0$ always holds.
+
+By Section 4 the original $Q$ also has at least 33 distinct prime factors above 11. The smallest possible product of 33 such primes uses all primes from 13 through 163. Multiplying by 5040 proves the claimed lower bound. This step uses the conclusions of the two arguments separately. We never add numerical discounts from different schedules.
+\newpage
+\secx{9}{Reproduction and limitations}
+For the statement see \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day} and the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures formulation}. The companion paper, N7.19, lists the background for the distortion method, rank estimates and finite calculations. This addendum depends on that paper and its case data.
+
+\tit{How to check the arithmetic}
+Extract the addendum. From the directory containing \texttt{note7} and \texttt{supplement}, run
+\begin{verbatim}
+python3 -B supplement/check.py note7
+\end{verbatim}
+This quick check reads the stored tables. The last line should say \texttt{PASS (supplement)}. For a full rebuild including the underlying certificate, use a C++17 compiler with unsigned 128-bit support, Python 3.10 or later and standard shell commands.
+\begin{verbatim}
+FULL=1 sh replay.sh
+\end{verbatim}
+The latter run compares all rebuilt inputs, checks the original assignment trees and performs additional small direct computations. The archive's \texttt{README.md} specifies the files and the intermediate options.
+
+\tit{What is still missing}
+The group argument fails if we allow enough groups to contribute. The projection argument treats all groups, but it benefits from the absence or limited weight of particular moduli. A family with all four prime powers and sufficiently many groups can escape both contradictions. The period lower bound gives no upper bound on the search one would have to perform.
+
+For a general negative answer the target in Section 1 must dominate the cost of the unrestricted groups in every possible assignment, or another argument must supply the missing contradiction. A positive answer would require a finite construction and verification that its congruences cover all integers.
+\br
+\small
+This research note and its programs were developed with ChatGPT. The calculations have internal checks. The statements remain subject to mathematical review. No priority claim or formal verification is made.
+\end{document}

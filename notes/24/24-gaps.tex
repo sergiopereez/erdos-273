@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Two disjoint classes and 244 gaps in Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Disjoint classes}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 24 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Two disjoint classes and 244 gaps in Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A restriction on one of the nineteen starting arrangements\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can a finite collection of classes $A_m=a_m+m\Z$ cover all integers if their moduli are distinct and every $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} Suppose such a cover exists and
+\[
+           a_{12}\not\equiv a_4\pmod2,\qquad A_{12}\cap A_{16}\ne\varnothing.
+\]
+Then each of $A_{36}$ and $A_{72}$ is disjoint from all the other seven classes among the eight at
+\[
+             4,\ 6,\ 10,\ 12,\ 16,\ 18,\ 36,\ 72 .
+\]
+In each block of 720 consecutive integers, the eight classes leave exactly
+\[
+                     \boxed{244\text{ uncovered integers}.}
+\]
+Given the first six classes, the pair $(a_{36},a_{72})$ has at most 14 possibilities. There are two arrangements up to the residue maps of Note 23.
+
+\tit{What this changes}
+The hypothesis is the case $S=375$ of Notes 20 and 21. Notes 22 and 23 force all eight moduli in this case and leave 32 pairs with five possible arrangements up to symmetry. The new exclusions remove every intersection between $A_{16}$ and the last two classes. This rules out the three arrangements with 249 gaps.
+
+The two remaining arrangements would still need to cover the 244 gaps with other moduli. Neither this calculation nor the earlier ones place any upper limit on the period, the size of the moduli or their number. The general question is open in this work.
+
+\newpage
+\secx{1}{The two calculations needed}
+Put $a_4=0$ by translation. The residue maps in Note 23, Section 6, reduce the 128 pairs over four possible initial tuples to the following five types. A map here preserves the possibility of a completion in either direction. The common initial tuple is
+\[
+    (a_4,a_6,a_{12},a_{16},a_{18})=(0,1,3,3,5),\qquad a_{10}\text{ even}.
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$a_{36}$&$a_{72}$&Count&Gaps&New intersection\\
+\midrule
+17&9&48&244&None\\
+17&71&8&244&None\\
+11&9&48&249&$A_{16}\cap A_{36}$\\
+11&29&16&249&$A_{16}\cap A_{36}$\\
+17&35&8&249&$A_{16}\cap A_{72}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two types in the table have identical compressed data. For each of the six regions given by parity and residue modulo 3, take the following from the residues still free modulo 144 before imposing the class at 10.
+\begin{itemize}
+\item Count the free residues at each of the three possible residues modulo 9. Sort the three resulting widths.
+\item For $d=16,18,36,48,72,144$, record the maximum count at one residue modulo $d$.
+\end{itemize}
+The two lists agree region by region for $(11,29)$ and $(17,35)$, as checked by \texttt{rules24.py}. As in Note 23, Section 1, every subsequent coefficient and projected choice in the inequalities depends only on these data and the parity of the class at 10. Thus it suffices to obtain contradictions at
+\[
+                     (11,9)\quad\text{and}\quad(17,35).
+\]
+No further split on actual residues is used in either contradiction.
+
+\newpage
+\secx{2}{A sharper estimate for large ranks}
+We use the schedule of Note 8 with the improvements through Note 23. The two mathematical appendices \texttt{marginal/README.md} and \texttt{rim/README.md} in the certificate give details, rounding rules and implementation bounds.
+
+\tit{Where the saving occurs}
+Let $X$ denote the product of ranks through 11 and $T$ the product from 13 up to, but excluding, the prime $q$ being charged. Consider only $X>10^6$ and the first power of $103\le q\le5003$. For $d\mid T$ write $n=qd$, $j=\Omega(T)$ and
+\[
+    t_0=\delta_q(q-1)/2^j,\qquad
+    t=\begin{cases}t_0&T\text{ squarefree},\\4t_0/3&\text{otherwise}.\end{cases}
+\]
+Here $\delta_q$ is the distortion expressed as a fraction. The allocation of $t$ is valid since the number of divisors of $T$ is at most $2^j$ and at most $3\cdot 2^j/4$ if a square divides $T$.
+
+Let $Y$ count even $u\mid X$ for which $nu+1$ passes the baseline trial divisions, and let $Z$ count those passing additional necessary conditions for primality. For $f_t(v)=(v-t)_+$ the gain is
+\[
+       f_t(Y)-f_t(Z)=\min\{Y-Z,(Y-t)_+\}.
+\]
+Both arguments of the minimum increase weakly under divisibility of $X$. Hence a computation on $x\mid X$ gives a lower bound. For each range we take the greatest available bound over tabulated divisors $10^6<x\le12\cdot10^6$ and integrate it with weights $16/(77X)$ over the even 11-smooth $X$ up to $10^{10}$. We claim no saving on the omitted tail.
+
+\newpage
+\secx{3}{Combining the estimates}
+\tit{Disjoint ranges}
+The following intervals for $n$ are in millions and are open on the left. Only degrees $j\le16$ are needed for the new deductions. The two prime ranges in each of the first three lines are evaluated separately.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Product interval & Lower primes & Higher primes\\
+\midrule
+$(2,120]$ & $103$--$1009$ & $1013$--$5003$\\
+$(120,400]$ & $103$--$1009$ & $1013$--$5003$\\
+$(400,900]$ & $103$--$1009$ & $1013$--$2003$\\
+$(900,2400]$ & $103$--$317$ & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line adds a base-2 Fermat test for $u\le250000$ after trial division through 2000. Other lines extend trial division from 47 through 997 for $u\le250000$ and test base 2 at $u\le10000$. Every relevant candidate is larger than 2000 and odd.
+
+\tit{Avoiding double use}
+The earlier extrapolations for $X>10^6$ remain available. Within each of the 96 cells, separately for the two prime ranges split at 1009, take the maximum of the old and new credits. A prior improvement of the threshold from $t_0$ to $t$ on a count $Y_1\le Y$ also remains valid, because
+\[
+ f_{t_0}(Y)-f_t(Z)\ \ge\
+ f_{t_0}(Y_1)-f_t(Y_1)+f_t(Y)-f_t(Z).
+\]
+Indeed, $f_{t_0}-f_t$ is nondecreasing. Compared with Note 23 we save $4\,037\,038\,039\,770$ units of $10^{-16}$. The 96-cell sum including the common error becomes
+\[
+        0.0829189206450314+0.0274499421429568=0.1103688627879882.
+\]
+Each comparison uses the separate entries of the table.
+\newpage
+\secx{4}{The exclusion of the 249-gap patterns}
+The two trees use the 101 assignment bounds of Note 23 and twelve additional bounds from the same calculation as Note 15. For the latter the rank-product limit is $10\,500\,000$, the last prime is 71 and the iteration count is 87. As before these limits are used solely in lower bounds on deductions.
+
+For each of the two representatives, the class at 10 is assigned to even integers. Remaining assignments are covered by the trees in \texttt{overlap11.json.gz} and \texttt{overlap17.json.gz}. Each internal node tests every allowed region up to permutations fixing previous choices. A modulus absent from the putative cover may be assigned arbitrarily. The verifier checks the branch sets, each weighted bound and its final combination.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$a_{36}$&$a_{72}$&Terminal branches&Weighted tests\\
+\midrule
+11&9&82&5,415\\
+17&35&86&5,933\\
+\midrule
+\multicolumn{2}{@{}l}{Total}&168&11,348\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $G$ for the integer expression of Note 22, Section 5, with the new profile and 113 assignment bounds. Any cover requires $G\le0$. The smallest $G$ for each tree, in units of $10^{-32}$ of the original probability scale, is respectively
+\[
+  299994046959428137174955562,\qquad
+  269753797188301088443365391 .
+\]
+Both are positive. This excludes the last three types in Section 1. By Note 23, Section 7, the remaining types have exactly 244 gaps and the two stated classes have no intersections with the other seven. \hfill$\square$
+
+\newpage
+\secx{5}{The remaining choices}
+There is a direct description of the new restriction. Work with the initial tuple before applying any maps. We have
+\[
+ \boxed{\begin{gathered}
+   a_{36}\equiv a_{18}\pm6\pmod{18},\qquad
+   a_{36}\equiv a_{16}+2\pmod4,\\[3pt]
+   a_{72}\equiv a_{12}+6\pmod{12}\qquad\text{or}\\
+   \big(a_{72}\equiv a_{36}+18\pmod{36}\quad\text{and}\quad
+   a_{72}\equiv a_{16}+4\pmod8\big).
+ \end{gathered}}
+\]
+Indeed $\gcd(36,16)=4$ and $\gcd(72,16)=8$. Each choice of sign at 36 gives two residues modulo 36 differing by 18. Just one is disjoint from $A_{16}$. For a fixed admissible $a_{36}$, the first alternative at 72 gives six residues, all disjoint from $A_{16}$ even modulo 4. In the other alternative there are two residues differing by 36. They agree with $a_{16}$ modulo 4 and just one differs from it modulo 8. This yields $2(6+1)=14$ choices.
+
+\tit{What an extension would have to cover}
+After the normalization, the only even classes in the eight are those at 4 and 10. The even gaps are precisely the integers congruent to 2 modulo 4 and different from $a_{10}$ modulo 5. There are 144 such integers per 720, and the other 100 gaps are odd. Every later modulus is even. Each of its classes can cover gaps of only one parity.
+
+\tit{Independent checks}
+The certificate includes \texttt{rules24.py} for the finite maps and the count, \texttt{verify.py} for both trees, and \texttt{rebuild24.sh} to regenerate the new numerical inputs. Its archived predecessors contain the earlier arguments and their replay instructions. This is a computer-assisted research draft.
+\end{document}

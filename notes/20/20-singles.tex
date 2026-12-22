@@ -1,0 +1,183 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={A single count for Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}A single count}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 20 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}A single count for Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}Equivalent starting classes and a sharp bound on their coverage\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can finitely many congruence classes cover all integers when the moduli are distinct and each is one less than a prime at least 5?
+
+Write $A_m=a_m+m\Z$. The six smallest allowed moduli are
+\[
+                        4,\quad6,\quad10,\quad12,\quad16,\quad18.
+\]
+Our earlier computer-assisted argument through Note 18 requires all six in any cover. Their least common multiple is 720. In any 720 consecutive integers let $F$ count the integers in none of the six classes and let $S$ count those in exactly one.
+
+\tit{Two elementary results}
+For arbitrary choices of the six classes,
+\[
+                     \boxed{F\ge247,\qquad S\le429.}
+\]
+Equality in either bound forces equality in the other. Up to the symmetries in Section 1 the unique extremal choice, in the order displayed above, is
+\[
+                             (0,1,1,3,2,5).
+\]
+Also, if two choices have the same intersecting pairs, a bijection of $\Z$ matches the six classes while sending every class of every even modulus to a class of that same modulus. Consequently either choice can be extended to a cover exactly when the other can, with the same further moduli.
+
+\tit{Application to the surviving cases}
+On the list left by Note 19, the integer $S$ alone determines the starting classes up to these symmetries. All twenty values occur on that list. This part uses the earlier computer-assisted exclusions.
+
+In particular the remaining question includes a difficult case with just 247 gaps. The number of gaps alone cannot decide which arrangement is hardest to extend. This note gives a classification and leaves the general question open.
+\newpage
+\secx{1}{Matching two arrangements}
+Label each of six vertices by its modulus. Join two vertices when their classes intersect. By the Chinese remainder theorem the edge $mn$ is present exactly when
+\[
+                       a_m\equiv a_n\pmod{\gcd(m,n)}.
+\]
+
+\textbf{Proposition.} Two arrangements with the same labelled graph are matched by a bijection of the form
+\[
+                 x\longmapsto u_s x+v_s
+       \qquad (x\equiv s\pmod2), \qquad u_s\in\{1,-1\}.
+\]
+The two shifts $v_0,v_1$ have the same parity.
+
+\textbf{Proof.} Denote the desired new residues by $b_m$. The edges from 10 tell us precisely which of the other classes have the parity of $a_{10}$, since their moduli have gcd 2 with 10. Thus either all parities change or all stay the same. Write $e$ for this change in $\Z/2\Z$.
+
+Work separately on each input parity $s$. Among the classes at 6, 12 and 18 of this parity the graph records equality modulo 3, since each pair has gcd 6. The matching of the used digits extends to a permutation of $\Z/3\Z$. Every such permutation is $y\mapsto u_s y+w$ with $u_s=1$ or $-1$. If 18 occurs on this side prescribe $v_s=b_{18}-u_s a_{18}$ modulo 9. This has the required reduction modulo 3. Otherwise prescribe $v_s=w$ modulo 3.
+
+Among the classes at 4, 12 and 16 of this parity, each pair has gcd 4. The graph therefore records equality modulo 4. The two possible residues of a given parity differ by 2. Either sign preserves that difference modulo 4. Choose the shift to match one of the classes modulo 4 and all the others then match. When 16 is on this side, use its exact shift $b_{16}-u_s a_{16}$ modulo 16. In the absence of all three classes require only $v_s\equiv e\pmod 2$.
+
+Finally prescribe the required shift modulo 5 when 10 is on this side. The Chinese remainder theorem combines all prescriptions. Each parity is mapped bijectively to the prescribed output parity, proving the claim.\hfill$\square$
+
+Every class with even modulus lies in a single parity, where the formula is an ordinary translation or reflection. This proves the assertion about extensions, in both directions. The assertion holds for arbitrarily large additional moduli.
+\newpage
+\secx{2}{A bound independent of the computer checks}
+Temporarily put aside $A_{10}$. Count the other five classes modulo 144, with individual sizes
+\[
+\begin{array}{c|rrrrr}
+ m&4&6&12&16&18\\ \hline
+ |A_m|&36&24&12&9&8
+\end{array}
+\]
+summing to 89. Split the classes according to the parity of their elements. Let $P$ denote the side containing $A_{10}$ and $R$ the other side. Write $W$ for the sum of the individual sizes on $P$.
+
+On either side $i$, let $D_i$ count repeated incidences, so a point in $k$ of the five classes contributes $(k-1)_+$. Let $E_i$ count points in at least two. The union size on $P$ is $W-D_P$ and its singleton count is $W-D_P-E_P$. The analogous formulas on $R$ use $89-W$.
+
+\tit{Restoring the class at 10}
+Each point modulo 144 has five lifts modulo 720. On $P$ precisely one lift is in $A_{10}$, since the lifts run through every digit modulo 5. On $R$ none is. Thus
+\[
+\begin{aligned}
+ F&=4(72-W+D_P)+5(72-89+W+D_R)\\
+  &=203+W+4D_P+5D_R,\\
+ S&=4(W-D_P-E_P)+72-W+D_P\\
+  &\hspace{13mm}{}+5(89-W-D_R-E_R)\\
+  &=517-2W-3D_P-4E_P-5(D_R+E_R).
+\end{aligned}
+\]
+For $S$ the term $72-W+D_P$ counts points on $P$ previously uncovered whose one selected lift now has multiplicity one.
+
+For $i=P,R$ let $B_i$ be the largest size modulo 144 of a pairwise intersection on side $i$, taking zero if there is none. We have $D_i,E_i\ge B_i$. Thus with
+\[
+                        L=W+3B_P+5B_R
+\]
+the displayed identities give $F\ge203+L$ and $S\le517-2L$. It remains to show that $L\ge44$ and to check equality.
+\newpage
+\secx{3}{The smallest possible number of gaps}
+If $W\ge44$ the estimate is immediate. Suppose $W\le43$. Then the sizes on $R$ sum to at least 46. We refer to a class by its modulus.
+\begin{itemize}
+\item If $R$ contains 4 and 6, their intersection has size 12, giving $5B_R\ge60$.
+\item If $R$ omits 4, the only way to reach 46 is to take all of 6, 12, 16 and 18. Now $W=36$. The classes at 6 and 16 meet in 3 points, giving $L\ge51$.
+\item Suppose $R$ contains 4 and omits 6. If it contains 18, the classes at 4 and 18 meet in 4 points. Since $W\ge24$ we obtain $L\ge44$.
+\item Otherwise $R$ contains 4 and omits 6 and 18. It must contain 12 or the sum would be at most 45. If it omits 16, then $W=41$ and 6 and 16 meet on $P$ in 3 points, giving $L\ge50$. If it contains 16, then $W=32$. Two of 4, 12 and 16 agree modulo 4, giving $B_R\ge3$ and $L\ge47$.
+\end{itemize}
+This proves $F\ge247$ and $S\le429$.
+
+\tit{Equality}
+For $W<44$ equality in either conclusion would require $W=24$ and $R$ containing 4, 12, 16 and 18. The intersection of 4 and 18 already gives $D_R\ge4$. Among 4, 12 and 16 two classes must meet. If one is 4, then $B_R\ge9$. Otherwise 12 and 16 meet in 3 points. Counting the two disjoint pairs of labels separately gives $D_R\ge4+3$ even if their intersection sets overlap. Both bounds are then strict.
+
+Thus $W=44$ and all five classes must be pairwise disjoint. The only sums giving 44 are $36+8$ and $24+12+8$. The first puts 4 and 18 on one side, forcing an intersection. The second puts 6, 12 and 18 on $P$. The only edges of the six-class graph are then from 10 to precisely these three vertices. The representative on page 1 realizes this graph. Section 1 proves uniqueness up to symmetry.\hfill$\square$
+\newpage
+\secx{4}{The single count on the surviving list}
+In the table $s$ is the parity of the class at 10. The five digits give the residues at $4,6,12,16,18$, in that order. One may take $a_{10}=s$. The letter $h$ refers to the earlier configuration index. The column $n$ counts normalized choices from Note 19. The last two columns count points of multiplicities two and three. No multiplicity exceeds three here.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$S$& $F$& $h$& $s$& Five digits&$n$& Twice& Thrice\\
+\midrule
+339&292&30&1&$00214$&4&89&0\\
+356&284&29&1&$00211$&12&79&1\\
+365&279&58&0&$01313$&4&76&0\\
+366&280&56&1&$01310$&12&71&3\\
+371&278&56&0&$01310$&12&67&4\\
+375&274&67&0&$01335$&4&71&0\\
+376&276&60&0&$01320$&12&63&5\\
+381&271&48&0&$01213$&12&68&0\\
+382&272&51&0&$01223$&6&63&3\\
+383&272&59&1&$01315$&4&61&4\\
+387&268&62&0&$01323$&4&65&0\\
+389&267&49&1&$01220$&6&64&0\\
+390&268&46&1&$01210$&12&59&3\\
+395&264&60&1&$01320$&12&61&0\\
+401&263&62&1&$01323$&4&52&4\\
+405&259&59&0&$01315$&4&56&0\\
+407&260&48&1&$01213$&12&49&4\\
+423&250&51&1&$01223$&6&47&0\\
+427&248&63&0&$01325$&4&45&0\\
+429&247&63&1&$01325$&4&44&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total of the $n$ column is 150. The twenty values in the first column are distinct. Section 5 verifies that every surviving choice belongs to the graph of its corresponding row. Thus its count $S$ determines the entire arrangement up to a map of Section 1.
+
+For example, $F=272$ alone does not distinguish the cases with $S=382$ and $S=383$. The first has a meeting of the classes at 12 and 16. The second has the five classes other than 4 on one parity.
+\newpage
+\secx{5}{How to verify the finite statements}
+A translation normalizes $a_4=0$. Continuing in the order $6,12,16,18$ by translations preserving earlier classes gives
+\[
+  0\le a_6<2,\quad 0\le a_{12}<12,\quad 0\le a_{16}<4,
+                   \quad 0\le a_{18}<6.
+\]
+At each step the number of choices equals the gcd of the next modulus with the period so far. The period is now 144, so a final translation by a multiple of 144 reduces $a_{10}$ to 0 or 1. This gives $2\cdot12\cdot4\cdot6\cdot2=1152$ choices.
+
+For each choice, count all 720 points directly. Independently compute the graph and recover the same multiplicities by counting cliques. If $N_k$ counts points in exactly $k$ classes, then
+\[
+ \sum_{k\ge j}\binom{k}{j}N_k
+     =\sum_{\substack{B\text{ a clique}\\|B|=j}}\frac{720}{\lcm(B)}.
+\]
+Each side counts a point and a choice of $j$ classes containing it. The right side follows from the generalized Chinese remainder theorem. Start at $j=6$ and solve downwards, with $\lcm(\varnothing)=1$.
+
+\tit{A check beyond the filtered table}
+Among the 1,152 choices there are 220 labelled graphs and 154 distinct values of $S$. For nineteen of the twenty values in Section 4, only one graph in the full enumeration gives that value. At $S=339$ the second graph has representative $(0,1,1,3,0,5)$ in increasing order of moduli. Here $A_{16}\subset A_4$, already excluded by Note 16.
+
+The script \texttt{counts.py} checks the elementary finite statements and exhibits the signs and shifts needed for each comparison. The script \texttt{verify.py} also checks the exceptional value and the exact agreement with Note 19. The companion \texttt{identify.py} accepts any six residues.
+
+\tit{Scope}
+Sections 1 to 3 apply to arbitrary choices of the six classes without assuming a cover. Using the twenty-row list as a necessary condition on a cover depends on the earlier computer-assisted proofs. Exclusion of every row would answer the original question negatively. The present classification alone excludes no additional row.
+\end{document}

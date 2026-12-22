@@ -1,0 +1,568 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Four large prime factors in moduli of a possible Erdős 273 cover},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Covering systems}
+\fancyfoot[L]{\small\sffamily\color{azul}Research note \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Four large prime factors in moduli of a possible Erdős 273 cover\par}
+\vspace{6pt}
+{\large\color{verde}A necessary condition on 38 distinct moduli\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can a finite collection of congruences $x\equiv a_m\pmod m$ cover every integer if the moduli are distinct and each $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} Every such cover would contain at least \textbf{38 distinct moduli}, each divisible by \textbf{at least four different primes greater than 11}. The four primes may vary with the modulus.
+
+\textbf{Scope.} There is no upper bound on the number, size or exponents of the moduli. Existence for unrestricted finite families remains open.
+\br
+\tit{How the argument works}
+A class modulo 10 can help only one parity. A class modulo 30 helps only one residue modulo 6. We enforce these choices in six tests that all have to pass.
+\begin{center}
+\includegraphics[width=.95\linewidth]{regions.pdf}
+\end{center}
+We allow all eligible moduli with up to three distinct prime factors above 11. We bound what they can cover under a family of probability measures and account separately for each additional modulus. A weighted combination of the tests shows that even the 37 additional moduli with the highest possible charges would leave a shortfall.
+
+The proof below is computer-assisted. The final strict inequalities are checked with rational arithmetic. The first six sections recall the framework shared with our other bounds on this problem.
+\newpage
+\secx{1}{The first five classes}
+Write $\pr(m)$ for the largest prime factor of $m$. Assume a cover violating the theorem exists. We may add one class for each missing modulus in
+\[
+ H=(4,6,12,16,18),\qquad G=\lcm(H)=144.
+\]
+Adding classes preserves coverage. In particular this argument needs no previous necessity theorem for 4 or 6. After a translation we can take the residue of each successive modulus to lie between zero and one less than its gcd with the least common multiple of its predecessors. The empty least common multiple is 1. This follows by translating by multiples of the preceding period. The numbers of choices are
+\[
+ 1,\ 2,\ 12,\ 4,\ 6,\qquad\text{with product }576.
+\]
+
+Let $U$ be the residues modulo 144 left uncovered by the five chosen classes. For $s=0,1$ and $j=0,1,2$ put
+\[
+ U_{s,j}=\{x\in U:x\equiv s\pmod2,\ x\equiv j\pmod3\},\qquad
+ M_{s,j}=|U_{s,j}|/144.
+\]
+We use $z=3s+j$ as a single index. All masses are fractions of the original space. Each remaining modulus has a single assignment
+\[
+ (s(m),j(m))=\begin{cases}
+ (a_m\bmod 2, a_m\bmod 3)& 3\mid m,\\
+ (a_m\bmod 2,*)&3\nmid m.
+ \end{cases}
+\]
+Write $m\sim z$ when the assignments agree in parity and the second entry is $j$ or $*$. A modulus assigned only to empty regions can be moved to a nonempty one, since its old class covered none of $U$. Missing listed moduli up to $10^6$ can also be added there.
+
+\tit{Moduli with no factor above 3}
+For $m\notin H$ with $\pr(m)\le3$, use the upper bound
+\[
+ v_{m,z}=\frac{\max_{b\bmod g}|\{x\in U_z:x\equiv b\pmod g\}|}
+ {\lcm(m,G)},\qquad g=\gcd(m,G).
+\]
+This follows from the Chinese remainder theorem with the uniform measure in the 2 and 3 coordinates. For $m\sim z$ the bound is valid even if we maximize independently for different $j$.
+
+\newpage
+\secx{2}{A necessary inequality for each region}
+Use the Chinese remainder theorem to write a common period, enlarged as needed, as a product of prime-power coordinates of sizes $n_r$. Give coordinates 2 and 3 the uniform law. Write $D_q$ for the moduli with $\pr(m)=q$. For $q\ge5$ choose parameters
+\[
+ 0\le\delta_q\le1-1/q,\qquad \gamma_q=(1-\delta_q)^{-1},
+ \qquad h_q(x)=\gamma_q(x-\delta_q)_+.
+\]
+Here $y_+=\max(y,0)$. The parameters at $5,7,11$ may differ in each inequality. Those at $q\ge13$ are fixed throughout.
+
+Visit the remaining prime coordinates in increasing order. For a fixed prefix, let $\alpha$ be the uniform fraction of the $q$ coordinate covered by $D_q$. Give mass $h_q(\alpha)$ to that part and the remaining mass to its complement, uniformly within both parts. At $\alpha=0,1$ take the uniform law. Each atom has conditional mass at most $\gamma_q/n_q$, since
+\[
+ h_q(\alpha)\le\gamma_q\alpha,\qquad
+ 1-h_q(\alpha)\le\gamma_q(1-\alpha).
+\]
+Later coordinates preserve all earlier marginals. Within $U_z$, $\alpha$ is at most the sum, over $m\in D_q$ with $m\sim z$, of $q^{-v_q(m)}$ times the indicator that all earlier coordinate requirements of the class are met.
+
+\tit{The independent ranks}
+Put $\gamma_2=\gamma_3=1$. Let the $T_r$ be independent nonnegative integers with
+\[
+ \PP(T_r\ge a)=\gamma_r/r^a\quad(a\ge1).
+\]
+Define
+\[
+ Z_{q,z}=\sum_{\substack{m\in D_q\\m\sim z}}
+ q^{-v_q(m)}\prod_{r<q}\ind_{\{T_r\ge v_r(m)\}},
+\]
+where $r$ runs over primes. Section 3 defines the occupied fraction $F_z$ in the ranks of 2 and 3 and proves that a cover requires
+\begin{equation}
+ M_z\le \sum_{\substack{m\notin H,\ m\sim z\\\pr(m)\le3}}v_{m,z}
+       +\sum_{q\ge5}\EE[F_z(T_2,T_3) h_q(Z_{q,z})].
+ \label{nec}
+\end{equation}
+Here and below the stage index $q$ runs over primes. A cover must pass this test for every parameter choice because it covers the entire product under every one of the resulting measures.
+
+\newpage
+\secx{3}{Why independent ranks give an upper bound}
+For $X=\sum_i w_i\ind_{S_i}$ on a finite set with $w_i\ge0$, the sum of its largest $k$ values is at most $\sum_i w_i\min(k,|S_i|)$. Nested initial segments of the prescribed sizes attain all these bounds simultaneously. This replacement also maximizes the sum of the $k$ largest values of $h_q(X)$. Indeed that sum equals
+\[
+ \gamma_q\max_{0\le l\le k}
+ \left(\sum_{i=1}^{l} X_i^{\downarrow}-l\delta_q\right),
+\]
+where the $X_i^{\downarrow}$ are in decreasing order.
+
+With an upper bound on the mass of each atom, the largest expectation is obtained by filling the largest values to the bound, allowing one partially filled atom. Apply the replacement to coordinates $5\le r<q$ in reverse order. A requirement of exponent $a>0$ occupies $n_r/r^a$ positions, so its initial segment has mass $\gamma_r/r^a$. At each replacement the earlier prefix and all already replaced ranks are fixed. The resulting law is independent because the bound on each atom is independent of that prefix. Ranks can be extended beyond the finite exponents and extra coordinates inserted without affecting any finite sum here.
+
+\tit{The occupied fraction $F_z$}
+Count the widths $|\{x\in U_z:x\equiv y\pmod9\}|$ in the three rows $y\equiv j\pmod3$. Sort the three widths in decreasing order and align them on the left in a grid of 16 columns and 9 rows, with all further rows empty. This follows by applying the same largest-values bound first in the 2 coordinate within each row, keeping the free width, then in the 3 coordinate within each column, keeping its resulting height. Each active condition becomes an initial rectangle. Every modulus is even, and all 2-coordinate widths fit inside the chosen parity.
+
+In a grid of $2^A$ by $3^B$ with $A\ge4,B\ge2$, expand each original square uniformly. At column $u$ and row $v$ numbered from 1, the ranks are the largest $a,b$ with $2^au\le2^A$ and $3^bv\le3^B$. Define $F_z(a,b)$ as the fraction occupied at these ranks. It depends only on $\min(a,4),\min(b,2)$ because subsequent refinements split the first original column or row. It vanishes when $a=0$ or $b=0$. Each square has mass $1/(2^A3^B)$. These replacements and the union bound on $U_z$ prove \eqref{nec}.
+
+\newpage
+\secx{4}{Bounding each of the small moduli once}
+The certificate handles all eligible $m\le10^6$ outside $H$ with $\pr(m)\le11$ individually. Call these the listed moduli. For $q=5,7,11$ select any order on the list for that $q$. Write $u_m$ for the summand in $Z_{q,z}$ without the test $m\sim z$, and $B_m$ for the sum over all earlier members of the list in that order. Assign the price
+\[
+ v_{m,z}=\EE\!\left[F_z\big(h_q(B_m+u_m)-h_q(B_m)\big)\right].
+\]
+The sum of these prices over \emph{any} sublist bounds its charge from above. In fact, restricting the prefix $B_m$ to the sublist can only decrease each increment by convexity. The restricted increments telescope. Different inequalities may use different orders for the same list.
+
+The table gives the list lengths and upper bounds $R_q$ on the omitted sums of $1/m$. The first row groups the primes 2 and 3.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Largest factor & Listed & Initial geometric sum & $R_q$ below\\
+\midrule
+$\le3$ & 35 & $3/2$ & $0.00000436$\\
+$5$ & 99 & $3/8$ & $0.00001635$\\
+$7$ & 183 & $5/16$ & $0.00006471$\\
+$11$ & 235 & $7/32$ & $0.00011754$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start from the sums over all even numbers in each row, before any primality test. In the box of exponents of $2,3,5,7,11$ with respective maxima $(24,15,10,8,7)$, subtract once the reciprocal of each listed modulus, of 2 and members of $H$, and of every $m$ for which $m+1$ has a proper prime divisor at most 1000. These tests are exhaustive for $m\le10^6$. The checker uses the actual rational remainders for $R_q$.
+
+Since $0\le F_z\le1$ and $h_q$ is $\gamma_q$-Lipschitz, the following additive error in each inequality covers all the omitted moduli with $\pr(m)\le11$
+\begin{equation}
+ E=R_3+\gamma_5 R_5+\gamma_5\gamma_7R_7+
+                         \gamma_5\gamma_7\gamma_{11}R_{11}.
+ \label{err}
+\end{equation}
+Each earlier positive exponent contributes its corresponding $\gamma_r$ through its activation probability. Including extra factors $\gamma_r\ge1$ only increases the estimate.
+
+\newpage
+\secx{5}{A shared bound for the later stages}
+Use a reference law with $\gamma_5=\gamma_7=\gamma_{11}=1$. Partition the event $T_2\ge1$ into the 96 cells
+\[
+ C=(a,b,c,d,e)=
+ \big(\min(T_2,4),\min(T_3,2),\ind_{T_5>0},\ind_{T_7>0},\ind_{T_{11}>0}\big).
+\]
+Its cell probabilities are
+\[
+ \mu_C=\frac{(4,2,1,1)_a(6,2,1)_b(4,1)_c(6,1)_d(10,1)_e}{55440},
+\]
+indexing $a$ from 1 and every other coordinate from 0. Changing the first three distortion parameters multiplies $\mu_C$ by
+\[
+ R_C=R(5,c)R(7,d)R(11,e),\quad
+ R(r,1)=\gamma_r,\quad R(r,0)=\frac{r-\gamma_r}{r-1}.
+\]
+The conditional law within any cell of positive mass is unchanged.
+
+Split the actual $Z_{q,z}=Z^0_{q,z}+Z^1_{q,z}$ by whether $m$ has at most three distinct prime factors above 11 (part 0) or more (part 1). Define
+\[
+ X_{s,j,C}=\sum_{q\ge13}\EE[h_q(Z^0_{q,3s+j})+\gamma_q Z^1_{q,3s+j}\mid C].
+\]
+These unknowns work for all tests. By the Lipschitz bound, the later contribution in \eqref{nec} is at most $\sum_C \mu_C F_z(a,b)R_C X_{s,j,C}$.
+
+\tit{Monotonicity and mixed differences}
+Every $X_{s,j,C}$ is nonnegative and nondecreasing in the cell coordinates. Also for any two distinct coordinate unit vectors $u,v$ and any cell for which the displayed entries exist,
+\[
+ X_{s,j,C+u+v}-X_{s,j,C+u}-X_{s,j,C+v}+X_{s,j,C}\ge0 .
+\]
+Indeed, couple all four conditional laws by keeping other ranks fixed and raising the selected ranks independently. Every summand of $Z$ is a nonnegative weight times an indicator of a coordinatewise threshold. Its marginal increase in a coordinate cannot decrease when the other coordinate is raised. This passes to the sum and then through $h_q$ by monotonicity and convexity. Take expectations to obtain both inequalities.
+
+\newpage
+\secx{6}{Sharing capacity across six regions}
+Write $C_0=(a,0,c,d,e)$. At $b=0$ only moduli prime to 3 can be active. Thus $X_{s,j,C_0}$ is independent of $j$, and we call it $B_{s,C_0}$. These are auxiliary quantities. Each actual free diagram has $F_z(a,0)=0$.
+
+Use the pool of all eligible part 0 moduli, enlarged as in Section 10, together with the actual part 1 moduli charged linearly. Let $K_C+e_C$ bound the reference mass in cell $C$ times this pool's conditional expected charge, ignoring assignments. Here $K_C$ is computed in Sections 10--15 and $e_C\ge0$ accounts for the remaining classes and numerical upper errors. We claim
+\begin{align}
+ \mu_{C_0}\sum_s B_{s,C_0}&\le K_{C_0}+e_{C_0},\label{low}\\
+ \mu_C\left(\sum_{s,j}X_{s,j,C}-2\sum_sB_{s,C_0}\right)&\le K_C+e_C
+ \qquad(b>0).\label{up}
+\end{align}
+
+The linear part $\gamma_q Z^1$ obeys both bounds by addition. For the other part, fix a later prime and all ranks. For parity $s$, write the active sum from classes prime to 3 as $A_s$ and that from the classes assigned specifically to $j$ as $D_{s,j}$. Convex increments give
+\[
+ \sum_j h_q(A_s+D_{s,j})-2h_q(A_s)
+ \le h_q\left(A_s+\sum_j D_{s,j}\right).
+\]
+For example, the increment from adding $D_{s,1}$ at the original base $A_s$ is at most the increment from adding it after $D_{s,0}$. The three increments therefore fit into the increment for their sum. The two extra copies of the shared base account for the factor 2.
+
+As $h_q(0)=0$, convex increments also give $h_q(x)+h_q(y)\le h_q(x+y)$ for nonnegative $x,y$. Apply this across the two parities. The distribution of $A_s$ is identical in $C$ and $C_0$ since these terms do not depend on $T_3$. Averaging and then summing in $q$ proves \eqref{low} and \eqref{up}.
+
+\tit{Why the coupling matters}
+For example, a class modulo 22 has a single parity and can contribute in all three regions of that parity. A class modulo 66 can contribute to just one region. The same distinction holds for classes involving arbitrarily high powers of the allowed prime factors.
+
+\newpage
+\secx{7}{The cost of a fourth large factor}
+For each later modulus define
+\[
+ \nu(m)=\#\{r\mid m:r\ge13\},\qquad
+ g(m)=\prod_{\substack{r\mid m\\r\ge13}}\gamma_r ,
+\]
+where $r$ runs over distinct primes. Our schedule for $1000\delta_q$ is
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$q$ &13&17&19&23&29&31&37\\
+$1000\delta_q$ &417&425&390&454&439&423&443\\
+\midrule
+$q$ &41&43&47&53&59&61&67\\
+$1000\delta_q$ &461&505&489&520&516&546&532\\
+\midrule
+$q$ &71&73&79&83&89&97&101\\
+$1000\delta_q$ &550&551&524&516&505&489&523\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q\ge103$ use the values $550,536,500,460,425,500$ on the half-open intervals starting at $103,151,257,503,1009,5003$, respectively.
+
+Allow every eligible later modulus with $\nu(m)\le3$ in a common pool, enlarged by selected untested candidates. Each additional modulus in the actual cover, with $\nu(m)\ge4$, has total extra charge at most
+\[
+ \gamma_q q^{-v_q(m)}\prod_{\substack{r\mid m\\r<q}}
+ \frac{\gamma_r}{r^{v_r(m)}}=\frac{g(m)}m,
+ \qquad q=\pr(m).
+\]
+This follows from the Lipschitz bound on $h_q$ and independence under the reference law. The extra charge in a cell is bounded by the same expectation restricted to that cell.
+
+\tit{The stronger statement we prove}
+Suppose, seeking a contradiction, that the actual family satisfies
+\begin{equation}
+ \sum_{\nu(m)\ge4}\frac{g(m)}{m}\le\frac{1}{2000}.
+ \label{hyp}
+\end{equation}
+Add the cellwise upper charges for these moduli to the errors from Section 15. We can then use Section 6 with $\sum_C e_C\le\eta$, where
+\[
+ \eta=1/2000+359299453129/10^{16}.
+\]
+\newpage
+\secx{8}{A deduction for consistent assignments}
+Let $W_{z,C}\ge0$ vanish for $b=0$, let $A_C=\max_z W_{z,C}$ and set $D_{z,C}=X_{s,j,C}-B_{s,C_0}$. For any permutation $\sigma$ of the six regions, we use
+\begin{equation}
+ \sum_{C:b>0}\mu_C\left(\sum_zW_{z,C}D_{\sigma(z),C}
+                    +A_C\sum_s B_{s,C_0}\right)
+ \le\sum_C A_C(K_C+e_C)-L .
+ \label{coupon}
+\end{equation}
+Here $L$ is a nonnegative deduction. The case $L=0$ follows immediately from \eqref{up}. We now show how to improve it.
+
+For the linear term $\gamma_q Z^1$ from Section 5, a modulus prime to 3 enters the common base of its parity and cancels in $D$. One divisible by 3 enters just one difference. Each therefore costs at most $A_C$ times its cellwise charge from Section 7. We use no deductions on these terms.
+
+\tit{Reserving a finite set of terms}
+Fix $q$ and an exact even rank product $v=\prod_{r<q}r^{T_r}$ with $3\mid v$. Work now only with the enlarged pool from Section 7. Let $B$ be the sum of its active weights from moduli prime to 3, $Y$ the sum from those divisible by 3. Put $\phi(y)=h_q(B+y)-h_q(B)$. The actual bases together cost at most $A_Ch_q(B)$. Each increment can only increase when using this pool base in place of its own base, by convexity.
+
+Reserve some of the pool terms divisible by 3. Group them by cofactor $d$ in $m=q^l d$. Write $y_d$ for the sum of their weights $q^{-l}$ for a fixed $d$. Assign missing pool terms arbitrarily. Let $\lambda_{dz}$ be the fraction of $y_d$ assigned to $\sigma(z)$, so $\sum_z\lambda_{dz}=1$. Crucially $\lambda_{dz}$ is independent of $v$, since the terms for $d$ activate together. Different powers may have different assignments.
+
+Write $R=\sum_{d\mid v}y_d$ and $R_z=\sum_{d\mid v}\lambda_{dz}y_d$. The unreserved weights $N_z$ satisfy $\sum_z N_z\le Y-R$. Thus
+\[
+ \sum_z W_{z,C}\phi(R_z+N_z)
+ \le\sum_z W_{z,C}\phi(R_z)+A_C\big(\phi(Y)-\phi(R)\big).
+\]
+Indeed the increments for $N_z$ at $R_z$ can only increase when taken successively starting at $R$.
+\newpage
+\secx{9}{Computing the deduction}
+For each $v,z$ choose nonnegative prices $p_{zdv}$ with
+\[
+ \sum_{d\mid v}p_{zdv}=\phi(R),\qquad 0\le p_{zdv}\le\gamma_q y_d
+ \quad(d\mid v).
+\]
+Set the other prices to zero. A permutation of the reserved cofactors gives such prices by successive increments of $\phi$ on their active weights. A convex combination of these prices works as well.
+
+We have $\phi(R_z)\le\sum_d\lambda_{dz}p_{zdv}$. If $\phi(R_z)=0$, this is immediate. Otherwise $\phi(R)-\phi(R_z)=\gamma_q(R-R_z)$, which bounds the sum of the omitted prices $\sum_d(1-\lambda_{dz})p_{zdv}$.
+
+For any finite list of states choose $0\le l_v\le\PP(V=v)$, where $V=\prod_{r<q}r^{T_r}$. By Section 8, on this mass the following deduction is valid for this prime, with $C=C(v)$ and $B,R,\phi$ evaluated at $v$
+\[
+ L_q=\sum_v l_v A_C\phi(R)
+       -\sum_d\max_z\sum_v l_v W_{z,C}p_{zdv}.
+\]
+Indeed the price for $d$ is a convex combination over $z$ with fixed coefficients $\lambda_{dz}$. On the remaining probability mass just apply Section 6. Taking $L=\sum_q\max(0,L_q)$ proves \eqref{coupon} for every permutation.
+
+\tit{Finite calculation}
+We use $13\le q\le71$ or shorter ranges as specified in the archive. For the sampled $v\le 5\cdot10^7$ the pool is exactly the one specified in Section 10. Reserve the surviving tested powers of every specific cofactor. Higher powers remain available without a deduction. For each common cofactor the full weight of those higher powers is included in $B$.
+
+The program \texttt{coupons.cpp} rounds state probabilities down at each prime to units of $10^{-13}$. It averages permutations with successive integer weights $1,2,\ldots,k$, choosing the best certified prefix per prime. Floating point calculations only suggest the permutations. Weights $W$ have scale $10^7$. All deductions use integer arithmetic and are rounded down, first in units of $10^{-15}$ and finally in units of $10^{-7}$.
+\newpage
+\secx{10}{Primes from 13 to 101}
+Fix $13\le q\le101$ and use the reference law. Define
+\[
+ V=\prod_{r<q}r^{T_r},\qquad D(V)=\#\{v\mid V:2\mid v,\ \nu(v)\le2\}.
+\]
+Adding every eligible pool modulus to this stage gives the active sum
+\[
+ Z=\sum_{\substack{v\mid V\\2\mid v,\ \nu(v)\le2}}\sum_{l\ge1} q^{-l}
+                      \ind_{\{q^lv+1\text{ prime}\}}.
+\]
+The expectation of $D(V)$ is finite. We may therefore take limits from finite exponents, or use the following upper bound directly.
+
+Let $M=10^{11}$ and let $Q=q^L$ be the first power of $q$ at least $10^6$. For such $v\le M$ and $l\le L$ discard a candidate $y=q^lv+1$ only if it has a proper divisor among the odd primes up to 97 or if $2^{y-1}\not\equiv1\pmod y$. Either test proves compositeness. Keep every other candidate, including all untested ones. Call the resulting enlarged sum $\widehat Z$.
+
+Use the identity
+\[
+ h_q(\widehat Z)=\gamma_q\widehat Z-\gamma_q\min(\delta_q,\widehat Z).
+\]
+We first bound the linear part with the indicator of cell $C$. Before applying any compositeness tests its value is
+\begin{equation}
+ \frac{\gamma_q}{q-1}\mu_C\,d_C
+ \sum_{k=0}^2[X^k]\prod_{13\le r<q}\left(1+\frac{X\gamma_r}{r-1}\right).
+ \label{whole}
+\end{equation}
+Here $d_C$ is the conditional mean of $T_2\prod_{3\le r\le11}(1+T_r)$. Its five factors are
+\[
+ (1,2,3,5)_a,\quad(1,2,7/2)_b,\quad
+ (1,9/4)_c,\quad(1,13/6)_d,\quad(1,21/10)_e.
+\]
+The product records the support of the large-prime part of a divisor. Each selected prime contributes its mean exponent $\gamma_r/(r-1)$. For each tested even $v$ let $w(v)$ be the sum of $q^{-l}$ over retained $l\le L$. The amount to subtract from \eqref{whole} for the discarded powers of this $v$ is
+\[
+ \gamma_q\left(\frac{1-Q^{-1}}{q-1}-w(v)\right)\PP(v\mid V,\ C).
+\]
+Here $v\mid V$ is the divisibility event. We take its joint probability with $C$.
+
+\newpage
+\secx{11}{A second subtraction by telescoping}
+For an even $v$ with prime factors below $q$, let $C(v)$ be its five exponents truncated as in Section 5. Then
+\[
+ \PP(v\mid V)=v^{-1}\prod_{\substack{r\mid v\\r\ge13}}\gamma_r .
+\]
+Conditional on divisibility, the cell distribution is proportional to $\mu_C$ on cells $C\ge C(v)$, with the comparison taken coordinatewise. Indeed a requirement below a truncation point selects entire cells. A requirement at or above that point selects the last cell and may restrict the rank inside it, independently of other coordinates.
+
+Set $w(d)=0$ for $\nu(d)>2$. For $2\mid v$, $v\le M$ and $\pr(v)<q$ put
+\[
+ W(v)=\sum_{\substack{d\mid v\\2\mid d}}w(d),\qquad
+ f(v)=\min(\delta_q,W(v)).
+\]
+We need a lower bound for $\EE[\ind_C\min(\delta_q,\widehat Z)]$. Start with $V_{11}=\prod_{r\le11}r^{T_r}$. For each even $v\le M$ supported on those primes, add $f(v)\PP(V_{11}=v)$ to cell $C(v)$.
+
+Then consider each prime $13\le r<q$ in order. Increase the exponent of $r$ from zero to $T_r$ one step at a time. At each step giving an integer $v\le M$ with $\pr(v)=r$, add to cell $C(v)$
+\begin{equation}
+ \big(f(v)-f(v/r)\big)
+ \PP\big(T_l=v_l(v)\text{ for primes }l<r,\ T_r\ge v_r(v)\big).
+ \label{prefix}
+\end{equation}
+For a given realization these increments telescope to $f$ of the last retained prefix. If the starting value is above $M$ or odd, take zero. All retained powers at that prefix occur in $\widehat Z$, so this is a lower bound. Multiply the resulting sums by $\gamma_q$ and subtract them from the linear part.
+
+The first probability is $(16/77)/v$. The probability in \eqref{prefix} is
+\[
+ \frac{16\gamma_r}{77v}
+ \prod_{13\le l<r}(1-\gamma_l/l)
+ \prod_{\substack{13\le l<r\\l\mid v}}
+ \frac{\gamma_l(l-1)}{l-\gamma_l}.
+\]
+Both formulas follow by multiplying the rank probabilities. Larger prime coordinates are unrestricted. The file \texttt{early.cpp} uses $10^{16}$ units per one, rounding the linear bound up and both discounts down. A divisor sum transform over the prime exponents evaluates $W$. The sum of the resulting 96 bounds is $0.0702797708880052$.
+
+\newpage
+\secx{12}{Primes from 103 to $2^{20}$}
+Here and in the remaining stages write
+\[
+ U'=\prod_{r\le11}r^{T_r},\qquad T=\prod_{13\le r<q}r^{T_r},
+ \qquad k=\Omega(T),
+\]
+where $\Omega$ counts factors with multiplicity. For $w=U'$ let $D(w)$ be its number of even divisors. A candidate has the form $q^a d u$, where $d\mid T$ has at most two distinct prime factors and $u$ is an even divisor of $w$. Put $n=q^a d$ and write $Y_n(w)$ for the number of these $u$ with $nu+1$ prime.
+
+The number of possible $d$ is at most
+\[
+ C(k)=1+k+\binom{k}{2}.
+\]
+Indeed there are $k$ one-prime choices, counting exponents. With $e_p=v_p(T)$ the number using exactly two distinct primes is $\sum_{p<r}e_pe_r=(k^2-\sum_p e_p^2)/2\le\binom{k}{2}$.
+
+\tit{Splitting the threshold}
+At fixed ranks we have
+\begin{equation}
+ h_q\left(\sum_{a,d}q^{-a}Y_{q^a d}(w)\right)
+ \le\sum_{a,d}\gamma_q q^{-a}
+ \pos{Y_{q^a d}(w)-\frac{\delta_q(q-1)}{C(k)}}.
+ \label{split}
+\end{equation}
+In fact the allocated thresholds on the right, with weights $q^{-a}$, sum to at most $\delta_q$. Taking positive parts separately can only increase the result.
+
+For $q\le20{,}000$ use $W=1155=3\cdot5\cdot7\cdot11$. Bound $Y_n(w)$ by the count $Y^*_i(w)$ of even $u\mid w$ with $\gcd(iu+1,W)=1$, where $i=n\bmod W$. All possible $nu+1$ exceed 11. For larger $q$ take $W=1$ and count every even divisor. These coarse bounds will be reduced by rigorous subtractions in Section 14.
+\newpage
+\secx{13}{A finite distribution with an error bound}
+For $0\le j\le24$, $0\le l\le2$, and each residue $i\bmod W$, store lower bounds on
+\[
+ F_{l,j,i}=\EE\!\left[\ind_{\{k=j\}}
+  \#\{d\mid T:\nu(d)=l,\ d\equiv i\pmod W\}\right].
+\]
+Before inserting 13 there is just one unit at $(0,0,1\bmod W)$. When appending a prime $p$, for each exponent $b$ of $p$ and each $0\le c\le b$ add the old entry times $\PP(T_p=b)$ to the new entry
+\[
+ \left(l+\ind_{c>0},\,j+b,\,ip^c\bmod W\right)
+\]
+whenever it is in range. The probabilities are $1-\gamma_p/p$ at zero and $\gamma_p(p-1)/p^{b+1}$ for $b\ge1$. The routine \texttt{Counts} sums these geometric series by recurrence, rounding down. For $W=1$ it also tracks an upper bound on the exact total count in expectation via the first three coefficients in \eqref{whole}.
+
+\tit{Bounding the missing mass}
+Include exponents $a$ through the first with $q^a\ge 20{,}000{,}000$. Sum the lower bounds over $l$ first. For each $(j,i)$ multiply by $\gamma_q q^{-a}$ and round down, with residue $q^ai\bmod W$. Let $A$ be the sum over all primes of this section of the upper expected count multiplied by $\gamma_q/(q-1)$. Let $A_0$ be the sum of the retained lower weights.
+
+For $w\le 10^{12}$ even with prime factors at most 11, use the lower mass $\pi_w=\lfloor10^{16}\cdot16/(77w)\rfloor/10^{16}$. We have $\EE D(U')=77/32$ by Section 10. Consequently the missing contribution is at most
+\begin{equation}
+ \frac{77}{32}(A-A_0)+A\left(\frac{77}{32}-\sum_w\pi_w D(w)\right).
+ \label{miss}
+\end{equation}
+This holds because every positive part in \eqref{split} is at most $D(w)$ and $T$ is independent of $U'$. For retained terms sum the positive parts with $Y^*_i$ in the appropriate cells. The program tabulates piecewise linear functions by the changes in their slopes at integers, rounding the first partial slope up and preserving the subsequent total slope.
+\newpage
+\secx{14}{Subtracting composite candidates}
+For $q\le20{,}000$, enumerate $n=q^a d\le120{,}000{,}000$ as in Section 12, and $w\le10^9$ as in Section 13. For every $u$ counted by $Y_i^*(w)$ remove it if $y=nu+1$ has a proper prime factor at most 2000. For $n\le2\cdot10^6$ and $nu\le3\cdot10^{12}$ also remove it if Fermat's congruence in Section 10 fails. Call the resulting count $Y'_n(w)$. The program enumerates $6{,}041{,}745$ values of $n$ and uses prime-factor masks and a divisor sum transform on the $11{,}142$ values of $w$.
+
+With $t_j=\delta_q(q-1)/C(j)$, a valid deduction in the cell of $w$ is the sum over these $q,a,d,w$ and $0\le j\le24$ of
+\begin{equation}
+ \pi_w\gamma_q q^{-a}\PP(d\mid T,\ k=j)
+ \left[\pos{Y_i^*(w)-t_j}-\pos{Y'_n(w)-t_j}\right].
+ \label{ded}
+\end{equation}
+It comes from the full expectation of the right side of \eqref{split} with the coarse test. Thus it can be subtracted from the \emph{upper bound} including \eqref{miss}, even when some contributions were paid as error. The difference in brackets is nonnegative.
+
+\tit{Computing the joint probabilities}
+The probability of $d\mid T$ is $g(d)/d$. The probability generating function of $T_r$ is
+\[
+ \frac{r-1}{r-X}\,(1-\beta_r+\beta_r X),
+ \qquad \beta_r=\frac{\gamma_r-1}{r-1}.
+\]
+Given $T_r\ge b>0$ the generating function becomes $X^b(r-1)/(r-X)$. Therefore, in the product of the original generating functions, divide by the linear factor for every distinct prime of $d$ and shift by $\Omega(d)$. To form coefficients through degree 24, division by $1-\beta+\beta X$ uses $b_j=(a_j-\beta b_{j-1})/(1-\beta)$ starting with $b_{-1}=0$. The program maintains lower and upper bounds in this subtraction. Use the lower coefficients in \eqref{ded}. Both changes of slope for each positive part are rounded down here. This bounds the difference from below since each basis function is increasing.
+\newpage
+\secx{15}{All larger prime factors}
+Put $Q_*=2^{20}$. For $q>Q_*$, we have $\delta_q=1/2$. By Section 12 the unassigned active sum is at most $D(U')C(k)/(q-1)$. Use
+\[
+ 2(x-1/2)_+\le \frac{32}{27}x^3,\qquad
+ C(k)\le\frac94(3/2)^k.
+\]
+The first follows by maximizing the ratio for $x>1/2$. Check the second through $k=4$, then use $C(k+1)\le3C(k)/2$ for $k\ge4$.
+
+An upper bound for the numerator's third moment, using factors through $Q_*$, is
+\[
+ M_*=\EE D(U')^3\,(9/4)^3
+       \prod_{13\le r\le Q_*}\left(1+\frac{19\gamma_r}{8r-27}\right).
+\]
+The factors are $\EE(27/8)^{T_r}$. For the small primes $\EE T_2^3\,\EE(1+T_3)^3=429/4$, and each of $p=5,7,11$ contributes $1+(7p^2-2p+1)/(p-1)^3$ by the geometric series. Upward rounding at scale $10^8$ gives $M_*\le3988954627155668/10^8$.
+
+For $x=2^j Q_*$ the primes in $(x,2x]$ divide $\binom{2x}{x}\le4^x$, so there are at most $x/10$ of them. Each adds a factor at most $1+5/x$. Thus the moment grows by a factor at most $\exp(1/2)<2$ per interval. As $q-1\ge x$, all intervals together cost at most
+\[
+ \sum_{j\ge0}\frac{32}{27}\frac{x}{10}
+        \frac{2^{j+1}M_*}{x^3}
+ =\frac{128M_*}{270Q_*^2}.
+\]
+\tit{Combined bounds}
+All masses and charges in \texttt{late.cpp} use scale $10^{16}$ except the stated third moment. Including \eqref{miss} and this last estimate gives a global error at most $359299453129/10^{16}$. After the deductions in Section 14, the sum of the cell bounds for all $q\ge13$, excluding this error, is
+\[
+ \sum_C K_C=0.0791682585335867.
+\]
+\newpage
+\secx{16}{The certificate inequality}
+Each leaf of a finite case split selects inequalities $i$ of type \eqref{nec}, with regions $z_i$, distortion parameters for $5,7,11$, price orders and positive weights $\lambda_i$. Subtract \eqref{err} from each left-hand side and put
+\[
+ D=\sum_i\lambda_i(M_{z_i}-E_i),\qquad
+ P_{m,z}=\sum_{i:z_i=z}\lambda_i v_{m,z}^{(i)}.
+\]
+For each listed $m$ take the maximum price $P_m$ over the assignments still allowed at the leaf. The price for $(s,j)$ is $P_{m,3s+j}$. The price for $(s,*)$ is $\sum_j P_{m,3s+j}$. This accounts for each listed modulus once across all inequalities.
+
+Initially the coefficients of $\mu_C X_{s,j,C}$ in the weighted sum are
+\[
+ b_{s,j,C}=\sum_{i:z_i=3s+j}\lambda_i F_{z_i}(a,b)R_C^{(i)}.
+\]
+At $b=0$ combine the three coefficients into a single coefficient for $\mu_{C_0}B_{s,C_0}$. Add nonnegative multiples of any first or mixed differences from Section 5 to the right-hand side. A signed term $\pm t X_{s,j,C}$ changes its coefficient by $\pm t/\mu_C$. This operation preserves the upper bound. Denote the resulting coefficients by $b'$.
+
+Use any collection of instances $l$ of \eqref{coupon} with nonnegative multipliers $t_l$. Subtract $t_l$ times the left side from the right side of the current bound and add $t_l$ times the right side instead. Write
+\[
+  H_C=\sum_l t_l A_C^{(l)},\qquad L_*=\sum_l t_l L^{(l)}.
+\]
+Use $b'$ for the remaining coefficients after these subtractions. In particular a coefficient of $B_{s,C_0}$ must be divided by $\mu_{C_0}$ when included in the coefficient of $\mu_{C_0}B_{s,C_0}$.
+
+For each $C$ with $b>0$, set $\rho_C=\max(0,\max_{s,j} b'_{s,j,C})$. By \eqref{up} the contribution is at most
+\[
+ \rho_C(K_C+e_C) + 2\rho_C\mu_C\sum_s B_{s,C_0}.
+\]
+Thus add $2\rho_C\mu_C/\mu_{C_0}$ to the coefficient of each $\mu_{C_0}B_{s,C_0}$. After all such additions, let $\rho_{C_0}$ be the maximum of zero and the two resulting coefficients. Put $R_C^*=\rho_C+H_C$. Using \eqref{low} and $\sum_Ce_C\le\eta$ gives
+\begin{equation}
+ \boxed{\quad D\le\sum_{\text{listed }m}P_m+\sum_C R_C^* K_C+\eta\max_C R_C^*-L_*.\quad}
+ \label{dual}
+\end{equation}
+All coefficients in this test are rational. The case tree and the weights are supplied explicitly. The search for them used linear programming, and the checker evaluates \eqref{dual} directly without calling an optimizer.
+
+\newpage
+\secx{17}{The finite check}
+Record in each region the diagram fractions and the $v_{m,z}$ of the listed moduli with $\pr(m)\le3$. Sort the three records within each parity. Equal signatures give the same data up to relabelling the three regions within each parity. This relabelling preserves the assignments of all moduli prime to 3. For each of the others it transports a specific assignment to the corresponding region. We only need invariance of the necessary inequalities. The orders, weights, differences and permutations in \eqref{coupon} can all be relabelled in the same way.
+
+The initial 576 choices give 68 signatures. Split further by the assignments of individual listed moduli as needed. At each split the checker requires a child for every permitted choice, allowing a single representative of unused identical regions within one parity. Indeed, interchanging these two regions fixes every earlier decision. There is no symmetry reduction across parities.
+
+\tit{Strict inequality}
+At each leaf subtract the right side of \eqref{dual} from $D$ and divide by $\sum_i\lambda_i$. The checker uses rational arithmetic. The following counts are for the case files in the accompanying archive.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Listed moduli after the first five & 552\\
+Initial signatures & 68\\
+Final cases & 671\\
+Individual inequalities in the weighted combinations & 53,953\\
+Smallest difference rounded down, in units of $10^{-9}$ & 3,726\\
+\bottomrule
+\end{tabular}
+\end{center}
+All differences are positive. Thus \eqref{dual} fails in every case under \eqref{hyp}. We have proved
+\[
+ \boxed{\quad \sum_{\nu(m)\ge4} g(m)/m >1/2000 .\quad}
+\]
+The normalized difference is slack in a weighted inequality. Its size does not estimate the fraction of all integers left uncovered.
+
+\newpage
+\secx{18}{Why the bound gives 38}
+Every $\gamma_r$ for $r\ge13$ is at most $c=1000/449$. For $m>20{,}000{,}000$ with $\nu(m)\le5$ we have $g(m)/m\le c^5/20{,}000{,}000$. If $\nu(m)\ge6$ then
+\[
+ \frac{g(m)}m\le\frac{c^6}{2\cdot13\cdot17\cdot19\cdot23\cdot29\cdot31}.
+\]
+This holds because the modulus is even and each additional prime multiplies the bound by at most $c/r<1$.
+
+The short program \texttt{upper37.py} enumerates all even $m\le20{,}000{,}000$ with $m+1$ prime and $\nu(m)\ge4$. For each increasing list of prime factors above 11, insert all positive exponents within the limit. Complete with all products of $2,3,5,7,11$, starting with a factor 2. A new prime above 11 can be no larger than $\lfloor20{,}000{,}000/(2\cdot13\cdot17\cdot19)\rfloor$. Test primality of $m+1$ by trial division through its square root.
+
+There are 6,409 such moduli. Sort by decreasing $g(m)/m$. Entry 37 is $m=1{,}383{,}358$, with
+\[
+ \frac{g(m)}m=\frac{5{,}000{,}000{,}000}{553{,}074{,}699{,}204{,}027}.
+\]
+This is larger than both upper bounds outside the enumeration. Thus we have the true largest 37 terms. Their sum is at most
+\[
+ \frac{499{,}573{,}983}{10^{12}} < \frac1{2000}.
+\]
+Distinctness permits each term at most once. Section 17 now proves the theorem.\hfill$\square$
+
+\tit{What this leaves open}
+The proof permits arbitrarily many moduli with at most three distinct prime factors above 11. The remaining difficulty is to control the simultaneous contribution of arbitrarily many moduli with four or more such factors. The weighted lower bound alone gives no upper bound for that contribution.
+\newpage
+\secx{19}{Reproduction and provenance}
+Use a C++17 compiler supporting unsigned 128-bit integers and Python 3.10 or later. Run inside the extracted certificate folder.
+\begin{verbatim}
+c++ -O3 -std=c++17 early.cpp -o early
+c++ -O3 -std=c++17 -pthread late.cpp -o late
+c++ -O3 -std=c++17 coupons.cpp -o coupons
+./early early-new.txt
+./late late-new.txt 4
+cmp early-new.txt early.txt
+cmp late-new.txt late.txt
+python3 check_gains.py
+python3 verify.py
+\end{verbatim}
+The tables must match byte for byte. The two Python programs must both print \texttt{PASS}. The first checks the deductions actually used. The second reconstructs the original cases, checks all splits, recomputes the prices and verifies the strict inequalities. Neither program needs an optimizer or a third-party Python library.
+
+\tit{Additional checks}
+The archive includes direct divisor tests of all 96 cells at $q=13$ and smaller samples for the next 20 stages, tests of the modular transition and 18 later corrections, a separate calculation of single-order deductions and checks of 3,456 diagrams and 72 price comparisons. It includes tests for rejecting malformed data. The main C++ runs were also repeated with integer overflow checks.
+\tit{Sources}
+\small
+The question is recorded at \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day}. The \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{Formal Conjectures statement} specifies distinct moduli. Relevant prior approaches include \href{https://arxiv.org/abs/1307.0874}{Hough's sieve}, the \href{https://arxiv.org/abs/1811.03547}{distortion method of Balister, Bollobás, Morris, Sahasrabudhe and Tiba}, the \href{https://arxiv.org/abs/2611.15110}{independent-rank comparison of Dai, Li, Li and Yi} and \href{https://zenodo.org/records/25027823}{Majchrzak's finite-range work} on this problem. Majchrzak reports a finite exclusion for $p\le56{,}000$. See also a \href{https://airr.science/papers/ARR-2026-0470Q1HM1B94Q9RG/}{preprint by Eriksson} on necessary conditions for a cover.
+
+This computer-assisted research note and the accompanying programs were developed with ChatGPT in a research session. Checks within that session do not establish priority, peer review or formal verification.
+\end{document}

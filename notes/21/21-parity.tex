@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Parity in Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Parity}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 21 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Parity in Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A restriction on the six smallest classes\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can a finite family $A_m=a_m+m\Z$ cover all integers if its moduli are distinct and each $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} In every such cover the six classes
+\[
+             A_4,\quad A_6,\quad A_{10},\quad A_{12},
+                    \quad A_{16},\quad A_{18}
+\]
+include at least two even classes and at least two odd classes.
+
+By Note 18 all six must be present. Each lies entirely in one parity. Thus the split, in either order, must be
+\[
+                        \boxed{2+4\quad\text{or}\quad 3+3.}
+\]
+
+\tit{Why the question is global}
+A cover has to fill both parities. After writing an integer as $2x+s$, the classes of parity $s$ give a cover of the $x$ coordinate by the corresponding moduli $m/2$. Distinctness means we cannot give the same modulus to both sides. The proof bounds what can be done by all remaining primes while keeping this restriction on the small moduli.
+
+\tit{What this excludes}
+Among the twenty arrangements in Note 20 only one had five classes on the same side. Its singleton count was $383$. We exclude that arrangement and all its equivalents. Nineteen arrangements remain for deciding existence. They include both cases leaving only 247 or 248 gaps per 720 integers.
+
+This is a computer-assisted partial result. The unrestricted problem remains open in this work. The certificate includes the source, exact checks and numerical appendices, together with Note 20 and its dependencies.
+\newpage
+\secx{1}{The last unbalanced arrangement}
+Normalize the six residues in the order $4,6,12,16,18,10$ by the translations of Note 20. The parity of the class at 4 is even. By Note 19 the only remaining choices with fewer than two classes on one side have $a_{10}=1$ and
+\[
+       (a_4,a_6,a_{12},a_{16},a_{18})
+         =(0,1,c,(c+2)\bmod4,\,8-(c\bmod6)),
+       \qquad c\in\{3,5,9,11\}.
+\]
+All four have the same intersection graph. Section 1 of Note 20 reduces them to
+\[
+                        (0,1,3,1,5),\qquad a_{10}=1 .
+\]
+This is configuration 59 with the odd choice at 10. As a second check, \texttt{included59.txt} in \texttt{extension59} supplies four transfer maps modulo 144.
+
+\tit{The split at 36}
+We may insert a class at 36 if it is absent. Indeed 37 is prime, and the extra class preserves coverage. In the proof it suffices to take
+\[
+                         a_{36}\in\{9,10,11,17\}.
+\]
+The 36 maps in \texttt{map59-36.txt} give the reduction. Each maps the free positions of a representative into the free positions of the corresponding trial choice modulo 144, using the five fixed classes at the top of the page and the class at 36. Each preserves parity.
+
+As in N15.3, the maps permute binary and ternary digits within each parity, preserving each partition into residue classes at lesser depths. Lift to a common period by keeping all higher digits and all other prime coordinates unchanged. On the preimage side every further class is a single class of the same modulus. The parity at 10 is preserved. Therefore a trial cover would imply a cover in one of the four cases.
+
+The remaining analysis treats the actual class at 10 through its odd assignment. It keeps all assignments to the other listed moduli until the proof tree makes a split.
+\newpage
+\secx{2}{The necessary inequalities}
+For each of the four choices let $U$ be the free points modulo 144 after fixing the five classes in the tuple and the class at 36. Divide $U$ into the six regions indexed by parity and residue modulo 3. Empty regions require no coverage.
+
+Use every permitted modulus at most $10^6$ with largest prime factor at most 11, outside the fixed classes, as an individual label. There are 551 labels, including 10. A label with a factor 3 is assigned to one region. Any other label is assigned to a parity. An absent label can be inserted, and a label covering no free point can be moved to a nonempty region. A split tests every possible assignment up to the exact symmetries of the pricing data described in Note 16.
+
+\tit{What a test measures}
+The pure powers and products of 2 and 3 use their maximal contribution on a residue class modulo the gcd with 144. For the other labels we use the joint estimate of N16.2--6. It chooses one of 5, 7 and 11 first and bounds the other two by a finite flow calculation. This permits a separate choice of thresholds, target and label order in each inequality.
+
+With the notation of N19.2 a cover on a terminal branch requires
+\[
+      D_0-\sum_C w_C K_C-\max_C(w_C)\epsilon
+                  +\sum_h u_h L(W_h)\le0 .
+\]
+Here $D_0$ includes the demands of the regions, the upper charges for the low labels and the adjustment for the omitted low labels. The 96 reference costs $K_C$ cover the remaining large primes. Their common error is $\epsilon$. The assignment deductions $L(W_h)$ use nonnegative multipliers $u_h$. The checks include all shape constraints and take the maximum price for each still available label separately over its permitted assignments.
+
+Sections 3 and 4 specify how we sharpen the reference costs of Note 18. Section 5 gives the deductions and the positive lower bounds contradicting this inequality.
+\newpage
+\secx{3}{Three decreases in the reference costs}
+All three computations retain the schedule of Note 8 and its common error. Addition and subtraction take place separately on the 96 cells. The table gives sums in units of $10^{-16}$.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Units\\
+\midrule
+Original total through 101 & $829792603267774$\\
+Total above 101 in Note 18, including error & $287700311892940$\\
+First powers, 331 through 1009 & $-2628052549025$\\
+Higher powers, 103 through 1009 & $-1560267295239$\\
+Additional early composites, 13 through 101 & $-603396817460$\\
+\midrule
+Result including error & $1112701198498990$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tit{First and higher powers}
+Use the independent ranks of Note 7. Let $X$ be the product of prime powers of the ranks through 11, and $T$ that of the ranks from 13 up to but excluding the stage prime $q$. Write $Q=q^h$, $n=Qd$ for $d\mid T$. An even divisor $u$ of $X$ gives the candidate $nu+1$.
+
+For $h=1$ the new range is $331\le q\le1009$ and $24\cdot10^9<n\le240\cdot10^9$. The preceding trial bound through 997 is completed at zero extra credit. Extend testing through 2000 and use the necessary base-2 Fermat condition. We use 128 specified low products. The new range avoids both the previous addition for $q\le317$ and the later range above $240\cdot10^9$. The detailed accounting against the earlier tables is in \texttt{deep/README.md}.
+
+For $h\ge2$ use $103\le q\le1009$, $n\le240\cdot10^9$, and even $X\le5000$. The starting composite tests depend on $n$. Below or at two million take no new credit for single tests. Elsewhere use the additional tests over the old screen. Only clear evidence of compositeness earns credit. Both computations also group the surviving counts as described next.
+\newpage
+\secx{4}{The corrections can be added}
+\tit{Grouping divisors}
+Let $j=\Omega(T)$ and $D=(q-1)\delta_q$. The original threshold split allows $D/\tau(T)$ per divisor. For a block of $a$ divisors with the lower exponents free, let $d$ be the sum of those free exponents in $T$. Then $\tau(T)\le a2^{j-d}$. We also use $\tau(T)\le 2^j/\beta$, where $\beta=1$ always works. For the new first-power calculation we retain $\beta=4/3$ when a repeated factor occurs, justified by $v+1\le 3\cdot2^{v-2}$ for $v\ge2$.
+
+Thus a threshold $\max(a\beta,2^d)D/2^j$ is valid for this block. When the exponent of $p$ becomes free, with $p^v\parallel T$, the new threshold $t'$ uses $a(v+1)$ and $d+v$. It is at least the sum of the $v+1$ child thresholds $t$. If $Y_i$ are the child counts then the decrease
+\[
+             \sum_{i=0}^v (Y_i-t)_+
+               -\left(\sum_{i=0}^v Y_i-t'\right)_+
+                   \ \ge\ 0
+\]
+can be credited after the individual screens. The blocks use primes in increasing order and every child has a unique parent at its step. The two ranges on page 4 use different powers. The new first-power mergers start strictly above the previous endpoint.
+
+The appendices \texttt{deep/README.md} and \texttt{power/README.md} specify the conditional laws, integer rounding, projections and the precise old and new ranges. They form part of this proof. Only nonnegative gains with certified lower weights enter the deductions.
+
+\tit{Earlier primes}
+For $13\le q\le101$ the old linear upper bound includes all even cofactors $v\mid XT$. Its earlier corrections used $v\le10^{11}$. For $10^{11}<v\le10^{13}$ remove a first-power term only on proof that $qv+1$ is composite. This leaves the previous lower estimate for threshold clipping intact. The support calculations use $XT\le20\cdot10^6$ and cannot use any of these cofactors. The appendix \texttt{early/README.md} gives the activation probabilities and rounding.
+\newpage
+\secx{5}{The finite certificate}
+The first 32 arrays are those of Note 17. Append the following 23 in order. The middle two numerical columns give the last prime used and the limit on the preceding rank product. Each assignment deduction is rounded down to a multiple of $10^{-8}$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+File stem & Arrays & Prime & Limit & Steps\\
+\midrule
+\texttt{pick59}&6&47&$3\,600\,000$&64\\
+\texttt{x59a}&5&73&$16\,000\,000$&85\\
+\texttt{x59b}&6&61&$12\,500\,000$&74\\
+\texttt{x59c}&6&73&$16\,000\,000$&85\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each tree the table gives the number of terminal branches, the number of positive-weight tests and a lower bound on the smallest left side of the necessary inequality on page 3. The last column is in units of $10^{-6}$ and is rounded down.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$a_{36}$ & Branches & Tests & Gap in units\\
+\midrule
+10 & 114 & $7\,507$ & 136.72\\
+11 & 372 & $25\,581$ & 9.06\\
+9 & 38 & $2\,714$ & 138.77\\
+17 & 53 & $3\,570$ & 143.05\\
+\midrule
+Total & 577 & $39\,372$ & 9.06\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The minimum exact lower bound over all branches is
+\[
+                   \frac{906269091794031426446863307}{10^{32}}.
+\]
+It is positive. All four choices are impossible, which proves the theorem by Section 1.\hfill$\square$
+
+For the final comparisons, the archive supports both a Python reference implementation and an optional integer accelerator. The complete rebuild of the additional numerical inputs uses the included C++17 sources. The arithmetic comparison of the early and late increments is also checked after adding them separately to their own tables.
+\newpage
+\secx{6}{Remaining arrangements}
+The count $S$ of Note 20 counts integers lying in exactly one of the first six classes per 720 consecutive integers. The theorem removes $S=383$. The entire table for existence is now
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Configuration & $S$ with 10 even & $S$ with 10 odd\\
+\midrule
+29&---&356\\
+30&---&339\\
+46&---&390\\
+48&381&407\\
+49&---&389\\
+51&382&423\\
+56&371&366\\
+58&365&---\\
+59&405&---\\
+60&376&395\\
+62&387&401\\
+63&427&429\\
+67&375&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Parity refers to the normalization $a_4=0$. Each entry other than a dash represents one starting arrangement up to symmetry. The total is nineteen. None is known here to extend to a cover.
+
+The original list now has 146 normalized choices. Of those, 72 have parity split $2+4$ and 74 have split $3+3$. These counts record the different normalized residues before applying the symmetry in Note 20.
+
+\tit{A second consequence}
+Count the intersecting pairs among the first six classes. The excluded case had six such pairs. The numbers of normalized choices left with two, three, four and five intersecting pairs are respectively $4,22,84,36$. Hence every putative cover has at least two and at most five intersecting pairs among the six.
+
+The verifier \texttt{rules21.py} recomputes these statements directly from the earlier list. The four newly excluded choices are matched individually with the transfer maps of Section 1.
+\end{document}

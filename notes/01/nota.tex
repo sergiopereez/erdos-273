@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Una cota de un millón para el problema 273 de Erdős},pdfauthor={Nota de investigación asistida por ordenador}}
+\renewcommand{\baselinestretch}{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Sistemas de congruencias}
+\fancyfoot[L]{\small\sffamily\color{azul}Nota de investigación \enspace · \enspace Diciembre de 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{mcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\renewcommand{\proofname}{Demostración}
+\begin{document}
+\color{tinta}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Una cota de un millón para el\\problema 273 de Erdős\par}
+\vspace{4pt}
+{\large\color{verde}Exclusión finita mediante pesos distintos por paridad\par}
+\vspace{6pt}
+\br
+\textbf{Teorema.} Sea $\mathcal C$ una familia finita de clases de congruencia que cubre $\Z$, con módulos distintos de la forma $m=p-1$, donde $p\ge5$ es primo. Entonces
+\[
+  \boxed{\quad\max_{m\in\mathcal C}(m+1)>1\,000\,000.\quad}
+\]
+Aquí y en lo que sigue se identifica cada clase con su módulo cuando no hay ambigüedad. La demostración utiliza un cálculo entero reproducible. Queda abierta la existencia de una cobertura que use primos mayores.
+\br
+El punto de partida es el método de distorsión de Hough y de Balister, Bollobás, Morris, Sahasrabudhe y Tiba. Seguimos la reducción por paridad de Majchrzak, quien presentó la cota $56\,000$. Conservamos además la paridad de seis módulos, permitimos dos medidas distintas en la coordenada 5 y acotamos las etapas siguientes con dos tablas comunes. Esto permite aprovechar que el mismo módulo sólo puede utilizarse una vez.
+
+\secx{1}{Reducción a un conjunto finito}
+Supongamos que todos los primos empleados son a lo sumo $N=10^6$. Empezamos con
+\[
+ D=\{p-1:5\le p\le N,\ p\text{ primo}\}.
+\]
+Para un primo $r$, escribimos $v_r(m)$ para su exponente en $m$. Si para algún $k\ge1$ se tiene
+\begin{equation}
+ \sum_{\substack{m\in D\\v_r(m)\ge k}}r^{\,k-1-v_r(m)}<1,
+ \label{eq:peel}
+\end{equation}
+borramos todos los módulos de esa suma. En efecto, tomamos una subcobertura minimal por inclusión. Trabajamos módulo $\lcm(D)$ y fijamos, mediante el teorema chino del resto, las coordenadas distintas de $r$ y el residuo módulo $r^{k-1}$ en la coordenada $r$. Cada clase con $v_r(m)<k$ cubre la fibra entera o la deja intacta. Las demás, juntas, sólo pueden cubrir la fracción de \eqref{eq:peel} como máximo. Por tanto las primeras ya cubren cada fibra y la minimalidad excluye las demás.
+
+Podemos aplicar a la vez todas las eliminaciones válidas en cada ronda. Los tamaños sucesivos, incluido el punto fijo, son
+\[
+ 78\,496 \longrightarrow 20\,732 \longrightarrow 19\,520
+       \longrightarrow 19\,260 \longrightarrow 19\,010 .
+\]
+Si un subconjunto del último $D$ cubre, podemos añadir clases arbitrarias para los módulos que faltan. Desde ahora fijamos una clase por cada $m\in D$.
+
+\newpage
+\secx{2}{Medida y compresión de las coordenadas}
+Sea $L=\lcm(D)$, $e_r=v_r(L)$ y $n_r=r^{e_r}$. Consideramos $\Z/L\Z$ como producto de sus coordenadas $\Z/n_r\Z$, ordenadas por primo creciente. Hay 53 coordenadas y la mayor corresponde a 241. Sea $D_q$ el conjunto de módulos de mayor factor primo $q$ y $B_q$ la unión de sus clases.
+
+\tit{Elección de la medida}
+Empezamos con la medida uniforme en las coordenadas 2 y 3. Multiplicamos la masa en la paridad $s\in\{0,1\}$ por $\lambda_s>0$, donde $s=0$ significa par. La medida resultante puede tener masa total distinta de uno. En las coordenadas $q\ge5$ empleamos probabilidades condicionales. Dados $0\le\dd_q\le1-1/q$, definimos
+\[
+ \gamma_q=\frac{1}{1-\dd_q},\qquad h_q(t)=\gamma_q(t-\dd_q)_+,\qquad
+ x_+=\max(x,0).
+\]
+Sólo en $q=5$ permitimos que $\dd_{5,s}$ dependa de la paridad. Dados los valores ya elegidos, sea $\alpha$ la fracción uniforme de la coordenada $q$ cubierta por $B_q$. Asignamos a esta parte probabilidad $h_q(\alpha)$, uniforme en ella, y repartimos el resto uniformemente en el complemento. Para $\alpha=0,1$ usamos la ley uniforme. Cada punto recibe a lo sumo $\gamma_q/n_q$, pues $h_q(\alpha)\le\gamma_q\alpha$ y $1-h_q(\alpha)\le\gamma_q(1-\alpha)$.
+
+Si $I_{m,r}$ indica la congruencia exigida por $m$ en la coordenada $r$ (vale uno si $r\nmid m$), la cota de la unión da
+\begin{equation}
+  \alpha\le A_q=\sum_{m\in D_q}q^{-v_q(m)}
+          \prod_{r<q} I_{m,r}.
+  \label{eq:alpha}
+\end{equation}
+Por monotonía, $h_q(A_q)$ acota la probabilidad condicional de $B_q$, incluso si $A_q>1$.
+
+\tit{Una desigualdad de reordenación}
+Para $X=\sum_i z_i\ind_{S_i}$, con $z_i\ge0$, la suma de sus $k$ mayores valores es a lo sumo $\sum_i z_i\min(k,|S_i|)$. Basta sumar sobre cualquier subconjunto de tamaño $k$. Se alcanza la cota simultáneamente para todo $k$ si se sustituyen los $S_i$ por intervalos iniciales. Lo mismo vale para $h_q(X)$, ya que la suma de sus $k$ mayores valores es
+\[
+  \gamma_q \max_{0\le j\le k}
+     \left(\sum_{i=1}^{j} X_i^\downarrow -j\dd_q\right),
+\]
+donde $X_i^\downarrow$ son los valores en orden decreciente. Bajo una cota por átomo, la esperanza es máxima llenando los mayores valores hasta dicha cota, con a lo sumo un último átomo parcialmente lleno. Esto se deduce trasladando masa de un valor menor a uno mayor.
+
+\newpage
+\secx{3}{Rangos y residuos pendientes}
+Aplicamos la desigualdad anterior en las coordenadas $5\le r<q$, de la última a la primera. En cada paso se fija el prefijo y se integran después los rangos ya introducidos. Una condición de exponente $j$ ocupa $n_r/r^j$ posiciones. Con la cota $\gamma_r/n_r$, su intervalo inicial tiene probabilidad $\gamma_r/r^j$ para $j\ge1$. Por tanto podemos sustituir simultáneamente todos los indicadores de la coordenada por $\ind_{\{T_r\ge v_r(m)\}}$, con
+\begin{equation}
+ \PP(T_r\ge0)=1,\qquad
+ \PP(T_r\ge j)=\gamma_r r^{-j}\quad(1\le j\le e_r),\qquad T_r\le e_r .
+ \label{eq:rank}
+\end{equation}
+Los rangos auxiliares son independientes al fijar la paridad. En efecto, en cada paso la ley de comparación es la misma para cualquier prefijo de esa paridad. La desigualdad es puntual para cada valor de los rangos posteriores y se conserva al promediarlos.
+
+\tit{Cinco módulos iniciales}
+Fijemos $H=(4,6,12,16,18)$, $G=\lcm(H)=144$ y $U\subseteq\Z/G\Z$ el conjunto que sus clases dejan sin cubrir, levantado al producto. Por traslación basta considerar $576=1\cdot2\cdot12\cdot4\cdot6$ tuplas de residuos. En el paso $i$ aún podemos trasladar por cualquier múltiplo del mínimo común múltiplo de los módulos anteriores. Para $m_i$ ello permite escoger un valor entre 0 y $\gcd(m_i,\lcm(m_1,\ldots,m_{i-1}))-1$, con mínimo común múltiplo vacío igual a 1.
+
+Para cada paridad $s$, contamos los elementos de $U$ de esa paridad en cada fila módulo 9. Ordenamos los nueve anchos de mayor a menor, formando un diagrama $F_s$ con las casillas ocupadas a la izquierda. Cada casilla se amplía a $(n_2/16)\times(n_3/9)$ puntos. Esta transformación es válida para acotar la integral sobre $U$ de $h_q(A_q)$ en cada paridad. Primero reordenamos dentro de cada fila en la coordenada 2, incluyendo el conjunto de integración de esa fila mediante la desigualdad para los $k$ mayores valores. Después reordenamos cada columna en la coordenada 3. Así aparecen los anchos ordenados y los indicadores se vuelven rectángulos iniciales.
+\begin{center}
+\includegraphics[width=.90\linewidth]{perfiles.pdf}\\[3pt]
+\parbox{.91\linewidth}{\small\color{azul}La tupla $(0,1,3,2,5)$ deja 55 residuos coloreados. Cada mitad tiene ocho columnas módulo 16 y nueve filas módulo 9. El reordenamiento conserva el área de cada mitad.}
+\end{center}
+En el rectángulo compartido $1\le i\le n_2/2$, $1\le j\le n_3$, ponemos $a=\max\{k:2^ki\le n_2\}$ y $b=\max\{k:3^kj\le n_3\}$. Escribimos $f_s(a,b)$ para el número de puntos de rango $(a,b)$ en $F_s$ dividido por $n_2n_3$. Una clase de paridad $s$ se activa allí si $v_2(m)\le a$, $v_3(m)\le b$ y se cumplen las condiciones de los demás rangos.
+\newpage
+\secx{4}{Acoplar las dos paridades}
+Sea $U_s$ la parte de $U$ de paridad $s$. La masa de $U$, sumando las dos paridades, es $M=\sum_s\lambda_s |U_s|/G$. Acotaremos la parte cubierta de $U$ en tres grupos.
+
+\tit{Módulos con factores 2 y 3 solamente}
+Para cada $m\in D\setminus H$ de este grupo, ponemos $g=\gcd(m,G)$. Su contribución es a lo sumo
+\[
+  \max_{s=0,1}\left\{\frac{\lambda_s}{\lcm(m,G)}
+     \max_{\substack{0\le i<g\\i\equiv s\bmod 2}}
+     |\{x\in U:x\equiv i\bmod g\}|\right\}.
+\]
+En efecto, cada residuo compatible determina una clase módulo $\lcm(m,G)$. Denotamos por $C_3$ la suma de estas cotas, tomando el máximo por separado para cada módulo.
+
+\tit{La coordenada 5}
+Marcamos $K=(10,30,40,60,100,150)$ y consideramos las $2^6$ asignaciones de sus paridades. En cada rango $(a,b)$, sea $x_s$ la suma de $5^{-v_5(m)}$ sobre los módulos marcados activos asignados a $s$, y $R$ la suma análoga para los demás módulos activos de $D_5$. Sea $w_s=\lambda_s f_s(a,b)$. Por convexidad en $t$, la contribución en ese rango se acota por
+\begin{equation}
+ \max_{t\in\{0,R\}}\{w_0 h_{5,0}(x_0+t)+w_1 h_{5,1}(x_1+R-t)\}.
+ \label{eq:5}
+\end{equation}
+El reparto real da algún $0\le t\le R$. Podemos maximizar independientemente en cada rango para obtener una cota superior. Llamamos $C_5$ a la suma de \eqref{eq:5}.
+
+\tit{Las coordenadas posteriores}
+Fijemos $q>5$, $(a,b)$ y los rangos $T_r$ para $5<r<q$. Sea $z_s(t)$ la suma activa de \eqref{eq:alpha} en la paridad $s$ al fijar $T_5=t$. Es no decreciente. Ponemos $z=z_0+z_1$, $W=\max_s w_s$ y $C=\max_s w_s\gamma_{5,s}$. La esperanza de $h=h_q$ en cada paridad es
+\[
+ h(z_s(0))+\gamma_{5,s}\sum_{t=1}^{e_5}5^{-t}
+       \big[h(z_s(t))-h(z_s(t-1))\big].
+\]
+Al sumar con pesos $w_s$, la parte inicial queda acotada por $W h(z(0))$ porque $h$ es superaditiva. Cada incremento ponderado, con su factor $\gamma_{5,s}$, se acota de igual modo por $C[h(z(t))-h(z(t-1))]$. En efecto, para $u,v,d,e\ge0$, la convexidad implica
+\[
+  h(u+d)-h(u)+h(v+e)-h(v)\ \le\ h(u+v+d+e)-h(u+v).
+\]
+Basta desplazar el comienzo de los dos incrementos a $u+v$ y $u+v+d$, respectivamente. Este argumento evita suponer que la diferencia de dos cotas superiores también es una cota superior.
+
+\newpage
+\secx{5}{Dos tablas y una desigualdad}
+Sea $T_q^{(c)}(a,b)$ la esperanza de $h_q(z(T_5))$ sobre todos los rangos auxiliares, usando $\gamma_5=c$ en \eqref{eq:rank}. Como $z$ cuenta cada módulo una vez, las tablas son independientes del reparto de paridades. La esperanza es afín en $c$. Si $W>0$, entonces $1\le C/W\le5$. Por la cota anterior, la contribución del rango es a lo sumo $W T_q^{(C/W)}(a,b)$. Si $W=0$, también $C=0$ y la contribución es cero. En los dos casos obtenemos la cota
+\begin{equation}
+ C_{>5}=\sum_{a,b}\sum_{q>5}
+ \frac{(5W-C)\,T_q^{(1)}(a,b)+(C-W)\,T_q^{(5)}(a,b)}4 .
+ \label{eq:interp}
+\end{equation}
+Los dos coeficientes son no negativos, por lo que podemos redondear ambas tablas hacia arriba. Las clases iniciales no cubren $U$. Si existe una cobertura, por la cota de la unión necesariamente
+\begin{equation}
+ M-C_3-C_5-C_{>5}\ \le\ 0.
+ \label{eq:target}
+\end{equation}
+Para refutarla basta encontrar, en cada caso, una elección de parámetros que dé un resultado estrictamente positivo. No hace falta que la elección sea común a todos los casos.
+
+\tit{Cómo se acotan las tablas}
+El programa \texttt{stages.cpp} enumera exactamente los rangos de los primos anteriores desde 5 hasta un corte que depende de $q$. Para cada primo anterior $r$ por encima del corte, relaja toda condición $T_r\ge e$ con $e>0$ a $T_r>0$. Esto sólo aumenta las sumas. Sea $I$ el conjunto de estos últimos primos activos. Las inclusiones en $I$ son independientes, con probabilidades $\pi_r=\gamma_r/r$. Agrupando las contribuciones de cada soporte requerido $J$, queda
+\[
+ z(I)=z_\varnothing+\sum_{\varnothing\ne J\subseteq I}z_J,\qquad z_J\ge0 .
+\]
+Si hay menos de seis primos por encima del corte se enumeran todos los $I$. Hasta 24 primos se enumeran al menos los $|I|\le2$, y por encima de 24 los $|I|\le1$. Para cada tamaño restante $k$, una cota $b_k$ para $z(I)$ se obtiene sumando a $z_\varnothing$ los $\binom{k}{j}$ mayores $z_J$ con $|J|=j$ para cada $j\ge1$, completando con ceros. Por convexidad, en $|I|=k$,
+\[
+ h_q(z(I))\le h_q(z_\varnothing)+
+ \frac{h_q(b_k)-h_q(z_\varnothing)}{b_k-z_\varnothing}
+     \sum_{\varnothing\ne J\subseteq I} z_J .
+\]
+Si el denominador es cero se omite el segundo término. Para integrar esta recta sólo se necesita, para cada $J$ incluido el vacío,
+\[
+ \PP(|I|=k,\ J\subseteq I)=[X^k]\!
+   \prod_{r\in J}\pi_r X\prod_{r\notin J}(1-\pi_r+\pi_r X),
+\]
+donde los productos recorren los primos por encima del corte y menores que $q$.
+
+\newpage
+\secx{6}{Certificado entero y resultado}
+Las sumas $z_J$ de cada etapa se guardan en unidades de $1/q^{e_q}$. Se evalúan exactamente antes de aplicar $h_q$, cuyos parámetros son milésimas. Las probabilidades y los valores tabulados se redondean por exceso con escala $S=10^{15}$. Los dos átomos de una Bernoulli se obtienen directamente de sus fracciones exactas. Ninguna resta de probabilidades redondeadas interviene en la cota. Las sumas y productos de términos no negativos preservan el sentido del redondeo.
+
+Los resultados almacenados usan enteros sin signo de 64 bits, y los productos grandes usan 128 bits. En cada etapa se comprueba que $|D_q|q^{e_q}\le10^9$ y que el número de primos agrupados es a lo sumo 55. En el cálculo de las probabilidades, la recurrencia de coeficientes es una combinación con suma de pesos a lo sumo uno, con error inferior a una unidad por paso. Así, cada coeficiente escalado es a lo sumo $S+55$. El numerador del término de la secante está acotado por $(S+55)10^9\cdot10^{12}<2^{128}$.
+
+El segundo programa, \texttt{verify.py}, repite la eliminación con otra implementación y verifica que se usan los mismos módulos y exponentes. Calcula \eqref{eq:target} con enteros y fracciones exactas. Las 576 tuplas producen 68 perfiles distintos al conservar los dos diagramas por rangos y los dos máximos de cada módulo del primer grupo. Para cada perfil se intenta primero una cota que deja libres las seis paridades. Cuando ésta no supera $1/100$ se comprueban las 64 asignaciones con las 23 opciones de parámetros de \texttt{OPTIONS}. Se fija $\lambda_0=1$.
+
+\tit{El caso de margen mínimo}
+La tupla inicial es $(0,1,3,2,5)$ y las paridades de $K$ son $(1,1,0,1,0,1)$, en el orden de la sección 4. Se toman $\dd_{5,0}=0{,}248$, $\dd_{5,1}=0{,}360$ y $\lambda_1=0{,}850$. Los siguientes decimales se dan sólo para facilitar la inspección.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Masa $M$ & $0{,}35277778$ & Cota $C_3$ & $0{,}08105373$\\
+Cota $C_5$ & $0{,}07828396$ & Cota $C_{>5}$ & $0{,}19153902$\\
+\bottomrule
+\end{tabular}
+\end{center}
+El menor margen certificado en todos los casos es
+\[
+ \frac{461028044127305460629201}{242509676544000000000000000}
+  > 0{,}001901070 .
+\]
+La desigualdad necesaria \eqref{eq:target} falla en cada caso. Esto prueba el teorema, sujeto a la verificación del cálculo finito. \hfill$\square$
+
+\textbf{Alcance del margen.} Es una masa en una medida auxiliar ponderada sobre el conjunto reducido de módulos. No se interpreta aquí como una densidad natural uniforme ni como una cota para primos sin límite de tamaño.
+
+\newpage
+\secx{7}{Reproducción y fuentes}
+Se necesita un compilador C++17 con \texttt{\_\_uint128\_t} y Python 3.10 o posterior. El cálculo usa sólo las bibliotecas estándar. En la carpeta del certificado se ejecutan las tres órdenes siguientes.
+\begin{verbatim}
+c++ -O3 -std=c++17 -Wall -Wextra -Werror stages.cpp -o stages
+./stages bounds.txt
+python3 -B verify.py bounds.txt
+\end{verbatim}
+El último programa debe finalizar con \texttt{PASS}. El archivo \texttt{expected.txt} recoge la salida de referencia. Se recomienda regenerar las tablas. El programa de Python comprueba sus dimensiones y que el conjunto de módulos es correcto, pero no vuelve a calcular las esperanzas tabuladas en C++.
+
+\tit{Parámetros empleados a partir de 7}
+En la siguiente tabla los valores son $1000\dd_q$. Para $83\le q<95$ se usa 760 y para $q\ge95$, 740. Los cortes de la sección 5, en orden creciente de $q$, son $q$ hasta 31, 23 para 37, 19 para $41\le q<53$, 13 para $53\le q<83$ y 11 para el resto.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$q$ & 7&11&13&17&19&23&29&31&37&41\\
+$1000\dd_q$ &313&399&480&433&488&575&595&589&629&664\\
+\midrule
+$q$ & 43&47&53&59&61&67&71&73&79&\\
+$1000\dd_q$ &701&709&740&750&789&760&790&820&825&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tit{Referencias y atribución}
+\small
+\textbf{Enunciado.} P. Erdős y R. L. Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory} (1980). Véanse la \href{https://erdosproblemaday.com/problem/273}{ficha de Erdős Problem a Day} y la \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/273.lean}{formulación de Formal Conjectures} para la convención de módulos distintos.
+
+\textbf{Método de distorsión.} R. Hough, \href{https://doi.org/10.4007/annals.2015.181.1.6}{\emph{Solution of the minimum modulus problem for covering systems}} (2015). P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe y M. Tiba, \href{https://doi.org/10.1007/s00222-021-01087-5}{\emph{On the Erdős covering problem: the density of the uncovered set}} (2022).
+
+\textbf{Antecedente directo.} F. Majchrzak, \href{https://zenodo.org/records/25027823}{prepublicación y código para la cota de 56\,000, versión 2.1} (diciembre de 2026). De allí proceden la eliminación por fibras, la elección de los cinco módulos iniciales, la compresión y el uso de diagramas ordenados por paridad para este problema. Véase también X. Dai, H. Li, J. Li y S. Yi, \href{https://arxiv.org/abs/2611.15110}{\emph{On the moduli of distinct covering systems}} (2026), sobre rangos de comparación.
+
+\textbf{Estado de esta nota.} Argumento y código elaborados con ChatGPT en una sesión de investigación. Se han repetido los cálculos localmente. Falta revisión matemática externa y no se ha formalizado la demostración en un asistente de pruebas. No se reivindica prioridad.
+\end{document}
+

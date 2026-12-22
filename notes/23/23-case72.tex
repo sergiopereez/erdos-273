@@ -1,0 +1,240 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={The parity of the class at 72 in one case of Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Parity at 72}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 23 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}The parity of the class at 72 in one case of Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}From 104 possible pairs to 32, with five arrangements up to symmetry\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can a finite collection of classes $A_m=a_m+m\Z$ cover all integers if their moduli are distinct and each $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} Suppose such a cover exists and
+\[
+           a_{12}\not\equiv a_4\pmod2,\qquad A_{12}\cap A_{16}\ne\varnothing.
+\]
+Then the classes at 36 and 72 both have the parity of the class at 12. They both occur and satisfy
+\[
+ \boxed{\begin{gathered}
+   a_{36}\equiv a_{18}\pm6\pmod{18},\\
+   a_{72}\equiv a_{12}+6\pmod{12}\qquad\text{or}\qquad
+   a_{72}\equiv a_{36}+18\pmod{36}.
+ \end{gathered}}
+\]
+The two alternatives are mutually exclusive. There are four possible classes at 36. For each of these there are now eight choices at 72. The resulting 32 pairs are necessary candidates only.
+
+\tit{What changed}
+The hypothesis is the case $S=375$ of Notes 20 and 21. Note 22 left a third alternative with the parity of 4 at 72. The exclusion of that alternative is the main calculation here. It removes 72 of 104 pairs per normalized initial tuple. Both of the other alternatives still require proof, and the general list retains 19 starting arrangements.
+
+\tit{An additional consequence}
+In every 720 consecutive integers the eight classes at
+\[
+                4,\ 6,\ 10,\ 12,\ 16,\ 18,\ 36,\ 72
+\]
+leave either \textbf{244 or 249} integers uncovered. Which number occurs depends on the intersections with the class at 16.
+
+This is a computer-assisted research draft. There is no bound on the number, sizes or prime factors of the other moduli.
+\newpage
+\secx{1}{The one test that suffices}
+Normalize the class at 4 to residue zero. With
+\[
+      r=(a_4,a_6,a_{12},a_{16},a_{18}), \qquad s=a_{10}\bmod 2,
+\]
+our hypothesis gives the four choices in Note 22, Section 1. In all four, $s=0$. The proposed exclusion is $a_{72}\equiv a_4+2\bmod4$, the first family on the final page of that note.
+
+Note 22 gives a map at 36 followed by a comparison of compressed data at 72. For each of the $4\cdot4\cdot18=288$ choices in the first family, it is enough to get a contradiction at
+\[
+    r=(0,1,3,3,5),\quad s=0,\quad a_{36}=17,\quad a_{72}=2.
+\]
+The first map preserves the parity at 10 and pulls each remaining class back to one class of the same modulus. In the last comparison one may discard a subset of the residues still requiring coverage. The sorted widths match in the corresponding regions modulo 2 and 3. Prices for listed terms supported only on 2 and 3 can only increase at the displayed test.
+
+\tit{Why the joint estimates still transfer}
+We use the joint estimate of Note 16. For each choice of first prime $p$ among $5,7,11$ the last two are treated by a flow bound. At each rank precision the inputs for the earlier two coordinates are the area counts computed from the sorted widths. Those counts agree at every precision by Note 22, Section 4. In particular neither the assignment of the first prime's spare capacity nor the subsequent flow bound uses the original locations inside a row.
+
+The sets of allowed projected assignments correspond under the same permutation of the regions. The higher-prime coefficients use those same widths. Thus the comparison is applicable to all inequalities used below. There is no further split on actual residues in the numerical proof.
+
+\tit{Free regions}
+In order of parity and then residue modulo 3, the numbers of residues modulo 144 left by the five entries of $r$ and the two fixed classes are
+\[
+                          (12,12,10,12,0,10).
+\]
+The class at 10 remains one of the tested labels, with its parity fixed.
+\newpage
+\secx{2}{Recovering part of the second-moment loss}
+This section explains the improved upper bounds on later charges. The detailed derivation, implementation bounds and ranges are in \texttt{broad/README.md} in the certificate. That appendix is part of the proof.
+
+\tit{A useful inequality}
+Suppose $P$ is an additive integral of a nonnegative saving on a finite positive measure. Assume that for every such measure $\mu$ there is a lower estimate $P(\mu)\ge F(\mu)$, with $F$ subadditive. If $0\le\lambda\le\mu$ then
+\[
+                P(\mu)\ \ge\ F(\mu)+P(\lambda)-F(\lambda).
+\]
+Indeed, apply the lower estimate to $\mu-\lambda$, add $P(\lambda)$ and use $F(\mu)\le F(\mu-\lambda)+F(\lambda)$. One can therefore recover a certified part of the loss by an exact calculation on a smaller measure.
+
+\tit{Application to the earlier sieve}
+Use the Note 8 schedule with the later improvements through Note 21. For fixed product $X$ of ranks through 11, consider the first power of a prime $103\le q\le5003$. Let $T$ be the product of ranks from 13 up to the prime preceding $q$. For $e\mid T$ write $n=qe$. We improve only the step from the wheel $1155$ to trial primes through 47, with $n>2.4\cdot10^9$, $X\le10^6$ and $\Omega(T)\le14$.
+
+Write $\gamma_q=(1-\delta_q)^{-1}$ for the scheduled distortion factor, with $\delta_q$ expressed as a fraction. The old lower threshold is
+\[
+ t=\frac{\beta\,\delta_q(q-1)}{2^{\Omega(T)}},\qquad
+ \beta=\begin{cases}1&T\text{ squarefree},\\4/3&\text{otherwise}.\end{cases}
+\]
+Split the weight $(\gamma_q/q)\Pr(T)$ between $\ell=\lfloor t\rfloor$ and $\ell+1$ by linear interpolation. This is exact since the two counts compared with the threshold are integers. The resulting entries, retaining $q,T,e$ separately, form the positive measure in the argument.
+\newpage
+\secx{3}{Why the moment bound is subadditive}
+An entry counts even divisors $u$ of $X$. Let $y$ count those with $nu+1$ coprime to 1155 and $m$ those coprime to 105. The latter list contains the former. Let $R$ be the number of the former hit by a trial prime from 13 through 47 and $S_1$ the same count with multiplicity. On the latter list let $S_2$ count hits with multiplicity and let $B$ be the sum of $\binom{j_u}{2}$ for the hit counts $j_u$.
+
+Set $L=(y-\ell)_+$. The saving at this entry is $\min(R,L)$. Set $A=S_1$ if $L>0$ and $A=S_2$ otherwise. For $c\in\{1/64,\ldots,64/64\}$ put
+\[
+      a(c)=\max_{2\le j\le130}\frac{2(cj-1)}{j(j-1)} .
+\]
+Then $R\ge cS_1-a(c)B$ by summing the inequality for one candidate at a time. Indeed zero or one hit is immediate and there are only ten trial primes. Consequently
+\[
+                 \min(R,L)\ge cA-a(c)B-(cS_2-L)_+ .
+\]
+For $L=0$ the right side is nonpositive. Otherwise use $S_2\ge S_1$ to bound the right side by $L$ as well as by $R$.
+
+Discard entries with $\ell\ge m$ whose saving is zero, and separate the rest by $\lfloor8\ell/m\rfloor$. In each bin let $E$ denote integration without normalization and $M=E1$. Writing $Z=cS_2-L$, Cauchy--Schwarz gives the lower bound
+\[
+             F_c=cEA-a(c)EB-\tfrac12\left(EZ+\sqrt{M\,EZ^2}\right).
+\]
+The square-root term is superadditive on positive measures, since
+\[
+ \sqrt{(M_1+M_2)(Q_1+Q_2)}
+             \ge \sqrt{M_1Q_1}+\sqrt{M_2Q_2}\qquad(Q_i=E_i Z^2).
+\]
+Thus $F_c$ is subadditive, as are $\max(0,\max_c F_c)$ and the sum of these bounds over the bins. This is the functional used in Section 2. Bins and parameters are held fixed when the measure changes.
+\newpage
+\secx{4}{The new numerical bounds}
+\tit{Choosing the smaller measure}
+Use 256 values of $X$ listed in \texttt{b256.txt}. On these values choose a submeasure of the earlier sieve calculation on the following five disjoint ranges. The last two columns give bounds for $n$ in units of $10^9$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Prime $q$ & Exclusive lower bound & Inclusive upper bound\\
+\midrule
+103--1009 & 2.4 & 24\\
+1013--2003 & 2.4 & 24\\
+2011--5003 & 2.4 & 24\\
+103--1009 & 24 & 240\\
+1013--2003 & 24 & 120\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $e$, sum over ranks divisible by $e$ using the degree in $\Omega(T)-\Omega(e)$. The one-prime generating factors relative to $T=e$ are $(1-z/r)^{-1}$ for $r\mid e$ and $(1+\theta_r z)/(1-z/r)$ otherwise, with $\theta_r=(\gamma_r-1)/(r-\gamma_r)$. The squarefree law is bounded separately. The appendix specifies coefficientwise lower bounds for the two disjoint types of $T$, the interpolation and all integer rounding. Thus the computed measure is dominated by the original measure.
+
+Combine all five portions before evaluating $F(\lambda)$. Use an upper bound on this term and a lower bound on $P(\lambda)$. Integrate the difference over $X$ and round the recoveries down. For earlier competing estimates $l,m$ and the new recovery $d$ belonging to $l$, take only
+\[
+                        \max(l+d,m)-\max(l,m).
+\]
+The three-portion computation in \texttt{slack} supplies part of the five-portion input. Only the combined increment in \texttt{broad} is subtracted. It amounts to $4975532579338$ units of $10^{-16}$.
+
+The 96-cell total including the common error becomes
+\[
+          0.0829189206450314+0.0278536459469338
+                              =0.1107725665919652 .
+\]
+The comparisons use the separate cell entries. The scalar total is a check on the calculation.
+\newpage
+\secx{5}{The contradiction at $(17,2)$}
+Take the 70 arrays through Note 22 and 31 additional arrays in \texttt{more23.txt}. The lower bounds for the new assignment inequalities use the unchanged procedure of Note 15, with rank-product limit $10\,500\,000$, last prime 71 and 87 iterations. These finite limits apply only to deductions. The full charge remains available on all other terms.
+
+The projected assignment tree starts with only the even parity of 10 imposed beyond the actual residues of Section 1. Its three portions are
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+22 & 28 & Terminal branches & Weighted tests\\
+\midrule
+Even & Either & 473 & 35,570\\
+Odd & Even & 502 & 39,129\\
+Odd & Odd & 62 & 4,334\\
+\midrule
+ & Total & 1,037 & 79,033\\
+\bottomrule
+\end{tabular}
+\end{center}
+A missing modulus may be assigned an arbitrary class. The even and odd assignments together cover all cases. Further splits run through all permitted assignments up to permutations of identical regions, preserving all earlier fixed assignments.
+
+For each terminal branch use the integer test of Note 16. Let $G$ denote the left side in Note 22, Section 5, using the new profile and the 101 assignment bounds. The rate vectors are rounded up and the available deductions rounded down. Every cover would require $G\le0$. The exact minimum in units of the original probability is
+\[
+                    \min G/10^{32}=\frac{29591915505136615741230035}{10^{32}}>0.
+\]
+Thus the case in Section 1 is impossible. The other two alternatives of Note 22 both make the class at 72 odd in this normalization. This proves the theorem.\hfill$\square$
+
+\tit{Verification}
+The certificate includes \texttt{verify.py}, the packed tree \texttt{no2.json.gz}, the earlier proof package and two mathematical appendices. The file \texttt{rebuild23.sh} regenerates the new numerical inputs. The ordinary Python verifier and a faster optional C++ integer implementation use the same final comparison.
+\newpage
+\secx{6}{Five actual arrangements remain in this case}
+The two remaining compressed tests from Note 22 are $(17,9)$ and $(17,71)$. For a further split on actual residues, we give a different reduction. There are $4\cdot32=128$ normalized choices after the theorem. Each is equivalent to one of the following five tuples, all with
+\[
+         r=(0,1,3,3,5),\qquad a_{10}\text{ even}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$(a_{36},a_{72})$ & Choices & Mod 3 & Mod 4 & Mod 8 & Gaps\\
+\midrule
+$(17,9)$  &48& $0,10,10$ & $6,14$ & $2,4,6,8$ &244\\
+$(17,71)$ & 8& $0,8,12$  & $4,16$ & $2,2,8,8$ &244\\
+$(11,9)$  &48& $0,10,11$ & $3,18$ & $1,2,8,10$&249\\
+$(11,29)$ &16& $0,9,12$  & $3,18$ & $1,2,8,10$&249\\
+$(17,35)$ & 8& $0,9,12$  & $5,16$ & $1,4,8,8$ &249\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three middle columns use the odd residues modulo 144 left by the fixed classes. Sort their multiplicities within the residue classes for the indicated divisor, retaining just the odd classes for 4 and 8. The last column counts all uncovered points per 720 after including 10.
+
+The file \texttt{maps23.txt} supplies an actual permutation as in Note 22, Section 2 for each of the 128 choices. The two free sets have the same size, so inclusion is equality. Hence the map works in both directions and preserves the possibility of any further extension, including any number of extra prime factors.
+
+These five sets are incomparable under the stated maps. An inclusion from one to another would require coordinatewise domination in each of the three middle columns, since each map permutes the corresponding residue classes. In every ordered pair at least one coordinate fails. For example, from $(17,71)$ to $(17,35)$ the mod 3 and mod 4 tests allow inclusion, but the first mod 8 entry would require $2\le1$.
+
+The script \texttt{rules23.py} checks all 128 maps, the table and all 20 ordered comparisons. This conclusion concerns this family of permutations only.
+\newpage
+\secx{7}{A direct count of the gaps}
+Write $F$ for the number of uncovered points and $S'$ for the number covered exactly once by the eight classes in 720 consecutive integers. For the six initial classes, the intersecting pairs in this case are precisely
+\[
+                   (4,10),\ (6,16),\ (12,16),\ (16,18).
+\]
+They have no triple intersection. Their multiplicities in 720 are $36,15,15,5$, so exactly 71 points are covered twice. The six classes leave 274 points uncovered, with 375 covered once.
+
+By the two alternatives of the theorem, $A_{36}$ and $A_{72}$ are disjoint from one another and from the classes at 4, 6, 10, 12 and 18. Indeed both have the parity opposite to 4 and 10. The class at 36 shares the residue of 18 modulo 6 but misses it modulo 18. The class at 72 is either the opposite half modulo 12 in the residue of 12 modulo 6, or the opposite half modulo 36 in the residue of 36 modulo 18.
+
+At most one of the two new classes can meet $A_{16}$. In the first alternative the residue at 72 differs from $a_{12}\equiv a_{16}\bmod4$ by 2 modulo 4. In the second it differs from $a_{36}$ by 2 modulo 4. Each possible new intersection has size five per 720, since
+\[
+                          \lcm(16,36)=\lcm(16,72)=144.
+\]
+The two new classes contain $20+10=30$ points in total. Subtraction gives
+\[
+   (F,S')=\begin{cases}
+        (244,405)&\text{if both miss }A_{16},\\
+        (249,395)&\text{if one meets }A_{16}.
+   \end{cases}
+\]
+Of the 128 normalized choices, 56 give the first line and 72 the second.
+
+\tit{The remaining question}
+Even 244 gaps must be covered by the unused moduli, whose sizes are unrestricted. A proof for all extensions of the five representatives in Section 6, or a valid compressed contradiction for both remaining tests, would remove this one starting arrangement. The unrestricted problem is still open in this work.
+\end{document}

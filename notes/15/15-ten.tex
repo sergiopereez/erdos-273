@@ -1,0 +1,350 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Modulus 10 in Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Modulus 10}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 15 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Modulus 10 in Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}A necessary class in a covering by shifted primes\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Do finitely many residue classes $A_m=a_m+m\Z$ cover all of $\Z$ if the moduli are distinct and every $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} In every such cover, the modulus \textbf{10 must occur}. Consequently, the first four admissible moduli
+\[
+                               4,\quad 6,\quad 10,\quad 12
+\]
+are all compulsory. At least one of $16,18$ must occur as well.
+
+Translate the integers so that $a_4=0$. We obtain two further restrictions.
+\begin{itemize}
+\item If $A_4$ meets $A_6$, then $A_{16}$ must be odd. In this case $A_{10}$ is also odd, $A_{12}$ is even and all six moduli are required.
+\item If 18 is absent, $A_4$ and $A_6$ are disjoint, $A_{16}$ is present and $a_{16}\equiv2\bmod4$.
+\end{itemize}
+
+\tit{Where the proof stands}
+These conditions apply without an upper bound on the other moduli or their number. The existence question remains open in this work. For a negative answer it suffices to rule out the 22 choices on page 2. A positive answer requires an actual finite cover.
+
+This is a computer-assisted partial result. Earlier notes are cited by number and section, for example N14.2. The accompanying archive includes the earlier arguments and the programs for checking this proof.
+\newpage
+\secx{1}{Testing a cover without 10}
+Suppose that a cover is possible. The moduli $4,6,12$ are compulsory by N11.6. For the existence test insert any missing moduli from $16,18$, one class each. Keep 10 absent if it was absent in the original cover.
+
+Use the reduction in N12. The tuple lists the residues in the order
+\[
+                   r=(0,b,c,d,e) \quad\text{for}\quad (4,6,12,16,18).
+\]
+The 576 maps in \texttt{maps.txt} replace these five classes while preserving a cover. Their lifts preserve the moduli of all other classes. In particular they preserve the absence of 10 and, if present, its parity $s$. These are maps for existence. They need not preserve all other properties of the original five classes.
+
+\tit{Starting with the 23 representatives of N14.2}
+If 10 is absent, insert a class of either parity \emph{after} applying the map. Both extensions are still covers. Thus only representatives allowing both parities in N14 remain possible. For the subsequent tests delete 10 again. The resulting nine indices are
+\[
+                  48,\ 51,\ 56,\ 58,\ 59,\ 60,\ 62,\ 63,\ 67 .
+\]
+They are exactly the rows with both parities in the following table. The other rows incorporate the new exclusion of 32 proved in Section 2.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$b$&$c$&$(d,e)$& $s$ if 10 is present& Indices& Choices\\
+\midrule
+0&2&$(1,1),(1,4)$&1&29,30&2\\
+1&2&$(1,0),(2,0)$&1&46,49&2\\
+1&2&$(1,3),(2,3)$&0 or 1&48,51&4\\
+1&3&$\{1,2\}\times\{0,3,5\}$&0 or 1&56,58,59,60,62,63&12\\
+1&3&$(3,5)$&0 or 1&67&2\\
+\midrule
+&&&&13 patterns&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+For eight of the nine indices a single tree suffices. For 63 use the extensions in Section 2. The tests in Sections 4--7 exclude all nine in the absence of 10. The five-modulus consequence follows from N14.2.
+\newpage
+\secx{2}{Placing the next classes}
+To fix a class, first insert it if missing. The inverse images of all classes still unfixed will be used to transfer a cover to a shorter list of cases. The new class itself enters the list of fixed classes.
+
+\tit{Index 63, with 10 absent}
+Here $r=(0,1,3,2,5)$. The 36 choices of $a_{36}$ reduce to $2,9,11,17$. For 2 and 9 go directly to the estimates. Otherwise insert or fix 72 as well. The resulting choices are
+\[
+\begin{array}{c|l}
+a_{36}& a_{72}\\\hline
+11&2,6,9,17,29,35\\
+17&2,6,9,11,29,35.
+\end{array}
+\]
+The twelve pairs require only five distinct tests. This uses equality of the quantities in the inequalities, without changing any further residues. For each of $2,6,9$ the first entry can be 11 or 17 with identical records. The remaining two groups are
+\[
+ \{(11,17),(11,35),(17,11),(17,29)\},\qquad
+ \{(11,29),(17,35)\}.
+\]
+The program checks each equality as explained in Section 4.
+
+\tit{Index 32, with 10 odd}
+Here $r=(0,0,2,2,1)$. Fix 36 first. It suffices to test $a_{36}=3,10$ and to treat $a_{36}=7$ by fixing 72. At 7 retain the residues
+\[
+                    a_{72}\in\{3,5,10,13,22,25,31\}.
+\]
+Only 22 requires another step. For that branch fix 108 and retain
+\[
+                    a_{108}\in\{3,5,10,13,22,25,31\}.
+\]
+Thus $2+6+7=15$ trees suffice. Each step fixes the indicated modulus for that subtree alone. The tests for 32 retain modulus 10 on the odd side throughout.
+\newpage
+\secx{3}{Why the reductions apply to all covers}
+Let $G=144$ for the five classes and the extensions by 36 and 72. On fixing 108, take $G=432$. Write $U(r)$ for the free residues modulo $G$, after deleting the specified classes. Put $D=G/16$.
+
+A transfer from $r$ to $R$ is certified by a permutation sending $U(R)$ into $U(r)$. Use two independent pairs of permutations, one for each parity. In the parity $u$ the coordinates are
+\[
+             \big(\lfloor(x\bmod16)/2\rfloor,\ x\bmod D\big).
+\]
+The binary permutation preserves all congruences modulo divisors of 8. The ternary permutation preserves all congruences modulo divisors of $D$. A common parity flip is allowed when it takes the target parity at 10 to the source parity. When testing absence there is no flip in the recorded maps.
+
+Lift each permutation to any larger prime power by preserving the higher digits. Keep the remaining prime coordinates unchanged. On the common period enlarged by $G$, the inverse image of a class of any allowed modulus is one class of the same modulus. Indeed every modulus is even, so its parity is specified. The two nested permutations then preserve precisely the required congruences. Thus the inverse images of all unfixed classes cover $U(R)$. This proves the claimed transfer by the Chinese remainder theorem.
+
+The files \texttt{steps-32-1.txt} and \texttt{steps-63-2.txt} give $36+72+108=216$ and $36+2\cdot72=180$ maps respectively. The verifier checks a map for \emph{each} possible residue at every split, with no omission allowed.
+
+\tit{Additional tests for the original residues}
+The following three trees have no extra fixed residues.
+\[
+\begin{array}{c|c|c}
+\text{Index}&(0,b,c,d,e)&s\\\hline
+47&(0,1,2,1,1)&1\\
+57&(0,1,3,1,1)&0,1
+\end{array}
+\]
+Together with index 32 these rule out 26 more normalized choices. Their maps are in \texttt{included.txt}.
+\newpage
+\secx{3 continued}{Consequences before changing any residues}
+Return to an arbitrary cover. Use only translation and the insertions of missing classes as in N14.1. The normalized parameters have $a_4=0$, $b,s\in\{0,1\}$, $0\le c<12$, $0\le d<4$ and $0\le e<6$.
+
+Keep the conditions of N14.1. The new exclusions give exactly the following additional tests on the previous list.
+\begin{itemize}
+\item If $b=0$, require $d$ odd.
+\item If $b=1$ and $d$ is odd, require $e\ne1$. When $c$ is even also require $e\not\equiv c\bmod6$.
+\end{itemize}
+The program checks equality of the lists in both directions. Of the 214 earlier choices, 188 remain. They use 122 distinct five-tuples in 18 configurations in the sense of N11.1.
+\begin{center}\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$b$&Parity of $c$&$s=0$&$s=1$&Total\\
+\midrule
+0&even&0&16&16\\
+1&even&18&54&72\\
+1&odd&52&48&100\\
+\midrule
+&&70&118&188\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $b=0$ the two classes $A_4,A_6$ meet. All six moduli must already occur by N11.6, and the first rule gives the condition on $A_{16}$.
+
+If 18 is absent, insert a class inside $A_6$, so $e=b$. Now $b=1$ and 16 is compulsory by N14.2. The second rule forbids odd $d$. For $d=0$ the older rules exclude $e=1$ for both parities of $c$. Thus $d=2$. This proves both additional assertions on page 1. In this last situation the remaining test representatives with $e=1$ are 50 with $s=1$ and 61 with either parity.
+
+The list on page 2 is shorter because it permits further transformations when testing existence. It does not enumerate original residue choices.
+\newpage
+\secx{4}{Testing a fixed list}
+We spell out the changes to N14.4. Use $U=U(r)$ and $G$ from Section 3 and write $G=2^4 3^J$. In each region $z$ specified by parity and residue modulo 3 sort the widths
+\[
+                 \#\{u\in U_z:u\equiv y\bmod3^J\}
+\]
+in nonincreasing order over the $y$ in that region, filling the rest with zero. Use these widths on a left-aligned grid. Write $F_z$ for the fraction occupied at each pair of ranks of 2 and 3, with rank zero at 2 excluded. The rank intervals at precision $p^A$ have endpoints $p^{A-i-1},p^{A-i}$ for $i<A$, with the last interval $[0,1)$. Refining precision repeats each entry in equal blocks.
+
+Remove each fixed modulus among $36,72,108$ from the listed terms in N11.2. In tests without 10 remove that modulus altogether. For the remaining listed terms using only 2 and 3 use the upper prices
+\[
+ v_{m,z}=\frac{\max_{a\bmod g}\#\{u\in U_z:u\equiv a\bmod g\}}
+                   {\lcm(G,m)},\qquad g=\gcd(G,m).
+\]
+The full record in each region consists of the rank counts and these prices. All equalities for 63 in Section 2 hold in the given order of the regions.
+
+For the other listed terms apply the orders of $5,7,11$ as in N14.4. Each inequality has its own order, caps and lists of increments. Maximize the sum of prices for each modulus over its permitted assignments only after combining the inequalities. The unlisted bound N11.3 uses the same products of cap factors, so it remains valid in every order. The deleted listed moduli are absent from this remainder.
+
+\tit{The grid with 432 points}
+When $J=3$ the argument of N11.1 uses nine widths in a region instead of three. For the later stages replace $F_z$ on each old cell by its maximum over the finer rank pairs in that cell. This changes only the ranks at 3 of at least two. The replacement is an upper bound because these charges are nonnegative. It keeps all 96 cells and all the earlier assignment inequalities valid.
+\newpage
+\secx{5}{The later-prime estimates}
+Here are the changes to N14.5--6. Use the same thresholds and reference probabilities, with $S=10^{16}$. The error shared among all cells is unchanged at $281437906704/S$. The columns below are summed only to display the calculation. All tests use the individual cell entries.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Units of $1/S$\\
+\midrule
+N14.6, $q\ge103$, including error&311177877267605\\
+\midrule
+Extension of the original finite sieve to larger $X$&200679543343\\
+Further trial divisors for $5009\le q\le 80000$&196353600498\\
+Further trial divisors for $103\le q\le1009$&2901570237995\\
+Further trial divisors for $1013\le q\le2003$&2090082521359\\
+New block and threshold bounds&1068646463488\\
+Refined extension of the sieve through 47 and 97&8387341013738\\
+\midrule
+Net upper bound for $q\ge103$&296333203887184\\
+Unchanged bound for $13\le q\le101$&829792603267774\\
+Combined upper bound including error&1126125807154958\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tit{Separate trial intervals}
+Write $X$ for the rank product through 11 and $T$ for the product from 13 up to the prime preceding $q$. As in N14, for $n=q^a d$, $d\mid T$, count the even $u\mid X$ for which $nu+1$ can be prime. A step discarding candidates reduces a positive part at the same threshold.
+
+For $a=1$ the extra tests through 997 have these ranges. Each begins just after the earlier indicated trial bound.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$q$ & $n$ & Prior trial bound\\
+\midrule
+$5009$--$80000$ & $(1.2\cdot10^8,\,2.4\cdot10^9]$ &97\\
+$103$--$1009$ & $(2.4\cdot10^{11},\,10^{12}]$ &47\\
+$1013$--$2003$ & $(2.4\cdot10^{10},\,1.2\cdot10^{11}]$&47\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $q$ these ranges avoid those already charged after the indicated trial bound. The original finite sieve extension uses the old powers $a\ge1$ at $n\le1.2\cdot10^8$, in a separate step.
+\newpage
+\secx{5 continued}{Which deductions may be combined}
+\tit{Extension in the first five ranks}
+For a pair of nested screens with counts $y_0\ge y_1$ and threshold $t$, their difference in positive parts is
+\[
+              \min\{y_0-y_1,(y_0-t)_+\}.
+\]
+It increases under divisibility of $X$, since both the number tested and the number removed increase. In a reference cell the ranks are still independent. Positive association with the increasing event $X>L$ yields
+\[
+ \EE[Z\,\ind_{X>L}\mid C]\ge
+ \frac{\PP(X>L\mid C)}{\PP(X\le L\mid C)}
+ \EE[Z\,\ind_{X\le L}\mid C]
+\]
+for a nonnegative increasing gain $Z$ and positive denominator. A zero denominator permits the trivial zero credit. Apply this first to the earlier finite filters with $L=10^9$. The comparison is for the true gains, with downward estimates used only on the right. See \texttt{direct/PROOF.md}.
+
+\tit{Replacing an extension by a larger direct calculation}
+For $a=1$, $n>1.2\cdot10^8$, retain the calculation in N14 through $X\le10^6$. Improve the estimate for $10^6<X\le10^9$ by a separate calculation on that interval. For $103\le q\le5003$ the screen ends at 47, and for $5009\le q\le80000$ at 97.
+
+Extend the combined direct bound from $10^9$ by the same association inequality. In each cell and each of the two bands take only the positive difference from the previous bound with its own extension. This gives
+\[
+                        4061884726274+4325456287464
+\]
+units. In particular there is no second use of the original extension, and the trial steps after 47 or 97 are consecutive with this one. The two bands and their exact integer comparisons are in \texttt{n8x/combine.py}. The estimates of hits, paired hits, and rounding errors are justified in \texttt{n8x/README.md} and its supporting files.
+\newpage
+\secx{5 continued}{Partial groups of divisors}
+For $1013\le q\le5003$, consider $a=1$ with $qd\le N'=9\cdot10^8$. The earlier joint bound covers $qT\le N=2.4\cdot10^9$. The extra threshold and merger gains below are restricted to $qT>N$.
+
+Set $j=\Omega(T)$ and $D=\delta_q(q-1)$. Write $t_0=D/2^j$ and let $t=t_0$ for squarefree $T$ and $t=4t_0/3$ otherwise. Increase each lower threshold to $t$ before merging. For a block in which all divisors of $A$ are included, with $A$ a product of complete prime powers of $T$, use
+\[
+                   b(A)=\max\{\tau(A)t,\ D\,2^{\Omega(A)-j}\}.
+\]
+Both entries are at most $\tau(A)D/\tau(T)$ by multiplicativity and $2^v\ge v+1$, with $2^v/(v+1)\ge4/3$ for $v\ge2$. The thresholds therefore fit within $D$. On appending a full power $p^v$, the new threshold is at least $(v+1)b(A)$. The gain in a merger is nonnegative.
+
+Process the primes in increasing order. Index a parent at prime $p$ by $e\mid T$ containing all powers through $p$ and a fixed divisor of the remaining part, with $p\mid e$. For $qe\le N'$ all its children are known. With $r$ the next prime after $p$ we have $T\ge e r^{j-\Omega(e)}$. Credit the merger only if
+\[
+                      qe r^{j-\Omega(e)}>N.
+\]
+Use $r=13$ for an individual threshold change before fixing the prefix. This test excludes all events on which the old joint deduction applied. A nonnegative step can always be omitted from the telescoping sum.
+
+The remaining improvement extends only the individual trial gain to $X>10^6$. The order of screens and the separate threshold comparison are given in \texttt{n8blocks/README.md}. The merger, threshold and marginal terms are respectively $492732400012$, $438359353554$ and $137554709922$ units. The verifier combines all changes starting at N11.5, using the cumulative direct file once.
+\newpage
+\secx{6}{Why a positive gap rules out a branch}
+Let $X_{s,j,C}$ denote the actual later charge conditional on a reference cell, using the full positive parts as in N11.4. The base $B_{s,C_0}$ is its value with the rank at 3 set to zero, independent of $j$. For any nonnegative array $W_{z,C}$ vanishing at rank zero of 3, put $A_C=\max_z W_{z,C}$. Write $z=3s+j$ and $D_{z,C}=X_{s,j,C}-B_{s,C_0}$. The comparison in N7.8--9 gives
+\[
+ \sum_C\mu_C\left(\sum_zW_{z,C}D_{\sigma(z),C}
+                + A_C\sum_s B_{s,C_0}\right)
+ \le\sum_C A_C(K_C+e_C)-L(W)
+\]
+for any permutation $\sigma$. Here $\mu_C$ is the reference probability, $K_C$ the upper entry in Section 5 without error, and $e_C\ge0$ with $\sum_C e_C\le\epsilon$.
+
+The deduction $L(W)$ follows from the fact that a modulus is assigned to the same region whenever it is active. At prime $q$, group the terms divisible by 3 by their cofactor $d$ after removing every factor $q$. All terms within a group activate together. Their fractions of weight allocated to the six regions are independent of the rank product of the preceding primes. Price each group by successive increments of the positive part in any order for each region. After averaging over the retained rank products one may therefore take a \emph{single} maximum over regions for each group. N7.9 proves the inequality, including partial reservation and discarded events.
+
+The 23 arrays of N14.4 are joined by 34 new ones. The following limits are, in order, the last prime, the largest rank product and the number of iterations. The same program handles all groups.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+File & Arrays & Prime & Rank product & Iterations\\
+\midrule
+\texttt{fresh.txt}&9&83&20\,000\,000&105\\
+\texttt{void.txt}&10&61&9\,000\,000&85\\
+\texttt{last.txt}&15&53&4\,600\,000&73\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only integer lower bounds enter, rounded down to multiples of $10^{-8}$.
+
+For the weighted lower demand $D_0$ of N14.6, upper coefficients $w_C$ and nonnegative multipliers $u_h$, any cover in the given branch must have
+\[
+ \boxed{\quad g=D_0-\sum_C w_C K_C-\max_C(w_C)\epsilon
+     +\sum_h u_h L(W_h)\le0.\quad}
+\]
+\newpage
+\secx{7}{The finite tests}
+Each case tree branches on assignments of listed moduli. A multiple of 3 can choose any nonempty region. A modulus prime to 3 chooses a parity. The tests of Section 4 are evaluated on every leaf, maximizing independently over the remaining choices for each listed modulus. The gap uses the integer comparison of N14.6.
+
+Two unused regions of one parity with identical records may be interchanged. Regions already named by an assignment to an individual region are kept fixed. Every branch is checked up to these symmetries. The following table reports the number of trees, leaves and weighted tests. Its last column is $\lfloor10^9\min g\rfloor$ with $g$ a certified lower bound as in Section 6.
+
+\begin{center}\small
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Index & Class at 10 & Trees & Leaves & Tests & Gap\\
+\midrule
+32 &odd &15&182&8\,659&22\,960\\
+47 &odd &1&30&1\,610&27\,130\\
+57 &either &2&58&3\,959&66\,754\\
+\midrule
+48 &absent &1&10&646&26\,069\\
+51 &absent &1&50&2\,628&28\,009\\
+56 &absent &1&2&142&622\,185\\
+58 &absent &1&1&57&209\,718\\
+59 &absent &1&24&1\,765&24\,337\\
+60 &absent &1&23&1\,344&477\,114\\
+62 &absent &1&31&1\,871&13\,851\\
+63 &absent &7&1\,422&94\,065&6\,097\\
+67 &absent &1&1&54&274\,033\\
+\midrule
+&Total &33&1\,834&116\,800&6\,097\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The smallest gap occurs at index 63 with $a_{36}=11$, $a_{72}=6$. The exact minimum is
+\[
+           609725474375987693603418375\,/\,10^{32}>0 .
+\]
+Thus all 1\,564 leaves with 10 absent give contradictions, using 102\,572 weighted tests. By Sections 1--3 this proves the necessity of 10. The remaining 270 leaves prove the new restrictions on the original residues. The argument for either conclusion uses the entire later-prime estimate.
+\newpage
+\secx{8}{Reproduction and scope}
+Extract into a fresh directory. Run these commands with Python 3.10 or later in normal mode. Only its standard library is needed.
+\begin{verbatim}
+python3 -B integrity.py
+python3 -B check_stage.py
+python3 -B rules15.py
+python3 -B verify.py > local-output.txt
+cmp expected.txt local-output.txt
+\end{verbatim}
+The last comparison should give no differences. Every assertion must pass. The implementation uses directed rational or integer bounds throughout the final comparisons. An optional C++17 routine accelerates the calculation of the low prices. It has a separate comparison against the Python version. See \texttt{README.md} for commands.
+
+\tit{What these checks establish}
+The verifier checks all the maps, the lists of placements, the domain of every branch, all prices and all final comparisons. It assembles the high estimates from stored files. Recomputing the underlying tables is a separate, longer task. The sources, commands, analytic error allowances and earlier notes are included. In particular \texttt{note14.zip} contains the previous certificate and leads back to Note 7. The earlier finite tests alone would not prove the assertions here.
+
+The original question is \href{https://erdosproblemaday.com/problem/273}{Erdős Problem a Day, number 273}. Our argument builds on the \href{https://arxiv.org/abs/1811.03547}{distortion method of Balister, Bollobás, Morris, Sahasrabudhe and Tiba} and the \href{https://arxiv.org/abs/2611.15110}{rank comparison of Dai, Li, Li and Yi}. N7.2--3 supplies the versions used here.
+
+This computer-assisted research note was developed in a ChatGPT session. The checks do not establish priority, peer review or formal verification. The outstanding question is whether any finite cover exists.
+\end{document}

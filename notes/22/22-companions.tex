@@ -1,0 +1,227 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Two forced moduli in a case of Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Moduli 36 and 72}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 22 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Two forced moduli in a case of Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}Restrictions at 36 and 72 when the classes at 12 and 16 meet\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can finitely many classes $A_m=a_m+m\Z$ cover all integers if their moduli are distinct and each $m+1$ is a prime at least 5?
+
+Our argument through Note 21 requires the six moduli $4,6,10,12,16,18$ and leaves 19 starting arrangements. This note treats one of them.
+
+\textbf{Theorem.} Suppose such a cover exists. Assume
+\[
+           a_{12}\not\equiv a_4\pmod2,\qquad A_{12}\cap A_{16}\ne\varnothing.
+\]
+Then \textbf{both 36 and 72 are required}. Their residues satisfy
+\[
+                    \boxed{a_{36}\equiv a_{18}\pm6\pmod{18}.}
+\]
+Exactly one of the following three congruences must hold.
+\[
+ \boxed{\begin{aligned}
+             a_{72}&\equiv a_4+2\pmod{4},\\
+             a_{72}&\equiv a_{12}+6\pmod{12},\\
+             a_{72}&\equiv a_{36}+18\pmod{36}.
+ \end{aligned}}
+\]
+
+There are four choices for $a_{36}$ modulo 36. For each of these there are $18+6+2=26$ choices left at 72. This gives
+\[
+                       104\ \text{of the original}\ 36\cdot72=2592
+\]
+pairs. These are necessary conditions. It remains open here whether any of the 104 pairs can occur in a complete cover.
+
+\textbf{Scope.} This is a computer-assisted research draft. It uses no upper bound on the number, size or prime factors of the remaining moduli.
+\newpage
+\secx{1}{The case in the theorem}
+Translate the integers to set $a_4=0$. Record
+\[
+       r=(a_4,a_6,a_{12},a_{16},a_{18}),\qquad s=a_{10}\bmod2 .
+\]
+As in Note 11, translate each new coordinate by a multiple of the lcm of the preceding moduli. This reduces $a_6$ to $\{0,1\}$, $a_{16}$ to $\{0,1,2,3\}$ and $a_{18}$ to $\{0,\ldots,5\}$, with $a_{12}$ in $\{0,\ldots,11\}$. Translation by a multiple of 144 can then set $a_{10}$ to $s$. All congruences in the theorem depend only on differences and are preserved by translation.
+
+The list through Note 21 contains 146 normalized choices. Filter it by the two hypotheses, namely $a_{12}$ odd and $a_{12}\equiv a_{16}\bmod4$. Exactly four remain, each with $s=0$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$r$ & $a_{36}$ sent to 11 & $a_{36}$ sent to 17\\
+\midrule
+$(0,1,3,3,5)$ & $11,35$ & $17,29$\\
+$(0,1,5,1,3)$ & $9,33$ & $15,27$\\
+$(0,1,9,1,5)$ & $17,29$ & $11,35$\\
+$(0,1,11,3,3)$& $15,27$ & $9,33$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns will follow from Section 2. In each row the parity of 10 agrees with that of 4, while 6, 12, 16 and 18 have the other parity.
+
+Equivalently, on the surviving list the hypothesis is $S=375$, where $S$ denotes the number of integers covered exactly once by the first six classes in 720 consecutive integers. The verifier checks this equivalence by counting. In the notation of Notes 11 and 21 this is the case $67$ with $s=0$.
+
+\tit{Separating actual and compressed choices}
+The first reduction changes variables on the integers modulo a common period. It therefore preserves the existence of an extension. The second reduction, used only at the end of the residue choices, compares necessary numerical inequalities. Keeping these two steps separate allows the statement to refer to the original residues.
+\newpage
+\secx{2}{The class modulo 36}
+Write $A=(0,1,3,3,5)$. For a tuple $R$ extended by residues at 36 and possibly 72, let $U(R)$ be the set of residues modulo 144 missing the five specified classes and all specified extensions. The class modulo 10 is kept in the numerical test with parity fixed.
+
+For each of the four $r$ in Section 1 and every $y$ modulo 36, a permutation $\pi$ and a value $k$ are supplied such that
+\[
+            \pi\bigl(U(A,k)\bigr)\subseteq U(r,y).
+\]
+Here and below $U(A,k)$ uses the concatenated tuple. On each parity $u$ the coordinates of a residue $x$ are
+\[
+         \left(\frac{(x\bmod16)-u}{2},\ x\bmod9\right).
+\]
+The two coordinates are permuted independently, preserving congruences modulo every divisor of 8 and 9 respectively. Parity is unchanged.
+
+Lift these permutations to any common multiple of the period and 144, preserving the higher binary and ternary digits and all other prime coordinates. By the Chinese remainder theorem every remaining class pulls back to one class of the same modulus. This uses the fact that every allowed modulus is even. A cover with $(r,y)$ therefore gives one with $(A,k)$. In particular the class at 10 stays even. A class at 72, if specified, pulls back to the unique residue $t$ with $\pi(t)\equiv a_{72}\bmod72$.
+
+The $4\cdot36=144$ maps in \texttt{step67.txt} give
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & 2 & 9 & 11 & 17\\
+\midrule
+Number of maps & 116 & 12 & 8 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section 5 excludes 2 and 9, with 72 unrestricted. The 16 maps left are exactly those in Section 1. This proves the asserted congruence for $a_{36}$. If 36 were absent, inserting the class $y=a_4$ would give an excluded choice. Thus 36 must be present.
+\newpage
+\secx{3}{The class modulo 72}
+For each of the 16 remaining choices in Section 2, test every residue $x$ modulo 72. Pull $x$ back to $t$ by the map at 36. We compare the inequalities for the resulting pair $(k,t)$ with those for $(17,d)$. The comparison is justified in Section 4.
+
+First put aside any $x$ for which $A_{72}$ is contained in $A_4,A_6,A_{12},A_{18}$ or $A_{36}$. The table below applies in every one of the 16 choices. All congruences in the left column concern the original residues. The final column gives the number of residues per choice.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition on $x$ & $d$ & Number\\
+\midrule
+Contained as above & --- & 42\\
+$x\equiv a_4+2\bmod4$ & 2 & 18\\
+$x\equiv a_{12}+6\bmod12$ & 9 & 6\\
+$x\equiv a_{36}+18\bmod36$ & 71 & 2\\
+Other & 47 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four choices are impossible by Section 5. This also settles the first line. If 72 is absent, insert a class at 72 in one of the last four positions. If the class at 72 is contained in one of the stated smaller classes, remove it first and then insert the new class. Both operations preserve a cover and lead to the same contradiction.
+
+The three congruences left are mutually exclusive. The first is even in the chosen normalization. The other two are odd and have different residues modulo 6, since $a_{36}\equiv a_{18}\bmod6$ and $a_{12}\not\equiv a_{18}\bmod6$ in each of the four rows of Section 1.
+
+\tit{How to check the table}
+The script \texttt{rules22.py} checks the maps, computes $t$ directly from the two permutations, checks containment using divisibility, and checks all $16\cdot72=1152$ rows against the table. The numbers sent to $d=2,9,71,47$ after putting aside the contained classes are respectively $288,96,32,64$.
+\newpage
+\secx{4}{Comparing two sets of inequalities}
+Write $U=U(A,k,t)$ and $T=U(A,17,d)$. Both are sets of residues modulo 144. The data in \texttt{shape67cross.txt} give a set of points to delete from $U$, leaving $V$, and a permutation $\sigma$ of the six regions indexed by parity and residue modulo 3. It sends a target region to a source region and preserves parity. A cover of $U$ still covers every extension of $V$.
+
+For a set $B$ of residues and a region $z=(s,j)$, put
+\[
+  w(B,z)=\operatorname{sort}\left(
+   \#\{x\in B_z:x\equiv h\bmod9\}
+                \ \bigm|\ 0\le h<9,\ h\equiv j\bmod3\right).
+\]
+Here $B_z$ consists of points of $B$ in the region. Also put
+\[
+    c(B,z,g)=\max_{a\bmod g}\#\{x\in B_z:x\equiv a\bmod g\}.
+\]
+The following two checks suffice for every $z$.
+\begin{align*}
+       w(V,\sigma z)&=w(T,z),\\
+       c(V,\sigma z,g)&\le c(T,z,g)
+                 &&(g=16,18,36,48,72,144).
+\end{align*}
+Indeed, by the grid formula of Note 15, Section 4, the three sorted widths determine the compressed rank counts at every precision. Thus the region sizes, the prices for terms involving $5,7,11$ and all the high coefficients match. The coefficients for listed terms $m$ supported on 2 and 3 alone are
+\[
+             \frac{c(B,z,\gcd(m,144))}{\lcm(m,144)}.
+\]
+The program checks that all required gcds occur in the displayed list after removing the fixed terms. Hence the prices on $T$ are valid upper bounds on $V$. The bound for unlisted terms is unchanged.
+
+A label divisible by 3 may be assigned to any nonempty region. Every other label uses all three positions in its chosen parity. These rules and the high assignment inequalities are preserved by $\sigma$. Consequently any contradiction using only the stated compressed tests on $T$ also excludes the source. This step does not justify a further split on actual residues. The three tests below require no such split.
+\newpage
+\secx{5}{The three contradictions}
+Use the ordinary order tests of Notes 14 and 15 with the combined 96-cell profile from Note 21. For the first two trees fix 36, leaving 72 among the available labels. For the third tree fix both 36 and 72. In all three, 10 is even and every further assignment remains unrestricted at the root.
+
+The first 32 arrays of Note 15 are augmented by 38 arrays in \texttt{fixed22.txt}. The assignment deductions in \texttt{fixed22-gains.txt} use the method of Note 15, Section 6. The rebuild checks them through prime 71 with rank-product limit $10\,500\,000$ and 87 iterations. These limits affect the lower bounds for the deductions only. All other terms retain their earlier upper charges, including the unbounded tail.
+
+For clarity, let $Q_0=10^{16}$. At a leaf the weighted tests have lower demand $b$ including provisional remainder, a credit $a$ for the improved remainder, a vector of upper rates $y$, and a vector of lower multipliers $u$ for the assignment deductions. Write $K,E,D$ for the cell costs, common error and assignment deductions. With integer scaling as in Note 16, Section 6, a cover would require
+\[
+  G=(b+a)Q_0-\max_i(y_i)E-\sum_i y_iK_i+\sum_j u_jD_j\le0.
+\]
+The last column below gives $\lfloor10^9\min G/Q_0^2\rfloor$ over each tree.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$a_{36}$ & $a_{72}$ & Leaves & Weighted tests & Gap\\
+\midrule
+2 & free & 66 & 4,028 & 139,388\\
+9 & free & 115 & 7,490 & 127,776\\
+17 & 47 & 224 & 15,291 & 17,974\\
+\midrule
+ & Total & 405 & 26,809 & 17,974\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every gap is positive. The checker verifies the branches up to permutations of identical regions, using the same permitted assignments for all tests combined at a leaf. Sections 2 and 3 now prove the theorem.\hfill$\square$
+\newpage
+\secx{6}{What would exclude this case entirely}
+Three compressed tests still need a contradiction. Each uses the five residues
+\[
+                  A=(0,1,3,3,5),\qquad a_{10}\text{ even},
+\]
+and the following choices for 36 and 72.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$a_{36}$ & $a_{72}$ & Original pairs & Condition at 72\\
+\midrule
+17 & 2  & 288 & $a_{72}\equiv a_4+2\bmod4$\\
+17 & 9  & 96  & $a_{72}\equiv a_{12}+6\bmod12$\\
+17 & 71 & 32  & $a_{72}\equiv a_{36}+18\bmod36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the counts include all four initial normalized tuples. A proof for one compressed test removes its corresponding family provided all quantities used in the proof are preserved or bounded in the required direction in Section 4. In particular any new dependence on the original positions must be justified separately.
+
+\tit{A concrete example}
+For the starting tuple $A$, choose $a_{36}=17$. The three rows keep respectively
+\[
+ \begin{aligned}
+  &2,6,10,\ldots,70,\\
+  &9,21,33,45,57,69,\\
+  &35,71
+ \end{aligned}
+\]
+as possible residues at 72. The last two choices are compared to the same compressed test. Ruling out both choices would still leave the first two rows to address.
+
+\tit{Reproduction}
+The archive contains \texttt{rules22.py} for the residue counts and comparisons, \texttt{verify.py} for the weighted inequalities and \texttt{rebuild22.sh} for the additional assignment bounds. The accompanying \texttt{README.md} describes the exact commands and how to access the earlier proofs.
+
+The unrestricted problem remains open in this work. All 19 initial arrangements of Note 21 are still on the list.
+\end{document}

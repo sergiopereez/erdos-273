@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{142F4D}
+\definecolor{verde}{HTML}{077869}
+\definecolor{tinta}{HTML}{202938}
+\hypersetup{colorlinks=true,urlcolor=verde,linkcolor=verde,pdftitle={Modulus 18 in Erdős problem 273},pdfauthor={Computer-assisted research note}}
+\renewcommand{\baselinestretch}{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{azul}\textbf{ERDŐS \enspace / \enspace 273}}
+\fancyhead[R]{\small\sffamily\color{azul}Modulus 18}
+\fancyfoot[L]{\small\sffamily\color{azul}Note 18 \enspace · \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{azul}\thepage}
+\newcommand{\secx}[2]{\par{\sffamily\bfseries\Large\color{azul}#1\hspace{8pt}#2}\par\vspace{2pt}}
+\newcommand{\tit}[1]{\par{\sffamily\bfseries\color{verde}#1}\par\nopagebreak}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dd}{\delta}
+\newcommand{\br}{\vspace{2pt}\hrule\vspace{4pt}}
+\newcommand{\pr}{P^+}
+\begin{document}
+\color{tinta}
+{\raggedright\sffamily\bfseries\fontsize{23}{26}\selectfont\color{azul}Modulus 18 in Erdős problem 273\par}
+\vspace{7pt}
+{\large\color{verde}All six smallest admissible moduli are necessary\par}
+\vspace{6pt}
+\br
+\textbf{Question.} Can finitely many classes $A_m=a_m+m\Z$ cover all integers if their moduli are distinct and each $m+1$ is a prime at least 5?
+
+\textbf{Theorem.} Every such cover would contain all six classes with moduli
+\[
+                        4,\quad6,\quad10,\quad12,\quad16,\quad18.
+\]
+It would also satisfy
+\[
+ A_6\cap A_{18}=\varnothing,\qquad
+ A_{12}\cap A_{18}=\varnothing
+       \quad\text{if } a_{12}\equiv a_4\pmod{2}.
+\]
+The condition on parity applies only to the second assertion.
+
+\tit{Why the sixth modulus matters}
+By Note 16 we already know that the first five moduli must occur. If 18 were absent, inserting the class $a_6+18\Z$ would change no covered integer. If 18 is present and meets the class modulo 6, it lies inside that class. Therefore a single proof excluding containment handles both possibilities.
+
+Note 17 left just one representative with this containment. Here we exclude it by combining estimates for the residual classes with a finite split on three further parities and, in two branches, on the class modulo 36. Note 17 also supplies the last assertion of the theorem.
+
+\tit{Scope}
+This is a computer-assisted partial result. The number of normalized choices allowed by the restrictions in this series falls from 158 to 154. All 21 representatives in the shorter list for deciding existence survive. That earlier reduction was already allowed to move redundant classes. The original question remains open in this work.
+
+References of the form N17.4 mean Section 4 of Note 17. The archive includes the previous proof chain and the numerical checks.
+\newpage
+\secx{1}{The last configuration with containment}
+As in N17.1 translate the residues at $4,6,12,16,18$ to $(0,b,c,d,e)$, with $0\le b<2$, $0\le c<12$, $0\le d<4$ and $0\le e<6$. Record the parity $s$ of $a_{10}$. Suppose $A_{18}\subset A_6$. Exactly four possibilities survive N17, namely
+\[
+             s=1,\qquad (0,1,c,2,1),\qquad c\in\{3,5,9,11\}.
+\]
+The four maps of \texttt{placements18.txt} give a common target, configuration 61 with $s=1$, whose five residues are
+\[
+                          r=(0,1,3,2,1).
+\]
+Each map takes the free set for the target into that for the source. It preserves parity and respects all congruence levels, acting separately on the binary and ternary coordinates within each parity. Applying the inverse to the other classes transports any proposed cover to the target, as in N15.3. All moduli are even.
+
+\tit{The finite split}
+Record the parities at $28,22,40$ in that order. Insert an arbitrary residue for any modulus used here that was absent. The following strings partition the eight possible parity assignments. The digit 1 denotes odd and 0 denotes even.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+String & Parities fixed at & Further action\\
+\midrule
+1 &28 & None\\
+000 &28, 22, 40 & None\\
+001 &28, 22, 40 & Fix 36\\
+010 &28, 22, 40 & None\\
+011 &28, 22, 40 & Fix 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, 001 covers even residues at both 28 and 22 and an odd residue at 40. An unrecorded parity is still free in the corresponding inequalities. In both branches fixing 36 we keep only parity choices at the other four moduli $10,28,22,40$ at this stage.
+\newpage
+\secx{2}{Why three tests suffice at modulus 36}
+For either string 001 or 011, assign the residue at 36, inserting it first if necessary. Let $U_v$ be the free set modulo 144 after deleting the five classes in $r$ and the class $v\bmod36$. The maps in \texttt{map36.txt} reduce all 36 residues to
+\[
+                            2,\quad5,\quad9,\quad11 .
+\]
+They preserve the four preceding parity choices. In particular a map from $U_j$ into $U_v$ transforms a cover for $v$ to one for $j$ by applying its inverse on the remaining classes. The program checks all 36 maps, including the direction of containment.
+
+\tit{Identical data at 5 and 11}
+Partition the free set into regions indexed by parity and residue modulo 3. In each region consider the counts of free residues in each row modulo 9. Sort the counts in decreasing order. As in N15.4 these widths determine the rank profile used for the tests of the coordinates $5,7,11$ and all the later primes.
+
+The only region where the two choices differ as sets is the odd region with residue 2 modulo 3. Its three rows start with eight allowed binary positions each. Both choices delete four positions from one row. The remaining sorted counts are $8,8,4$ in each case. In this region a swap of the two odd residues modulo 4 takes the deleted positions for 5 to those for 11, preserving every binary depth. Thus the prices
+\[
+ \frac{\max_{a\bmod g}\#\{u\in U_v\cap z:u\equiv a\bmod g\}}
+      {\lcm(144,m)},\qquad g=\gcd(144,m),
+\]
+of every remaining listed $2,3$-smooth modulus $m$ agree region by region. The verifier checks all rank profiles and these prices directly.
+
+Consequently any solution of the necessary inequalities for 11 would pass the tests for 5. This step uses equality of data, with no change to the actual classes in the other regions. We need three tests per string. In each, remove 36 from the labels still to be assigned and priced.
+\newpage
+\secx{3}{Additional deductions for the later primes}
+For configuration 61 use the separate low-prime tests of N15.4, with individual orders and caps at $5,7,11$. We improve the reference pool from N17.6 at $q\ge103$ without changing any cap. This section and the next two describe the new calculation.
+
+Let $X$ be the rank product at primes through 11, $T$ the product at $13\le p<q$, $j=\Omega(T)$ and $D=\delta_q(q-1)$ as in N17.3. Put $\beta=1$ for squarefree $T$ and $4/3$ otherwise. We use only the first power of $q$, with $j\le16$ and $X\le5000$. For $d\mid T$ write $n=qd$. Let $y_d$ count the even $u\mid X$ for which $nu+1$ survives the prime screens. For an individual divisor the threshold is $t=\beta D/2^j$.
+
+\tit{Two successive extensions}
+The previous direct calculation groups complete blocks of divisors up to a cutoff on the largest product in each block. Extend this cutoff from $N$ to $N'$ as follows.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Directory & Prime $q$ & $N$ & $N'$\\
+\midrule
+\texttt{bridge}&103--1009&$2.4\cdot10^9$&$2.4\cdot10^{10}$\\
+\texttt{outer}&103--317&$2.4\cdot10^{10}$&$2.4\cdot10^{11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first extension keep the final counts from the earlier screens, using trial primes through 2000 and a base-2 Fermat test for $nu\le3\cdot10^{12}$. There is no new credit for these screens. In the second extension keep this rule for $n\le N$. For $N<n\le N'$ start from the trial primes through 997, then test through 2000 and apply the Fermat test throughout. Passing a test is only a necessary condition for primality. The trial code retains equality with the trial prime.
+
+If the individual counts change from $y_0$ to $y_1$, take $(y_0-t)_+-(y_1-t)_+$ before any new merger. Any earlier partially claimed screen is completed first at zero additional credit. The new ranges avoid N17.3 and the other direct window starting strictly above $2.4\cdot10^{11}$ in N15.5.
+\newpage
+\secx{4}{Why the new deductions add}
+At a fixed $T$, process its prime factors in increasing order. When processing $p^v\parallel T$, take $A$ to be the product of the full prime powers of $T$ below $p$. Hold fixed a divisor $B$ of the part above $p$. The largest divisor in this block is $e=A p^v B$. Group the $y_d$ by setting
+\[
+           Y_i=\sum_{a\mid A} y_{a p^i B},\qquad 0\le i\le v .
+\]
+For a product $R$ of complete prime powers define
+\[
+      b(R)=\frac{D}{2^j}\max\{\beta\tau(R),2^{\Omega(R)}\}.
+\]
+As in N15.5 both entries give at most $\tau(R)D/\tau(T)$ after scaling. This follows from $\tau(T)\le2^j/\beta$ and $\tau(T/R)\le2^{j-\Omega(R)}$. For the first comparison use $2^v/(v+1)\ge4/3$ at every repeated prime.
+
+Since $2^v\ge v+1$, the parent threshold $b(Ap^v)$ is at least $(v+1)b(A)$. The gain from combining these blocks is therefore nonnegative,
+\[
+ \sum_{i=0}^v (Y_i-b(A))_+
+      -\left(\sum_{i=0}^vY_i-b(Ap^v)\right)_+\ \ge\ 0 .
+\]
+If $qe\le N'$, each child has already been formed, as its largest divisor divides $e$. Each child has only one parent at this step. Adding these differences telescopes over all the steps.
+
+\tit{Accounting for the earlier calculation}
+Every merger with $qe\le N$ in the old calculation is kept. The new mergers have $N<qe\le N'$. At a fixed prime level they involve disjoint groups of children. Across levels the subtracted charge for a parent is the charge used when that parent becomes a child. Thus a previously counted merger never needs to be counted again. Nonnegative steps can be omitted from this telescoping sum even when a later step uses the resulting groups.
+
+The two extensions in Section 3 meet only at an endpoint, which belongs to the first extension. The extra partial groups in N15.5 start at $q=1013$, beyond both ranges here.
+\newpage
+\secx{5}{The retained rank products}
+Fix $q$, a largest divisor $e$ and a split at $p\mid e$. It suffices to retain $T=e u$, with $u$ squarefree and coprime to $e$, all of whose prime factors are strictly between $p$ and $q$. These are eligible for the block at $e$ since their complete part through $p$ agrees with that of $e$. Their $\beta$ depends on $e$ alone. The merger gain depends on $u$ only through $\ell=\Omega(u)$.
+
+For ranks $13\le r<q$ the probability of exponent at least $b\ge1$ is $\gamma_r/r^b$. Write
+\[
+ a_r=\frac{\gamma_r(r-1)}{r(r-\gamma_r)},\qquad
+ w_e=\frac{\gamma_q}{q}
+   \prod_{13\le r<q}(1-\gamma_r/r)
+   \prod_{r^b\parallel e}\frac{a_r}{r^{b-1}} .
+\]
+The coefficient $w_e$ is the probability of $T=e$ multiplied by the stage factor. For a fixed degree $\ell$, multiply $w_e$ by the elementary symmetric polynomial of degree $\ell$ on the $a_r$ with $p<r<q$ and $r\nmid e$. This gives the exact mass retained at that degree. For the individual count change in Section 3 use $p=11$ in this prescription.
+
+If $h$ distinct primes above $p$ divide $e$, deleting the $h$ largest entries of the full list gives a lower bound for every coefficient, by sorting. This works even if the merger gain is not monotone in $\ell$, since it is nonnegative separately at each degree.
+
+\tit{Integer bounds}
+Use $\Omega(e)+\ell\le16$. Round $w_e$ and the suffix polynomial down at scale $10^{16}$, with a further downward rounding of the polynomial at scale $65536$. For each even 11-smooth $X\le5000$, round its probability $16/(77X)$ down at scale $10^9$. At each threshold the discrete slope of the positive part has at most one fractional step. Round that step down for a child and up for a parent under the same retained weights. For the individual change sum only the nonnegative slopes for the lost counts. Both directories document the integer ranges and independent direct checks.
+\newpage
+\secx{6}{Numerical inputs and final comparisons}
+Each extension adds 96 cell deductions. The following totals use units of $10^{-16}$. The error $281437906704$ is included once.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Units\\
+\midrule
+N17.6 at $q\ge103$ &291659265987308\\
+First deduction, $31{,}397{,}815$ new products &2310715914539\\
+Second deduction, $13{,}402{,}681$ new products &1648238179829\\
+New upper bound at $q\ge103$ &287700311892940\\
+\midrule
+Combined upper bound for $q\ge13$ &1117492915160714\\
+\bottomrule
+\end{tabular}
+\end{center}
+Keep the first 32 arrays of N17.7 and use the following additional arrays in order. The first also appears in Note 17. The last three correspond to the newly priced 45 arrays.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+File stem & Arrays & Last prime & Product limit & Iterations\\
+\midrule
+\texttt{pick61}&16&47&3\,700\,000&64\\
+\texttt{odd61}&17&53&4\,500\,000&73\\
+\texttt{heal61}&13&53&4\,200\,000&73\\
+\texttt{under61}&15&53&4\,600\,000&73\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds on the consistency of assignments in N7.8--9 use only primes below 103. They are unchanged by the deductions on the preceding pages. The upper cell costs $K_C$ enter the inequality of N17.6 separately. In a cover, every choice of nonnegative weights in a branch must satisfy
+\[
+ D_0-\sum_C w_C K_C-\max_C(w_C)\epsilon
+     +\sum_h u_h L(W_h)\le0 .
+\]
+Here $D_0$ is the weighted lower demand from the small primes, $\epsilon$ is the common error, $w_C$ are the upper coefficients and $u_h$ multiply the consistency bounds. All new comparisons use the separate-prime verifier. At every further split the specified branches exhaust all possible assignments up to interchange of unused regions of identical data.
+\newpage
+\secx{7}{The nine trees}
+The first column gives the parity string of Section 1. The second gives the actual residue fixed at 36 where applicable. The last column rounds each certified positive lower bound down in units of $10^{-6}$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+String& $a_{36}$ & Branches & Weighted tests & Gap in units\\
+\midrule
+1&--&98&7\,518&93.22\\
+000&--&94&6\,180&12.54\\
+001&2&20&1\,216&7.36\\
+001&5&10&606&86.65\\
+001&9&12&775&9.46\\
+010&--&29&2\,135&96.18\\
+011&2&18&976&56.41\\
+011&5&8&506&18.08\\
+011&9&10&571&114.03\\
+\midrule
+Total&&299&20\,483&7.36\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verification reconstructs the prices of every listed modulus, bounds the unlisted tail and checks that every comparison contradicts the inequality in Section 6. The smallest certified gap before decimal rounding is
+\[
+                      \frac{736539144464030291682438935}{10^{32}}.
+\]
+It follows from Sections 1 and 2 that the last possible case with $A_{18}\subset A_6$ is impossible. The argument on the first page proves the theorem.
+
+\tit{Where the original problem stands}
+The four exclusions leave 154 normalized choices, 96 different five-tuples and 13 distinct configurations. The shorter list of 21 choices from N17.8 is unchanged. For example, configuration 67 with 10 even is still open in this note. A proof excluding all 21 choices would settle the original problem negatively.
+
+See \texttt{README.md} for the checking commands and \texttt{note17.zip} for all preceding ingredients. The new programs use integer or rational arithmetic. The numerical search that suggested the trees is unnecessary for their verification.
+\end{document}
